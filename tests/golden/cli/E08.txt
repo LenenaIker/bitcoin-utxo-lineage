@@ -1,0 +1,1330 @@
+$ tgc profile tests/scenarios/E08.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E08.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E08.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E08.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E08.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E08.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E08.yaml --profile custom --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 100.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: kyc.
+  En una transacción, sin bloqueo: 99.999.780 sats con 1 moneda (kyc).
+Bolsillo 2 (sin rastro): 1.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: f2f.
+  En una transacción, sin bloqueo: 999.780 sats con 1 moneda (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile custom --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 100,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: kyc.
+  In one transaction, without a block: 99,999,780 sats with 1 coin (kyc).
+Pocket 2 (untraced): 1,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: f2f.
+  In one transaction, without a block: 999,780 sats with 1 coin (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile custom --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "custom",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "kyc"
+      ],
+      "total": 100000000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "kyc"
+        ],
+        "amount": 99999780,
+        "gross": 100000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "f2f"
+      ],
+      "total": 1000000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "f2f"
+        ],
+        "amount": 999780,
+        "gross": 1000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile custom --lang es
+exit 0
+--- stdout
+Saldo total: 101.000.000 sats. Gastable en varias transacciones: 101.000.000 sats.
+Máximo sin bloqueo: 99.999.780 sats con kyc (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile custom --lang en
+exit 0
+--- stdout
+Total balance: 101,000,000 sats. Spendable in several transactions: 101,000,000 sats.
+Most without a block: 99,999,780 sats with kyc (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile custom --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "custom",
+  "no_block": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 101000000,
+  "spendable": 101000000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile custom --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d2:0  1.000.000 sats  F1  (R1) f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: kyc.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile custom --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d2:0  1,000,000 sats  F1  (R1) f2f belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: kyc.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile custom --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "custom",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc"
+  ],
+  "keep_soft": [
+    "kyc"
+  ],
+  "excluded": [
+    {
+      "coin": "f2f",
+      "txid": "d2",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E08.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 100.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: kyc.
+  En una transacción, sin bloqueo: 99.999.780 sats con 1 moneda (kyc).
+Bolsillo 2 (sin rastro): 1.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: f2f.
+  En una transacción, sin bloqueo: 999.780 sats con 1 moneda (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 100,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: kyc.
+  In one transaction, without a block: 99,999,780 sats with 1 coin (kyc).
+Pocket 2 (untraced): 1,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: f2f.
+  In one transaction, without a block: 999,780 sats with 1 coin (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "kyc"
+      ],
+      "total": 100000000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "kyc"
+        ],
+        "amount": 99999780,
+        "gross": 100000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "f2f"
+      ],
+      "total": 1000000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "f2f"
+        ],
+        "amount": 999780,
+        "gross": 1000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 101.000.000 sats. Gastable en varias transacciones: 101.000.000 sats.
+Máximo sin bloqueo: 99.999.780 sats con kyc (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 101,000,000 sats. Spendable in several transactions: 101,000,000 sats.
+Most without a block: 99,999,780 sats with kyc (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 101000000,
+  "spendable": 101000000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d2:0  1.000.000 sats  F1  (R1) f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  d1:0  100.000.000 sats  Kraken  (-) kyc es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d2:0  1,000,000 sats  F1  (R1) f2f belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  d1:0  100,000,000 sats  Kraken  (-) kyc is the only coin of its group that needs the round: it waits until another one comes, to share a round and its leftover (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "kyc",
+      "txid": "d1",
+      "n": 0,
+      "rule": "wait",
+      "hard": false,
+      "reason": "kyc es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "f2f",
+      "txid": "d2",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d2",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E08.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 100.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: kyc.
+  En una transacción, sin bloqueo: 99.999.780 sats con 1 moneda (kyc).
+Bolsillo 2 (sin rastro): 1.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: f2f.
+  En una transacción, sin bloqueo: 999.780 sats con 1 moneda (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 100,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: kyc.
+  In one transaction, without a block: 99,999,780 sats with 1 coin (kyc).
+Pocket 2 (untraced): 1,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: f2f.
+  In one transaction, without a block: 999,780 sats with 1 coin (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "kyc"
+      ],
+      "total": 100000000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "kyc"
+        ],
+        "amount": 99999780,
+        "gross": 100000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "f2f"
+      ],
+      "total": 1000000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "f2f"
+        ],
+        "amount": 999780,
+        "gross": 1000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 101.000.000 sats. Gastable en varias transacciones: 101.000.000 sats.
+Máximo sin bloqueo: 99.999.780 sats con kyc (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 101,000,000 sats. Spendable in several transactions: 101,000,000 sats.
+Most without a block: 99,999,780 sats with kyc (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 101000000,
+  "spendable": 101000000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d2:0  1.000.000 sats  F1  (R1) f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: kyc.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d2:0  1,000,000 sats  F1  (R1) f2f belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: kyc.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc"
+  ],
+  "keep_soft": [
+    "kyc"
+  ],
+  "excluded": [
+    {
+      "coin": "f2f",
+      "txid": "d2",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E08.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 100.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: kyc.
+  En una transacción, sin bloqueo: 99.999.780 sats con 1 moneda (kyc).
+Bolsillo 2 (sin rastro): 1.000.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: f2f.
+  En una transacción, sin bloqueo: 999.780 sats con 1 moneda (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 100,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: kyc.
+  In one transaction, without a block: 99,999,780 sats with 1 coin (kyc).
+Pocket 2 (untraced): 1,000,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: f2f.
+  In one transaction, without a block: 999,780 sats with 1 coin (f2f).
+
+$ tgc pockets tests/scenarios/E08.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "kyc"
+      ],
+      "total": 100000000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "kyc"
+        ],
+        "amount": 99999780,
+        "gross": 100000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "f2f"
+      ],
+      "total": 1000000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "f2f"
+        ],
+        "amount": 999780,
+        "gross": 1000000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 101.000.000 sats. Gastable en varias transacciones: 101.000.000 sats.
+Máximo sin bloqueo: 99.999.780 sats con kyc (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 101,000,000 sats. Spendable in several transactions: 101,000,000 sats.
+Most without a block: 99,999,780 sats with kyc (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E08.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 99999780,
+    "gross": 100000000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 101000000,
+  "spendable": 101000000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d2:0  1.000.000 sats  F1  (R1) f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: kyc.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d2:0  1,000,000 sats  F1  (R1) f2f belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: kyc.
+
+$ tgc exclusions tests/scenarios/E08.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc"
+  ],
+  "keep_soft": [
+    "kyc"
+  ],
+  "excluded": [
+    {
+      "coin": "f2f",
+      "txid": "d2",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions tests/scenarios/E08.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d2:0  1.000.000 sats  F1  (R1) f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: kyc.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d2",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E08.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d2:0  1,000,000 sats  F1  (R1) f2f belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: kyc.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d2",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E08.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc"
+  ],
+  "keep_soft": [
+    "kyc"
+  ],
+  "excluded": [
+    {
+      "coin": "f2f",
+      "txid": "d2",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2f es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E08.yaml --amount 10100000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 10.100.000 sats: hasta 99.999.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 10.100.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  kyc: 100.000.000 sats; minería 244, servicio 499.999; vuelven unos 99.499.757
+Se envían 100.000.000 sats, el corte cuesta unos 500.243 (0,5 %) y vuelven unos 99.499.757. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E08.yaml --amount 10100000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 10,100,000 sats: up to 99,999,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 10,100,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  kyc: 100,000,000 sats; mining 244, service 499,999; about 99,499,757 come back
+100,000,000 sats go out, the cut costs about 500,243 (0.5 %) and about 99,499,757 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E08.yaml --amount 10100000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "kyc"
+    ],
+    "legs": [
+      {
+        "coin": "kyc",
+        "amount": 100000000,
+        "mining": 244,
+        "service": 499999,
+        "back": 99499757
+      }
+    ],
+    "sent": 100000000,
+    "cost": 500243,
+    "back": 99499757,
+    "target": 10100282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc cut plan tests/scenarios/E08.yaml --amount 50500000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 50.500.000 sats: hasta 99.999.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 50.500.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  kyc: 100.000.000 sats; minería 244, servicio 499.999; vuelven unos 99.499.757
+Se envían 100.000.000 sats, el corte cuesta unos 500.243 (0,5 %) y vuelven unos 99.499.757. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E08.yaml --amount 50500000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 50,500,000 sats: up to 99,999,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 50,500,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  kyc: 100,000,000 sats; mining 244, service 499,999; about 99,499,757 come back
+100,000,000 sats go out, the cut costs about 500,243 (0.5 %) and about 99,499,757 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E08.yaml --amount 50500000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "kyc"
+    ],
+    "legs": [
+      {
+        "coin": "kyc",
+        "amount": 100000000,
+        "mining": 244,
+        "service": 499999,
+        "back": 99499757
+      }
+    ],
+    "sent": 100000000,
+    "cost": 500243,
+    "back": 99499757,
+    "target": 50500282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc genome tests/scenarios/E08.yaml kyc --lang es
+exit 0
+--- stdout
+Moneda kyc
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E08.yaml kyc --lang en
+exit 0
+--- stdout
+Coin kyc
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E08.yaml kyc --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "kyc",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E08.yaml f2f --lang es
+exit 0
+--- stdout
+Moneda f2f
+Fundadores: F1 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E08.yaml f2f --lang en
+exit 0
+--- stdout
+Coin f2f
+Founders: F1 (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E08.yaml f2f --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "f2f",
+  "founders": [
+    "F1"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile custom --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 10,00 bits (20.000 sats). Cadena 10,00, destinatario 10,00.
+- Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile custom --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 10.00 bits (20,000 sats). Chain 10.00, recipient 10.00.
+- It merges coins of different traceability groups (untraced and identified).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile custom --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "kyc",
+    "f2f"
+  ],
+  "profile": "custom",
+  "verdict": "block",
+  "rules": [
+    "R1"
+  ],
+  "bits": 10.0,
+  "bits_per_observer": {
+    "chain": 10.0,
+    "recipient": 10.0
+  },
+  "sats": 20000.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "K1"
+          ],
+          "0": [
+            "F1"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile economy --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 10,00 bits (5.000 sats). Cadena 10,00, destinatario 10,00.
+- Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile economy --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 10.00 bits (5,000 sats). Chain 10.00, recipient 10.00.
+- It merges coins of different traceability groups (untraced and identified).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile economy --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "kyc",
+    "f2f"
+  ],
+  "profile": "economy",
+  "verdict": "block",
+  "rules": [
+    "R1"
+  ],
+  "bits": 10.0,
+  "bits_per_observer": {
+    "chain": 10.0,
+    "recipient": 10.0
+  },
+  "sats": 5000.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "K1"
+          ],
+          "0": [
+            "F1"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 10,00 bits (20.000 sats). Cadena 10,00, destinatario 10,00.
+- Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 10.00 bits (20,000 sats). Chain 10.00, recipient 10.00.
+- It merges coins of different traceability groups (untraced and identified).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "kyc",
+    "f2f"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R1"
+  ],
+  "bits": 10.0,
+  "bits_per_observer": {
+    "chain": 10.0,
+    "recipient": 10.0
+  },
+  "sats": 20000.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "K1"
+          ],
+          "0": [
+            "F1"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 10,00 bits (200.000 sats). Cadena 10,00, destinatario 10,00.
+- Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 10.00 bits (200,000 sats). Chain 10.00, recipient 10.00.
+- It merges coins of different traceability groups (untraced and identified).
+
+$ tgc eval tests/scenarios/E08.yaml --coins kyc,f2f --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "kyc",
+    "f2f"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R1"
+  ],
+  "bits": 10.0,
+  "bits_per_observer": {
+    "chain": 10.0,
+    "recipient": 10.0
+  },
+  "sats": 200000.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "K1"
+          ],
+          "0": [
+            "F1"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

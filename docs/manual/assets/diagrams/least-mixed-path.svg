@@ -1,0 +1,25 @@
+<svg class="tgc-diagram" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lm-t">
+  <title id="lm-t">Blind hops count along the least mixed path: a coin made from a parent that went through two rounds and a parent that went through none has zero blind hops.</title>
+  <defs><marker id="lm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <circle class="d-coin d-cash" cx="40" cy="55" r="18"/>
+  <path class="d-line" d="M58,55 L118,55" marker-end="url(#lm-a)"/>
+  <rect class="d-tx" x="120" y="35" width="70" height="40" rx="6"/><text x="155" y="59" text-anchor="middle" class="d-small">round 1</text>
+  <path class="d-line d-blind" d="M190,55 L238,55" marker-end="url(#lm-a)"/>
+  <rect class="d-tx" x="240" y="35" width="70" height="40" rx="6"/><text x="275" y="59" text-anchor="middle" class="d-small">round 2</text>
+  <path class="d-line d-blind" d="M310,55 L362,55" marker-end="url(#lm-a)"/>
+  <circle class="d-coin d-you" cx="380" cy="55" r="16"/>
+  <text x="380" y="26" text-anchor="middle" class="d-small">2 blind hops</text>
+  <circle class="d-coin d-cash" cx="40" cy="150" r="18"/>
+  <path class="d-line" d="M58,150 L362,150" marker-end="url(#lm-a)"/>
+  <circle class="d-coin d-you" cx="380" cy="150" r="16"/>
+  <text x="380" y="185" text-anchor="middle" class="d-small">0 blind hops</text>
+  <text x="200" y="140" text-anchor="middle" class="d-small">never mixed</text>
+  <path class="d-line" d="M396,62 L478,96" marker-end="url(#lm-a)"/>
+  <path class="d-line" d="M396,143 L478,112" marker-end="url(#lm-a)"/>
+  <rect class="d-tx" x="480" y="82" width="70" height="40" rx="6"/><text x="515" y="106" text-anchor="middle" class="d-small">one spend</text>
+  <path class="d-line" d="M550,102 L600,102" marker-end="url(#lm-a)"/>
+  <circle class="d-coin d-you" cx="620" cy="102" r="18"/>
+  <text x="620" y="142" text-anchor="middle" class="d-bad-text">0 blind hops</text>
+  <text x="620" y="160" text-anchor="middle" class="d-small">only as mixed as</text>
+  <text x="620" y="174" text-anchor="middle" class="d-small">its least mixed parent</text>
+</svg>

@@ -1,0 +1,678 @@
+$ tgc profile tests/scenarios/E18.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E18.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E18.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E18.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E18.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E18.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E18.yaml --profile economy --lang es
+exit 0
+--- stdout
+No hay ninguna moneda gastable: no hay bolsillos.
+Aparte: u1 (R0), no se puede gastar ni sola.
+
+$ tgc pockets tests/scenarios/E18.yaml --profile economy --lang en
+exit 0
+--- stdout
+No coin can be spent: there are no pockets.
+Apart: u1 (R0), it cannot be spent even alone.
+
+$ tgc pockets tests/scenarios/E18.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [],
+  "apart": [
+    {
+      "coin": "u1",
+      "rules": [
+        "R0"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile economy --lang es
+exit 1
+--- stdout
+Saldo total: 300.000 sats. Gastable en varias transacciones: 0 sats.
+No se puede enviar nada sin bloqueo con el perfil Ahorro.
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile economy --lang en
+exit 1
+--- stdout
+Total balance: 300,000 sats. Spendable in several transactions: 0 sats.
+Nothing can be sent without a block under the Economy profile.
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile economy --lang es --json
+exit 1
+--- stdout
+{
+  "profile": "economy",
+  "no_block": null,
+  "no_serious": null,
+  "no_warning": null,
+  "total": 300000,
+  "spendable": 0,
+  "excluded": {
+    "u1": [
+      "R0"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile economy --lang es
+exit 0
+--- stdout
+Ninguna moneda tiene etiqueta: no se puede elegir grupo.
+Exclúyelas de la ronda (obligatorio):
+  d1:0  300.000 sats  ?  (R0) u1 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile economy --lang en
+exit 0
+--- stdout
+No coin has a label: no group can be picked.
+Exclude them from the round (required):
+  d1:0  300,000 sats  ?  (R0) u1 has no label: exclude it until you know where it comes from.
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": null,
+  "chosen": false,
+  "keep": [],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "u1",
+      "txid": "d1",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "u1 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E18.yaml --profile standard --lang es
+exit 0
+--- stdout
+No hay ninguna moneda gastable: no hay bolsillos.
+Aparte: u1 (R0), no se puede gastar ni sola.
+
+$ tgc pockets tests/scenarios/E18.yaml --profile standard --lang en
+exit 0
+--- stdout
+No coin can be spent: there are no pockets.
+Apart: u1 (R0), it cannot be spent even alone.
+
+$ tgc pockets tests/scenarios/E18.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [],
+  "apart": [
+    {
+      "coin": "u1",
+      "rules": [
+        "R0"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile standard --lang es
+exit 1
+--- stdout
+Saldo total: 300.000 sats. Gastable en varias transacciones: 0 sats.
+No se puede enviar nada sin bloqueo con el perfil Por defecto.
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile standard --lang en
+exit 1
+--- stdout
+Total balance: 300,000 sats. Spendable in several transactions: 0 sats.
+Nothing can be sent without a block under the Default profile.
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "profile": "standard",
+  "no_block": null,
+  "no_serious": null,
+  "no_warning": null,
+  "total": 300000,
+  "spendable": 0,
+  "excluded": {
+    "u1": [
+      "R0"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile standard --lang es
+exit 0
+--- stdout
+Ninguna moneda tiene etiqueta: no se puede elegir grupo.
+Exclúyelas de la ronda (obligatorio):
+  d1:0  300.000 sats  ?  (R0) u1 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile standard --lang en
+exit 0
+--- stdout
+No coin has a label: no group can be picked.
+Exclude them from the round (required):
+  d1:0  300,000 sats  ?  (R0) u1 has no label: exclude it until you know where it comes from.
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": null,
+  "chosen": false,
+  "keep": [],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "u1",
+      "txid": "d1",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "u1 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E18.yaml --profile strict --lang es
+exit 0
+--- stdout
+No hay ninguna moneda gastable: no hay bolsillos.
+Aparte: u1 (R0), no se puede gastar ni sola.
+
+$ tgc pockets tests/scenarios/E18.yaml --profile strict --lang en
+exit 0
+--- stdout
+No coin can be spent: there are no pockets.
+Apart: u1 (R0), it cannot be spent even alone.
+
+$ tgc pockets tests/scenarios/E18.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [],
+  "apart": [
+    {
+      "coin": "u1",
+      "rules": [
+        "R0"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile strict --lang es
+exit 1
+--- stdout
+Saldo total: 300.000 sats. Gastable en varias transacciones: 0 sats.
+No se puede enviar nada sin bloqueo con el perfil Máxima privacidad.
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile strict --lang en
+exit 1
+--- stdout
+Total balance: 300,000 sats. Spendable in several transactions: 0 sats.
+Nothing can be sent without a block under the Maximum privacy profile.
+
+$ tgc max tests/scenarios/E18.yaml --feerate 2 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "profile": "strict",
+  "no_block": null,
+  "no_serious": null,
+  "no_warning": null,
+  "total": 300000,
+  "spendable": 0,
+  "excluded": {
+    "u1": [
+      "R0"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile strict --lang es
+exit 0
+--- stdout
+Ninguna moneda tiene etiqueta: no se puede elegir grupo.
+Exclúyelas de la ronda (obligatorio):
+  d1:0  300.000 sats  ?  (R0) u1 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile strict --lang en
+exit 0
+--- stdout
+No coin has a label: no group can be picked.
+Exclude them from the round (required):
+  d1:0  300,000 sats  ?  (R0) u1 has no label: exclude it until you know where it comes from.
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E18.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": null,
+  "chosen": false,
+  "keep": [],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "u1",
+      "txid": "d1",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "u1 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions tests/scenarios/E18.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Ninguna moneda tiene etiqueta: no se puede elegir grupo.
+Exclúyelas de la ronda (obligatorio):
+  d1:0  300.000 sats  ?  (R0) u1 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+No queda ninguna moneda para la ronda.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d1",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E18.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+No coin has a label: no group can be picked.
+Exclude them from the round (required):
+  d1:0  300,000 sats  ?  (R0) u1 has no label: exclude it until you know where it comes from.
+No coin is left for the round.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d1",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E18.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": null,
+  "chosen": false,
+  "keep": [],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "u1",
+      "txid": "d1",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "u1 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang es
+exit 1
+--- stdout
+Ningún corte de un solo grupo llega a 30.000 sats con las monedas que se pueden cortar.
+
+$ tgc cut plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang en
+exit 1
+--- stdout
+No cut of a single group reaches 30,000 sats with the coins that can be cut.
+
+$ tgc cut plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang es --json
+exit 1
+--- stdout
+{
+  "needed": true,
+  "plan": null,
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc cut plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang es
+exit 1
+--- stdout
+Ningún corte de un solo grupo llega a 150.000 sats con las monedas que se pueden cortar.
+
+$ tgc cut plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang en
+exit 1
+--- stdout
+No cut of a single group reaches 150,000 sats with the coins that can be cut.
+
+$ tgc cut plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang es --json
+exit 1
+--- stdout
+{
+  "needed": true,
+  "plan": null,
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc genome tests/scenarios/E18.yaml u1 --lang es
+exit 0
+--- stdout
+Moneda u1
+Fundadores: sin etiquetar
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E18.yaml u1 --lang en
+exit 0
+--- stdout
+Coin u1
+Founders: unlabelled
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E18.yaml u1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "u1",
+  "founders": [],
+  "group": null,
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile economy --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- u1 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla.
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile economy --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- u1 comes from an unlabelled deposit: label its origin before spending it.
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile economy --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "u1"
+  ],
+  "profile": "economy",
+  "verdict": "block",
+  "rules": [
+    "R0"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "u1 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "u1",
+        "roots": [
+          "u1"
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- u1 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla.
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- u1 comes from an unlabelled deposit: label its origin before spending it.
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "u1"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R0"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "u1 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "u1",
+        "roots": [
+          "u1"
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- u1 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla.
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- u1 comes from an unlabelled deposit: label its origin before spending it.
+
+$ tgc eval tests/scenarios/E18.yaml --coins u1 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "u1"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R0"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "u1 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "u1",
+        "roots": [
+          "u1"
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

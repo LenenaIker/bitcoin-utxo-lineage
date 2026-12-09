@@ -1,0 +1,33 @@
+scenario: E28
+title: Hermanas remezcladas por separado
+profiles:
+  standard_block: {base: standard, sisters: block}
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 200500, founder: K1}]
+  - id: cj1
+    type: coinjoin
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u1]
+    outputs:
+      - {id: s1, amount: 100000}
+      - {id: s2, amount: 100000}
+  - remix: {from: s1, as: m1, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: s2, as: m2, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+cases:
+  - name: one-alone
+    spend: {coins: [m1]}
+    expected:
+      standard: {verdict: permit}
+  - name: sisters-after-separate-rounds
+    spend: {coins: [m1, m2]}
+    expected:
+      standard: {verdict: strong_warning, rules: [R4, R8], bits: 4.57, sats: 9148, explanation: "remezclar más no lo arregla"}
+      economy: {verdict: strong_warning, rules: [R4, R8], bits: 4.57, sats: 2287}
+      strict: {verdict: block, rules: [R4, R8], bits: 4.5, sats: 90011}
+      standard_block: {verdict: block, rules: [R4, R8], bits: 4.57, sats: 9148}

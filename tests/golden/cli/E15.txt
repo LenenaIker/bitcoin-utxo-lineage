@@ -1,0 +1,1067 @@
+$ tgc profile tests/scenarios/E15.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E15.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E15.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E15.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E15.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E15.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E15.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (sin rastro): 200.000 sats en 2 monedas. Gastarlo entero: Aviso, 1,29 bits.
+  Monedas: m1, small.
+  En una transacción, sin bloqueo: 199.644 sats con 2 monedas (m1, small).
+  - Une tus monedas de F1 y F2. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc pockets tests/scenarios/E15.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (untraced): 200,000 sats in 2 coins. Spending it whole: Warning, 1.29 bits.
+  Coins: m1, small.
+  In one transaction, without a block: 199,644 sats with 2 coins (m1, small).
+  - It links your coins from F1 and F2. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc pockets tests/scenarios/E15.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "m1",
+        "small"
+      ],
+      "total": 200000,
+      "bits": 1.2892528626882438,
+      "groups": [
+        "0"
+      ],
+      "verdict": "warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "m1",
+          "small"
+        ],
+        "amount": 199644,
+        "gross": 200000,
+        "fee": 356,
+        "verdict": "warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 1.2892528626882438,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de F1 y F2. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 200.000 sats. Gastable en varias transacciones: 200.000 sats.
+Máximo sin bloqueo: 199.644 sats con m1, small (comisión 356). Veredicto: Aviso.
+  - Une tus monedas de F1 y F2. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Máximo sin ningún aviso: 99.780 sats con m1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 200,000 sats. Spendable in several transactions: 200,000 sats.
+Most without a block: 199,644 sats with m1, small (fee 356). Verdict: Warning.
+  - It links your coins from F1 and F2. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Most without any warning: 99,780 sats with m1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "m1",
+      "small"
+    ],
+    "amount": 199644,
+    "gross": 200000,
+    "fee": 356,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 1.2892528626882438,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de F1 y F2. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "m1",
+      "small"
+    ],
+    "amount": 199644,
+    "gross": 200000,
+    "fee": 356,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 1.2892528626882438,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de F1 y F2. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "m1"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 200000,
+  "spendable": 200000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+Mejor excluirlas también (recomendado):
+  m1-cj1:0  100.000 sats  F1  (-) m1 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  small-cj1:0  100.000 sats  F2  (-) small ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Better exclude these too (advised):
+  m1-cj1:0  100,000 sats  F1  (-) m1 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+  small-cj1:0  100,000 sats  F2  (-) small is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "small"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "m1",
+      "txid": "m1-cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m1 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "small",
+      "txid": "small-cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "small ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "m1-cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "small-cj1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E15.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (sin rastro): 100.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: m1.
+  En una transacción, sin bloqueo: 99.780 sats con 1 moneda (m1).
+Aparte: small (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+
+$ tgc pockets tests/scenarios/E15.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (untraced): 100,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: m1.
+  In one transaction, without a block: 99,780 sats with 1 coin (m1).
+Apart: small (R3), it cannot be spent even alone. It needs 1 round more to mature.
+
+$ tgc pockets tests/scenarios/E15.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "m1"
+      ],
+      "total": 100000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "m1"
+        ],
+        "amount": 99780,
+        "gross": 100000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "small",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 200.000 sats. Gastable en varias transacciones: 100.000 sats.
+Máximo sin bloqueo: 99.780 sats con m1 (comisión 220). Veredicto: Permitir.
+Con un corte de rastro (fedimint) se podría pagar hasta 198.232 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 200,000 sats. Spendable in several transactions: 100,000 sats.
+Most without a block: 99,780 sats with m1 (fee 220). Verdict: Permit.
+With a trail cut (fedimint) up to 198,232 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "m1"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "m1"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "m1"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 200000,
+  "spendable": 100000,
+  "excluded": {
+    "small": [
+      "R3"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 198232
+}
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+Mejor excluirlas también (recomendado):
+  m1-cj1:0  100.000 sats  F1  (-) m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+Pueden entrar juntas: small.
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Better exclude these too (advised):
+  m1-cj1:0  100,000 sats  F1  (-) m1 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+These can go in together: small.
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "small"
+  ],
+  "keep_soft": [
+    "small"
+  ],
+  "excluded": [
+    {
+      "coin": "m1",
+      "txid": "m1-cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "m1-cj1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E15.yaml --profile strict --lang es
+exit 0
+--- stdout
+No hay ninguna moneda gastable: no hay bolsillos.
+Aparte: m1 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: small (R3), no se puede gastar ni sola. Necesita 2 rondas más para madurar.
+
+$ tgc pockets tests/scenarios/E15.yaml --profile strict --lang en
+exit 0
+--- stdout
+No coin can be spent: there are no pockets.
+Apart: m1 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: small (R3), it cannot be spent even alone. It needs 2 rounds more to mature.
+
+$ tgc pockets tests/scenarios/E15.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [],
+  "apart": [
+    {
+      "coin": "m1",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "small",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 2,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile strict --lang es
+exit 1
+--- stdout
+Saldo total: 200.000 sats. Gastable en varias transacciones: 0 sats.
+No se puede enviar nada sin bloqueo con el perfil Máxima privacidad.
+Con un corte de rastro (fedimint) se podría pagar hasta 198.232 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile strict --lang en
+exit 1
+--- stdout
+Total balance: 200,000 sats. Spendable in several transactions: 0 sats.
+Nothing can be sent without a block under the Maximum privacy profile.
+With a trail cut (fedimint) up to 198,232 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E15.yaml --feerate 2 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "profile": "strict",
+  "no_block": null,
+  "no_serious": null,
+  "no_warning": null,
+  "total": 200000,
+  "spendable": 0,
+  "excluded": {
+    "m1": [
+      "R3"
+    ],
+    "small": [
+      "R3"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 198232
+}
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: m1, small.
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: m1, small.
+
+$ tgc exclusions tests/scenarios/E15.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "small"
+  ],
+  "keep_soft": [
+    "m1",
+    "small"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc exclusions tests/scenarios/E15.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+Mejor excluirlas también (recomendado):
+  m1-cj1:0  100.000 sats  F1  (-) m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+Pueden entrar juntas: small.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["m1-cj1",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E15.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Better exclude these too (advised):
+  m1-cj1:0  100,000 sats  F1  (-) m1 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+These can go in together: small.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["m1-cj1",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E15.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "small"
+  ],
+  "keep_soft": [
+    "small"
+  ],
+  "excluded": [
+    {
+      "coin": "m1",
+      "txid": "m1-cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "m1-cj1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E15.yaml --amount 20000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 20.000 sats: hasta 99.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 20.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  m1: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  m1-cj1: 1 moneda, 100.000 sats (50,0 % de lo que tienes)
+  small-cj1: 1 moneda, 100.000 sats (50,0 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E15.yaml --amount 20000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 20,000 sats: up to 99,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 20,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  m1: 100,000 sats; mining 244, service 499; about 99,257 come back
+100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  m1-cj1: 1 coin, 100,000 sats (50.0 % of what you have)
+  small-cj1: 1 coin, 100,000 sats (50.0 % of what you have)
+
+$ tgc cut plan tests/scenarios/E15.yaml --amount 20000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 0,
+    "coins": [
+      "m1"
+    ],
+    "legs": [
+      {
+        "coin": "m1",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 100000,
+    "cost": 743,
+    "back": 99257,
+    "target": 20282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "m1-cj1",
+      "coins": [
+        "m1"
+      ],
+      "value": 100000,
+      "share": 0.5
+    },
+    {
+      "round": "small-cj1",
+      "coins": [
+        "small"
+      ],
+      "value": 100000,
+      "share": 0.5
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E15.yaml --amount 100000 --feerate 2 --lang es
+exit 0
+--- stdout
+Para pagar 100.000 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+  m1: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+  small: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 200.000 sats, el corte cuesta unos 1.486 (0,7 %) y vuelven unos 198.514. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  m1-cj1: 1 moneda, 100.000 sats (50,0 % de lo que tienes)
+  small-cj1: 1 moneda, 100.000 sats (50,0 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E15.yaml --amount 100000 --feerate 2 --lang en
+exit 0
+--- stdout
+To pay 100,000 sats without merging groups or sisters, cut 2 coins with fedimint:
+  m1: 100,000 sats; mining 244, service 499; about 99,257 come back
+  small: 100,000 sats; mining 244, service 499; about 99,257 come back
+200,000 sats go out, the cut costs about 1,486 (0.7 %) and about 198,514 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  m1-cj1: 1 coin, 100,000 sats (50.0 % of what you have)
+  small-cj1: 1 coin, 100,000 sats (50.0 % of what you have)
+
+$ tgc cut plan tests/scenarios/E15.yaml --amount 100000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": true,
+  "plan": {
+    "kind": "fedimint",
+    "group": 0,
+    "coins": [
+      "m1",
+      "small"
+    ],
+    "legs": [
+      {
+        "coin": "m1",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      },
+      {
+        "coin": "small",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 200000,
+    "cost": 1486,
+    "back": 198514,
+    "target": 100282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "m1-cj1",
+      "coins": [
+        "m1"
+      ],
+      "value": 100000,
+      "share": 0.5
+    },
+    {
+      "round": "small-cj1",
+      "coins": [
+        "small"
+      ],
+      "value": 100000,
+      "share": 0.5
+    }
+  ]
+}
+
+$ tgc genome tests/scenarios/E15.yaml m1 --lang es
+exit 0
+--- stdout
+Moneda m1
+Fundadores: F1 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 70, destinatario 70
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E15.yaml m1 --lang en
+exit 0
+--- stdout
+Coin m1
+Founders: F1 (F2F-anon)
+Group: untraced
+Possible origins: chain 70, recipient 70
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E15.yaml m1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "m1",
+  "founders": [
+    "F1"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 70.3,
+    "recipient": 70.3
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.999797656457086,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E15.yaml small --lang es
+exit 0
+--- stdout
+Moneda small
+Fundadores: F2 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 14, destinatario 14
+Saltos ciegos: 1
+Necesita 1 ronda más para madurar.
+
+$ tgc genome tests/scenarios/E15.yaml small --lang en
+exit 0
+--- stdout
+Coin small
+Founders: F2 (F2F-anon)
+Group: untraced
+Possible origins: chain 14, recipient 14
+Blind hops: 1
+It needs 1 round more to mature.
+
+$ tgc genome tests/scenarios/E15.yaml small --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "small",
+  "founders": [
+    "F2"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 14.299999999999999,
+    "recipient": 14.299999999999999
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9951097853195755,
+  "rounds_left": 1,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "m1"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "m1"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- m1 aún no ha madurado: lleva 1 ronda (mínimo 2). Le falta 1 ronda.
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- m1 has not matured yet: it has 1 round (minimum 2). It needs 1 more round.
+
+$ tgc eval tests/scenarios/E15.yaml --coins m1 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "m1"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R3"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "m1 aún no ha madurado: lleva 1 ronda (mínimo 2). Le falta 1 ronda."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "m1",
+        "anonset": 50.5,
+        "a_min": 50,
+        "hops": 1,
+        "min_hops": 2,
+        "rounds_left": 1
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E15.yaml --coins small --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E15.yaml --coins small --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E15.yaml --coins small --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "small"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E15.yaml --coins small --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- small aún no ha madurado: tiene 14,3 posibles orígenes (mínimo 20). Le falta 1 ronda.
+
+$ tgc eval tests/scenarios/E15.yaml --coins small --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- small has not matured yet: it has 14.3 possible origins (minimum 20). It needs 1 more round.
+
+$ tgc eval tests/scenarios/E15.yaml --coins small --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "small"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R3"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "small aún no ha madurado: tiene 14,3 posibles orígenes (mínimo 20). Le falta 1 ronda."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "small",
+        "anonset": 14.299999999999999,
+        "a_min": 20,
+        "hops": 1,
+        "min_hops": 1,
+        "rounds_left": 1
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

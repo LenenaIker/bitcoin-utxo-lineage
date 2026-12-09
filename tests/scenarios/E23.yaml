@@ -1,0 +1,39 @@
+scenario: E23
+title: Ahorro no relaja R1
+profiles:
+  economy_permissive: {base: economy, r1_permissive: true}
+  economy_tight: {base: economy, r1_permissive: true, r1_max_p: 0.0001}
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: F1, class: F2F-anon}
+  - {id: P1, class: P2P-trace, provider: Bisq}
+  - {id: F2, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: k1d, amount: 120000, founder: K1}]
+  - id: d2
+    type: receive
+    outputs: [{id: f1d, amount: 120000, founder: F1}]
+  - id: d3
+    type: receive
+    outputs: [{id: p1d, amount: 120000, founder: P1}]
+  - id: d4
+    type: receive
+    outputs: [{id: f2d, amount: 120000, founder: F2}]
+  - remix: {from: k1d, as: k1m, rounds: 3, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: f1d, as: f1m, rounds: 3, k: 100, foreign_inputs: 99, denomination: 100000}
+cases:
+  - name: kyc-with-f2f-mixed
+    spend: {coins: [k1m, f1m]}
+    expected:
+      strict: {verdict: block, rules: [R1]}
+      standard: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}
+      economy_permissive: {verdict: strong_warning, rules: [R1]}
+      economy_tight: {verdict: block, rules: [R1]}
+  - name: p2p-with-f2f-deposits
+    spend: {coins: [p1d, f2d]}
+    expected:
+      economy: {verdict: info, rules: [R5], absent_rules: [R1], bits: 0, explanation: "a tu rastro bancario para siempre"}
+      economy_permissive: {verdict: info, rules: [R5], absent_rules: [R1], bits: 0}

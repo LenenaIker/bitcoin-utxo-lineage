@@ -1,0 +1,40 @@
+scenario: E07
+title: Remezcla de dos hermanas
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: K2, class: KYC, provider: Kraken}
+  - {id: F2, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 200500, founder: K1}]
+  - id: cj1
+    type: coinjoin
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u1]
+    outputs:
+      - {id: m1, amount: 100000}
+      - {id: m2, amount: 100000}
+  - id: d2
+    type: receive
+    outputs: [{id: k2d, amount: 120000, founder: K2}]
+  - id: d3
+    type: receive
+    outputs: [{id: f2d, amount: 120000, founder: F2}]
+  - remix: {from: k2d, as: k2m, rounds: 1, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: f2d, as: f2m, rounds: 1, k: 100, foreign_inputs: 99, denomination: 100000}
+cases:
+  - name: remix-sisters
+    coinjoin: {coins: [m1, m2]}
+    expected:
+      standard: {verdict: permit}
+      economy: {verdict: permit}
+      strict: {verdict: permit}
+  - name: E7b-two-groups-same-round
+    coinjoin: {coins: [k2m, f2m]}
+    expected:
+      standard: {verdict: recommendation, rules: [R1]}
+      economy: {verdict: recommendation, rules: [R1]}
+      strict: {verdict: recommendation, rules: [R1]}

@@ -1,0 +1,41 @@
+scenario: E35
+title: Dirección revelada con cambio y entradas propias
+# c1 consolidates u1 and u2 and is revealed: the whole cluster (u1, u2, c1)
+# and what comes after (e1) is revealed. u3 never met them.
+founders:
+  - {id: F1, class: F2F-anon, provider: Ana}
+  - {id: F2, class: F2F-anon, provider: Bea}
+  - {id: F3, class: F2F-anon, provider: Carla}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 200000, founder: F1}]}
+  - {id: d2, type: receive, height: 101, outputs: [{id: u2, amount: 150000, founder: F2}]}
+  - {id: d3, type: receive, height: 102, outputs: [{id: u3, amount: 120000, founder: F3}]}
+  - {id: t1, type: normal, height: 110, inputs: [u1, u2], outputs: [{id: c1, amount: 349000}]}
+  - {id: t2, type: normal, height: 120, inputs: [c1], outputs: [{id: e1, amount: 348000}]}
+revealed:
+  leak: [c1]
+cases:
+  - name: the-inputs-are-revealed-too
+    genome: {coin: u1}
+    expected:
+      standard: {founders: [F1, rev:leak], group: identified, anonset: {chain: 1, recipient: 1, leak: 1}}
+  - name: what-comes-after-is-revealed
+    genome: {coin: e1}
+    expected:
+      standard: {founders: [F1, F2, rev:leak], group: identified}
+  - name: a-coin-that-never-met-them-is-not
+    genome: {coin: u3}
+    expected:
+      standard: {founders: [F3], group: untraced, anonset: {leak: 1}}
+  - name: the-revealed-coin-pays-alone
+    spend: {coins: [e1]}
+    expected:
+      standard: {verdict: permit}
+      strict: {verdict: permit}
+      economy: {verdict: permit}
+  - name: with-a-private-coin-of-cash
+    spend: {coins: [e1, u3]}
+    expected:
+      standard: {verdict: block, rules: [R1], bits: 10}
+      strict: {verdict: block, rules: [R1], bits: 20}
+      economy: {verdict: block, rules: [R1], bits: 10}

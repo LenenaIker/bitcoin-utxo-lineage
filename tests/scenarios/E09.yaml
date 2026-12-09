@@ -1,0 +1,35 @@
+scenario: E09
+title: Pago de un desconocido junto a una mezclada
+founders:
+  - {id: U1, class: UNK}
+  - {id: F1, class: F2F-anon}
+  - {id: U2, class: UNK}
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: unk1, amount: 80000, founder: U1}]
+  - id: d2
+    type: receive
+    outputs: [{id: f1d, amount: 120000, founder: F1}]
+  - id: d3
+    type: receive
+    outputs: [{id: unk2, amount: 80000, founder: U2}]
+  - id: d4
+    type: receive
+    outputs: [{id: k1d, amount: 120000, founder: K1}]
+  - remix: {from: f1d, as: f1m, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: k1d, as: k1m, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+cases:
+  - name: E9a-unk-with-f2f
+    spend: {coins: [unk1, f1m]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}
+  - name: E9b-unk-with-kyc
+    spend: {coins: [unk2, k1m]}
+    expected:
+      standard: {verdict: strong_warning, rules: [R5], absent_rules: [R1], bits: 7.13, sats: 14250, explanation: "pasa de 140 posibles orígenes a 1"}
+      economy: {verdict: strong_warning, rules: [R5], absent_rules: [R1], bits: 7.13, sats: 3563, explanation: "pasa de 140 posibles orígenes a 1"}
+      strict: {verdict: strong_warning, rules: [R5], bits: 11.64, sats: 232800}

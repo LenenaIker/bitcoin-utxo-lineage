@@ -1,0 +1,36 @@
+<svg class="tgc-diagram" viewBox="0 0 700 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lt-t">
+  <title id="lt-t">The lineage of a coin: a deposit from Kraken goes into a coinjoin with other people's coins; one equal output pays a shop, and the change of that payment is the coin we look at. Its lineage is everything upstream.</title>
+  <defs><marker id="lt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <circle class="d-coin d-kyc" cx="72" cy="70" r="24"/><text x="72" y="74" text-anchor="middle" class="d-small">KYC</text>
+  <text x="72" y="112" text-anchor="middle" class="d-small">founder:</text>
+  <text x="72" y="125" text-anchor="middle" class="d-small">deposit from Kraken</text>
+  <circle class="d-coin d-other" cx="130" cy="185" r="14"/><circle class="d-coin d-other" cx="175" cy="200" r="14"/><circle class="d-coin d-other" cx="220" cy="210" r="14"/>
+  <text x="175" y="240" text-anchor="middle" class="d-small">other participants:</text>
+  <text x="175" y="253" text-anchor="middle" class="d-small">anonymous founders</text>
+  <path class="d-line" d="M96,70 L238,75" marker-end="url(#lt-a)"/>
+  <path class="d-line" d="M142,177 L238,125" marker-end="url(#lt-a)"/>
+  <path class="d-line" d="M187,191 L245,148" marker-end="url(#lt-a)"/>
+  <path class="d-line" d="M228,198 L262,152" marker-end="url(#lt-a)"/>
+  <rect class="d-tx" x="240" y="40" width="80" height="110" rx="6"/>
+  <text x="280" y="99" text-anchor="middle" class="d-bold">Coinjoin</text>
+  <path class="d-line d-blind" d="M320,75 L382,70" marker-end="url(#lt-a)"/>
+  <path class="d-line" d="M320,125 L384,150" marker-end="url(#lt-a)"/>
+  <circle class="d-coin d-you" cx="400" cy="70" r="18"/>
+  <circle class="d-coin d-you" cx="400" cy="155" r="14"/>
+  <text x="400" y="187" text-anchor="middle" class="d-small">toxic change</text>
+  <path class="d-line" d="M418,70 L478,70" marker-end="url(#lt-a)"/>
+  <rect class="d-tx" x="480" y="45" width="80" height="50" rx="6"/>
+  <text x="520" y="75" text-anchor="middle" class="d-bold">Payment</text>
+  <path class="d-line" d="M560,60 L622,40" marker-end="url(#lt-a)"/>
+  <path class="d-line" d="M560,82 L622,110" marker-end="url(#lt-a)"/>
+  <circle class="d-coin d-other" cx="640" cy="35" r="14"/>
+  <text x="662" y="39" class="d-small">shop</text>
+  <circle class="d-coin d-you" cx="640" cy="118" r="20"/>
+  <circle class="d-group" cx="640" cy="118" r="27"/>
+  <text x="640" y="162" text-anchor="middle" class="d-bold">this coin</text>
+  <text x="640" y="177" text-anchor="middle" class="d-small">(the change)</text>
+  <path class="d-line" d="M430,225 L470,225"/>
+  <text x="480" y="229" class="d-small">transparent: seen for certain</text>
+  <path class="d-line d-blind" d="M430,250 L470,250"/>
+  <text x="480" y="254" class="d-small">blind: can only be guessed</text>
+</svg>

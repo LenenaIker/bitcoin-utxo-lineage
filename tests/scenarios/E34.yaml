@@ -1,0 +1,29 @@
+scenario: E34
+title: Dos grupos en el mismo corte
+# A KYC coin and a P2P one went into the same cut (tgc cut send blocks it;
+# here it was done by hand). The return keeps both groups: alone it joins
+# nothing new, with another P2P coin it is R1 as the identified group.
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: P1, class: P2P-trace}
+  - {id: P2, class: P2P-trace}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: k1, amount: 150000, founder: K1}]}
+  - {id: d2, type: receive, height: 110, outputs: [{id: p1, amount: 150000, founder: P1}]}
+  - {id: d3, type: receive, height: 120, outputs: [{id: p2, amount: 80000, founder: P2}]}
+  - {id: o1, type: normal, height: 200, inputs: [k1], outputs: [{id: s1, amount: 149800, own: false}]}
+  - {id: o2, type: normal, height: 260, inputs: [p1], outputs: [{id: s2, amount: 149800, own: false}]}
+  - {id: back, type: receive, height: 2000, outputs: [{id: r1, amount: 290000}]}
+cuts:
+  - {id: c1, kind: other, sent: [k1, p1], returns: [r1]}
+cases:
+  - name: alone
+    spend: {coins: [r1]}
+    expected:
+      standard: {verdict: permit, absent_rules: [R0, R1]}
+  - name: with-another-p2p-coin
+    spend: {coins: [r1, p2]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}

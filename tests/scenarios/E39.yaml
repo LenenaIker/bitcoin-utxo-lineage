@@ -1,0 +1,48 @@
+scenario: E39
+title: Moneda revelada antes de un coinjoin
+# m1 (17.8 for the chain) is revealed and goes into cj2 (k = 50). For the
+# leak it starts from 1: n1 is 1 + 49 * 0.7 = 35.3, while the chain sees
+# 17.8 + 34.3 = 52.1. The revelation is diluted, not gone.
+founders:
+  - {id: F1, class: F2F-anon, provider: Ana}
+  - {id: F9, class: F2F-anon, provider: Zoe}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 401000, founder: F1}]}
+  - id: cj1
+    type: coinjoin
+    height: 110
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u1]
+    outputs:
+      - {id: m1, amount: 100000}
+      - {id: m2, amount: 100000}
+      - {id: m3, amount: 100000}
+      - {id: m4, amount: 100000}
+  - id: cj2
+    type: coinjoin
+    height: 400
+    k: {99000: 50}
+    foreign_inputs: 49
+    inputs: [m1]
+    outputs:
+      - {id: n1, amount: 99000}
+  - {id: d9, type: receive, height: 500, outputs: [{id: u9, amount: 120000, founder: F9}]}
+revealed:
+  leak: [m1]
+cases:
+  - name: after-the-round
+    genome: {coin: n1}
+    expected:
+      standard: {founders: [F1, rev:leak], group: identified, anonset: {chain: 52.1, leak: 35.3}, blind_hops: 2}
+  - name: a-sister-of-the-first-round
+    genome: {coin: m2}
+    expected:
+      standard: {founders: [F1], group: untraced, anonset: {leak: 17.8}}
+  - name: still-apart-from-cash
+    spend: {coins: [n1, u9]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}

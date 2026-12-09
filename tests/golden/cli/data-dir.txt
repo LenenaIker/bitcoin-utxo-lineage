@@ -1,0 +1,2190 @@
+$ tgc init <DIR>/data --descriptor wpkh([73c5da0a/84'/1'/0']tpubDC8msFGeGuwnKG9Upg7DM2b4DaRqg3CUZa5g8v2SRQ6K4NSkxUgd7HsL2XVWbVm39yBA4LAxysQAm397zwQSQoQgewGiYZqrA9DsP4zbQ1M/<0;1>/*) --network regtest --electrum tcp://127.0.0.1:1
+exit 0
+--- stdout
+Directorio de datos <DIR>/data creado con 1 descriptor(es) en regtest. Siguiente paso: tgc sync <DIR>/data
+--- stderr
+Sin contraseña, cualquiera que copie este directorio lo lee. Puedes ponerla después con: tgc passwd <DIR>/data
+
+$ tgc init <DIR>/data --descriptor wpkh([73c5da0a/84'/1'/0']tpubDC8msFGeGuwnKG9Upg7DM2b4DaRqg3CUZa5g8v2SRQ6K4NSkxUgd7HsL2XVWbVm39yBA4LAxysQAm397zwQSQoQgewGiYZqrA9DsP4zbQ1M/<0;1>/*) --network regtest --electrum tcp://127.0.0.1:1
+exit 2
+--- stdout
+--- stderr
+Error: <DIR>/data ya tiene una cartera; no se sobrescribe.
+
+$ tgc net <DIR>/data --lang es
+exit 0
+--- stdout
+Fuente: electrum. Proxy: auto. Servidor Electrum: tcp://127.0.0.1:1. Electrum sin Tor: no permitido.
+
+$ tgc net <DIR>/data --lang en
+exit 0
+--- stdout
+Source: electrum. Proxy: auto. Electrum server: tcp://127.0.0.1:1. Electrum without Tor: not allowed.
+
+$ tgc net <DIR>/data --json --lang es
+exit 0
+--- stdout
+{
+  "source": "electrum",
+  "proxy": "auto",
+  "electrum": "tcp://127.0.0.1:1",
+  "peers": [],
+  "clearnet": false
+}
+
+$ tgc net <DIR>/data --json --lang en
+exit 0
+--- stdout
+{
+  "source": "electrum",
+  "proxy": "auto",
+  "electrum": "tcp://127.0.0.1:1",
+  "peers": [],
+  "clearnet": false
+}
+
+$ tgc sync <DIR>/data
+exit 0
+--- stdout
+Sincronizado hasta el bloque 20: 5 transacciones, 5 monedas sin gastar.
+- cj parece un coinjoin: cuenta como transacción normal hasta que lo confirmes (tgc coinjoin confirm).
+- 4 depósito(s) sin etiquetar: no se pueden gastar hasta etiquetarlos (tgc label).
+
+$ tgc sync <DIR>/data --json --lang es
+exit 0
+--- stdout
+{
+  "tip_height": 20,
+  "source": "electrum",
+  "route": null,
+  "transactions": 5,
+  "unspent": 5,
+  "new_candidates": [],
+  "warnings": [
+    {
+      "kind": "pending_coinjoin",
+      "txid": "cj"
+    }
+  ],
+  "unlabelled": [
+    "aa:0",
+    "bb:1",
+    "dd:0",
+    "ee:0"
+  ],
+  "suggested": []
+}
+
+$ tgc sync <DIR>/data --json --lang en
+exit 0
+--- stdout
+{
+  "tip_height": 20,
+  "source": "electrum",
+  "route": null,
+  "transactions": 5,
+  "unspent": 5,
+  "new_candidates": [],
+  "warnings": [
+    {
+      "kind": "pending_coinjoin",
+      "txid": "cj"
+    }
+  ],
+  "unlabelled": [
+    "aa:0",
+    "bb:1",
+    "dd:0",
+    "ee:0"
+  ],
+  "suggested": []
+}
+
+$ tgc label <DIR>/data --lang es
+exit 0
+--- stdout
+No hay sugerencias para ningún depósito sin etiquetar.
+
+$ tgc label <DIR>/data --lang en
+exit 0
+--- stdout
+No suggestions for any unlabelled deposit.
+
+$ tgc label <DIR>/data aa:0 --lang es
+exit 0
+--- stdout
+No hay sugerencias para aa:0: etiquétala con tgc label <dir> aa:0 <CLASE[:proveedor]>.
+
+$ tgc label <DIR>/data aa:0 --lang en
+exit 0
+--- stdout
+No suggestions for aa:0: label it with tgc label <dir> aa:0 <CLASS[:provider]>.
+
+$ tgc label <DIR>/data aa KYC:Kraken
+exit 0
+--- stdout
+aa: origen KYC:Kraken.
+
+$ tgc label <DIR>/data bb:1 KYC:Kraken
+exit 0
+--- stdout
+bb:1: origen KYC:Kraken.
+
+$ tgc label <DIR>/data dd KYC:Bitstamp
+exit 0
+--- stdout
+dd: origen KYC:Bitstamp.
+
+$ tgc label <DIR>/data ee:0 F2F-anon
+exit 0
+--- stdout
+ee:0: origen F2F-anon.
+
+$ tgc label <DIR>/data zz:0 KYC
+exit 2
+--- stdout
+--- stderr
+Error: zz:0 no es un depósito de esta cartera.
+
+$ tgc coinjoin list <DIR>/data --lang es
+exit 0
+--- stdout
+cj [pendiente] 1 entrada(s) tuya(s), 2 ajena(s); salidas iguales: 3 x 5.000.000
+
+$ tgc coinjoin list <DIR>/data --lang en
+exit 0
+--- stdout
+cj [pending] 1 own input(s), 2 foreign; equal outputs: 3 x 5,000,000
+
+$ tgc coinjoin list <DIR>/data --json --lang es
+exit 0
+--- stdout
+[
+  {
+    "txid": "cj",
+    "status": "pending",
+    "coordinator": null,
+    "own_inputs": 1,
+    "foreign_inputs": 2,
+    "k": {
+      "5000000": 3
+    }
+  }
+]
+
+$ tgc coinjoin list <DIR>/data --json --lang en
+exit 0
+--- stdout
+[
+  {
+    "txid": "cj",
+    "status": "pending",
+    "coordinator": null,
+    "own_inputs": 1,
+    "foreign_inputs": 2,
+    "k": {
+      "5000000": 3
+    }
+  }
+]
+
+$ tgc eval <DIR>/data --coins cj:0 --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+Nota: cj tiene forma de coinjoin y está sin confirmar. De ella descienden: cj:0. Mientras no la confirmes, se trata como una transacción normal (lo más pesimista) y el veredicto puede cambiar. Para decidir: tgc coinjoin confirm <DIR>/data cj o tgc coinjoin reject <DIR>/data cj.
+
+$ tgc eval <DIR>/data --coins cj:0 --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+Note: cj looks like a coinjoin and is not confirmed yet. These coins descend from it: cj:0. Until you confirm it, it counts as a normal transaction (the most pessimistic reading) and the verdict may change. To decide: tgc coinjoin confirm <DIR>/data cj or tgc coinjoin reject <DIR>/data cj.
+
+$ tgc coinjoin confirm <DIR>/data cj --coordinator kruw
+exit 0
+--- stdout
+cj: coinjoin confirmado.
+
+$ tgc coinjoin list <DIR>/data --lang es
+exit 0
+--- stdout
+cj [coinjoin confirmado] 1 entrada(s) tuya(s), 2 ajena(s); salidas iguales: 3 x 5.000.000
+
+$ tgc coinjoin list <DIR>/data --lang en
+exit 0
+--- stdout
+cj [confirmed coinjoin] 1 own input(s), 2 foreign; equal outputs: 3 x 5,000,000
+
+$ tgc sync <DIR>/data --lang es
+exit 0
+--- stdout
+Sincronizado hasta el bloque 20: 5 transacciones, 5 monedas sin gastar.
+
+$ tgc sync <DIR>/data --lang en
+exit 0
+--- stdout
+Synced up to block 20: 5 transactions, 5 unspent coins.
+
+$ tgc eval <DIR>/data --coins aa:0,bb:1 --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval <DIR>/data --coins aa:0,bb:1 --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc eval <DIR>/data --coins aa:0,bb:1 --json --lang es
+exit 0
+--- stdout
+{
+  "coins": [
+    "aa:0",
+    "bb:1"
+  ],
+  "profile": "standard",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "aa",
+            "bb"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval <DIR>/data --coins aa:0,bb:1 --json --lang en
+exit 0
+--- stdout
+{
+  "coins": [
+    "aa:0",
+    "bb:1"
+  ],
+  "profile": "standard",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "aa",
+            "bb"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval <DIR>/data --coins cj:0,cj:3 --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 1,26 bits (2.526 sats). Cadena 1,26, destinatario 1,26.
+- cj:3 es el cambio de la entrada que produjo cj:0: juntarlas revela cuál de las 3 salidas es tuya.
+- cj:0 aún no ha madurado: tiene 2,4 posibles orígenes (mínimo 20). Le faltan unas 13 rondas.
+- cj:0 salió de su última ronda hace 7 bloques (enfriamiento de 144 bloques).
+- Anula la mezcla de tu moneda de Bitstamp: pasa de 2 posibles orígenes a 1.
+
+$ tgc eval <DIR>/data --coins cj:0,cj:3 --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 1.26 bits (2,526 sats). Chain 1.26, recipient 1.26.
+- cj:3 is the change of the input that produced cj:0: merging them reveals which of the 3 outputs is yours.
+- cj:0 has not matured yet: it has 2.4 possible origins (minimum 20). It needs about 13 more rounds.
+- cj:0 left its last round 7 blocks ago (cooldown of 144 blocks).
+- It cancels the mixing of your coin from Bitstamp: from 2 possible origins to 1.
+
+$ tgc eval <DIR>/data --coins cj:0,cj:3 --json --lang es
+exit 1
+--- stdout
+{
+  "coins": [
+    "cj:0",
+    "cj:3"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R2",
+    "R3",
+    "R9"
+  ],
+  "bits": 1.2630344058337937,
+  "bits_per_observer": {
+    "chain": 1.2630344058337937,
+    "recipient": 1.2630344058337937
+  },
+  "sats": 2526.0688116675874,
+  "explanations": [
+    "cj:3 es el cambio de la entrada que produjo cj:0: juntarlas revela cuál de las 3 salidas es tuya.",
+    "cj:0 aún no ha madurado: tiene 2,4 posibles orígenes (mínimo 20). Le faltan unas 13 rondas.",
+    "cj:0 salió de su última ronda hace 7 bloques (enfriamiento de 144 bloques).",
+    "Anula la mezcla de tu moneda de Bitstamp: pasa de 2 posibles orígenes a 1."
+  ],
+  "findings": [
+    {
+      "rule": "R2",
+      "verdict": "block",
+      "data": {
+        "mixed": "cj:0",
+        "linked": "cj:3",
+        "round": "cj",
+        "input": "dd:0",
+        "k": 3,
+        "toxic_change": true
+      }
+    },
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "cj:0",
+        "anonset": 2.4,
+        "a_min": 20,
+        "hops": 1,
+        "min_hops": 1,
+        "rounds_left": 13
+      }
+    },
+    {
+      "rule": "R9",
+      "verdict": "info",
+      "data": {
+        "coin": "cj:0",
+        "elapsed": 7,
+        "cooldown": 144
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval <DIR>/data --coins cj:0,cj:3 --json --lang en
+exit 1
+--- stdout
+{
+  "coins": [
+    "cj:0",
+    "cj:3"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R2",
+    "R3",
+    "R9"
+  ],
+  "bits": 1.2630344058337937,
+  "bits_per_observer": {
+    "chain": 1.2630344058337937,
+    "recipient": 1.2630344058337937
+  },
+  "sats": 2526.0688116675874,
+  "explanations": [
+    "cj:3 is the change of the input that produced cj:0: merging them reveals which of the 3 outputs is yours.",
+    "cj:0 has not matured yet: it has 2.4 possible origins (minimum 20). It needs about 13 more rounds.",
+    "cj:0 left its last round 7 blocks ago (cooldown of 144 blocks).",
+    "It cancels the mixing of your coin from Bitstamp: from 2 possible origins to 1."
+  ],
+  "findings": [
+    {
+      "rule": "R2",
+      "verdict": "block",
+      "data": {
+        "mixed": "cj:0",
+        "linked": "cj:3",
+        "round": "cj",
+        "input": "dd:0",
+        "k": 3,
+        "toxic_change": true
+      }
+    },
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "cj:0",
+        "anonset": 2.4,
+        "a_min": 20,
+        "hops": 1,
+        "min_hops": 1,
+        "rounds_left": 13
+      }
+    },
+    {
+      "rule": "R9",
+      "verdict": "info",
+      "data": {
+        "coin": "cj:0",
+        "elapsed": 7,
+        "cooldown": 144
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval <DIR>/data --coins aa:0 --coinjoin --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+
+$ tgc eval <DIR>/data --coins aa:0 --coinjoin --lang en
+exit 0
+--- stdout
+Verdict: Permit
+
+$ tgc eval <DIR>/data --coins aa:0 --coinjoin --json --lang es
+exit 0
+--- stdout
+{
+  "coins": [
+    "aa:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval <DIR>/data --coins aa:0 --coinjoin --json --lang en
+exit 0
+--- stdout
+{
+  "coins": [
+    "aa:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc genome <DIR>/data cj:0 --lang es
+exit 0
+--- stdout
+Moneda cj:0
+Fundadores: Bitstamp (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 2, destinatario 2
+Saltos ciegos: 1
+Necesita 13 rondas más para madurar.
+
+$ tgc genome <DIR>/data cj:0 --lang en
+exit 0
+--- stdout
+Coin cj:0
+Founders: Bitstamp (KYC)
+Group: identified
+Possible origins: chain 2, recipient 2
+Blind hops: 1
+It needs 13 rounds more to mature.
+
+$ tgc genome <DIR>/data cj:0 --json --lang es
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj:0",
+  "founders": [
+    "dd"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 2.4,
+    "recipient": 2.4
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.8263888888888888,
+  "rounds_left": 13,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome <DIR>/data cj:0 --json --lang en
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj:0",
+  "founders": [
+    "dd"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 2.4,
+    "recipient": 2.4
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.8263888888888888,
+  "rounds_left": 13,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc max <DIR>/data --feerate 2 --lang es
+exit 0
+--- stdout
+Saldo total: 6.940.000 sats. Gastable en varias transacciones: 1.940.000 sats.
+Máximo sin bloqueo: 1.489.508 sats con aa:0, bb:1, cj:3 (comisión 492). Veredicto: Informativo.
+  - Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Con un corte de rastro (fedimint) se podría pagar hasta 6.456.296 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max <DIR>/data --feerate 2 --lang en
+exit 0
+--- stdout
+Total balance: 6,940,000 sats. Spendable in several transactions: 1,940,000 sats.
+Most without a block: 1,489,508 sats with aa:0, bb:1, cj:3 (fee 492). Verdict: Info.
+  - It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+With a trail cut (fedimint) up to 6,456,296 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max <DIR>/data --feerate 2 --json --lang es
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "total": 6940000,
+  "spendable": 1940000,
+  "excluded": {
+    "cj:0": [
+      "R3",
+      "R9"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 6456296
+}
+
+$ tgc max <DIR>/data --feerate 2 --json --lang en
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked."
+    ]
+  },
+  "total": 6940000,
+  "spendable": 1940000,
+  "excluded": {
+    "cj:0": [
+      "R3",
+      "R9"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 6456296
+}
+
+$ tgc pockets <DIR>/data --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 1.490.000 sats en 3 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: aa:0, bb:1, cj:3.
+  En una transacción, sin bloqueo: 1.489.508 sats con 3 monedas (aa:0, bb:1, cj:3).
+  - Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Bolsillo 2 (sin rastro): 450.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: ee:0.
+  En una transacción, sin bloqueo: 449.780 sats con 1 moneda (ee:0).
+Aparte: cj:0 (R3, R9), no se puede gastar ni sola. Necesita 13 rondas más para madurar.
+
+$ tgc pockets <DIR>/data --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 1,490,000 sats in 3 coins. Spending it whole: Info, 0.00 bits.
+  Coins: aa:0, bb:1, cj:3.
+  In one transaction, without a block: 1,489,508 sats with 3 coins (aa:0, bb:1, cj:3).
+  - It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Pocket 2 (untraced): 450,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: ee:0.
+  In one transaction, without a block: 449,780 sats with 1 coin (ee:0).
+Apart: cj:0 (R3, R9), it cannot be spent even alone. It needs 13 rounds more to mature.
+
+$ tgc pockets <DIR>/data --json --lang es
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "aa:0",
+        "bb:1",
+        "cj:3"
+      ],
+      "total": 1490000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "aa:0",
+          "bb:1",
+          "cj:3"
+        ],
+        "amount": 1489508,
+        "gross": 1490000,
+        "fee": 492,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "ee:0"
+      ],
+      "total": 450000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "ee:0"
+        ],
+        "amount": 449780,
+        "gross": 450000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "cj:0",
+      "rules": [
+        "R3",
+        "R9"
+      ],
+      "rounds_left": 13,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc pockets <DIR>/data --json --lang en
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "aa:0",
+        "bb:1",
+        "cj:3"
+      ],
+      "total": 1490000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "aa:0",
+          "bb:1",
+          "cj:3"
+        ],
+        "amount": 1489508,
+        "gross": 1490000,
+        "fee": 492,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "ee:0"
+      ],
+      "total": 450000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "ee:0"
+        ],
+        "amount": 449780,
+        "gross": 450000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "cj:0",
+      "rules": [
+        "R3",
+        "R9"
+      ],
+      "rounds_left": 13,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc exclusions <DIR>/data --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  cj:3  990.000 sats  Bitstamp  (R2) cj:3 es el cambio tóxico de la ronda de cj:0: entrar juntas deshace la mezcla. Se queda cj:0, que es la que gana con la ronda.
+  ee:0  450.000 sats  ee  (R1) ee:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: aa:0, bb:1, cj:0.
+
+$ tgc exclusions <DIR>/data --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  cj:3  990,000 sats  Bitstamp  (R2) cj:3 is the toxic change of the round of cj:0: going in together undoes the mix. cj:0 stays, since it is the one the round helps.
+  ee:0  450,000 sats  ee  (R1) ee:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: aa:0, bb:1, cj:0.
+
+$ tgc exclusions <DIR>/data --json --lang es
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "keep_soft": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "excluded": [
+    {
+      "coin": "cj:3",
+      "txid": "cj",
+      "n": 3,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj:3 es el cambio tóxico de la ronda de cj:0: entrar juntas deshace la mezcla. Se queda cj:0, que es la que gana con la ronda."
+    },
+    {
+      "coin": "ee:0",
+      "txid": "ee",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "ee:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj",
+        3,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "ee",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions <DIR>/data --json --lang en
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "keep_soft": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "excluded": [
+    {
+      "coin": "cj:3",
+      "txid": "cj",
+      "n": 3,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj:3 is the toxic change of the round of cj:0: going in together undoes the mix. cj:0 stays, since it is the one the round helps."
+    },
+    {
+      "coin": "ee:0",
+      "txid": "ee",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "ee:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj",
+        3,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "ee",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions <DIR>/data --rpc --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  cj:3  990.000 sats  Bitstamp  (R2) cj:3 es el cambio tóxico de la ronda de cj:0: entrar juntas deshace la mezcla. Se queda cj:0, que es la que gana con la ronda.
+  ee:0  450.000 sats  ee  (R1) ee:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: aa:0, bb:1, cj:0.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj",3,true]}' 'http://127.0.0.1:37128/<cartera>'
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["ee",0,true]}' 'http://127.0.0.1:37128/<cartera>'
+
+$ tgc exclusions <DIR>/data --rpc --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  cj:3  990,000 sats  Bitstamp  (R2) cj:3 is the toxic change of the round of cj:0: going in together undoes the mix. cj:0 stays, since it is the one the round helps.
+  ee:0  450,000 sats  ee  (R1) ee:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: aa:0, bb:1, cj:0.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj",3,true]}' 'http://127.0.0.1:37128/<cartera>'
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["ee",0,true]}' 'http://127.0.0.1:37128/<cartera>'
+
+$ tgc exclusions <DIR>/data --rpc --json --lang es
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "keep_soft": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "excluded": [
+    {
+      "coin": "cj:3",
+      "txid": "cj",
+      "n": 3,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj:3 es el cambio tóxico de la ronda de cj:0: entrar juntas deshace la mezcla. Se queda cj:0, que es la que gana con la ronda."
+    },
+    {
+      "coin": "ee:0",
+      "txid": "ee",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "ee:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj",
+        3,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "ee",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions <DIR>/data --rpc --json --lang en
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "keep_soft": [
+    "aa:0",
+    "bb:1",
+    "cj:0"
+  ],
+  "excluded": [
+    {
+      "coin": "cj:3",
+      "txid": "cj",
+      "n": 3,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj:3 is the toxic change of the round of cj:0: going in together undoes the mix. cj:0 stays, since it is the one the round helps."
+    },
+    {
+      "coin": "ee:0",
+      "txid": "ee",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "ee:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj",
+        3,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "ee",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc profile <DIR>/data --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile <DIR>/data --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile <DIR>/data --json --lang es
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc profile <DIR>/data --json --lang en
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --lang es
+exit 0
+--- stdout
+Fuera de la selección: cj:0 (R3, R9). Rondas que le faltan para madurar: 13.
+Opción 1: aa:0
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 199.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 2: bb:1
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 99.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 3: cj:3
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 889.718 (gastarlo después: 680). Veredicto: Permitir.
+psbt:aa:0>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --lang en
+exit 0
+--- stdout
+Left out: cj:0 (R3, R9). Rounds it still needs to mature: 13.
+Option 1: aa:0
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 199,718 (spending it later: 680). Verdict: Permit.
+Option 2: bb:1
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 99,718 (spending it later: 680). Verdict: Permit.
+Option 3: cj:3
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 889,718 (spending it later: 680). Verdict: Permit.
+psbt:aa:0>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --json --lang es
+exit 0
+--- stdout
+{
+  "excluded": {
+    "cj:0": [
+      "R3",
+      "R9"
+    ]
+  },
+  "rounds_left": {
+    "cj:0": 13
+  },
+  "left_out": [],
+  "waiting": [],
+  "waiting_could_pay": null,
+  "method": "bnb",
+  "proposals": [
+    {
+      "coins": [
+        "aa:0"
+      ],
+      "total": 962.0,
+      "privacy_sats": 0.0,
+      "bits": 0.0,
+      "fee": 282,
+      "change": 199718,
+      "change_cost": 680,
+      "vsize": 141,
+      "verdict": "permit",
+      "rules": [],
+      "explanations": [],
+      "unconfirmed": []
+    },
+    {
+      "coins": [
+        "bb:1"
+      ],
+      "total": 962.0,
+      "privacy_sats": 0.0,
+      "bits": 0.0,
+      "fee": 282,
+      "change": 99718,
+      "change_cost": 680,
+      "vsize": 141,
+      "verdict": "permit",
+      "rules": [],
+      "explanations": [],
+      "unconfirmed": []
+    },
+    {
+      "coins": [
+        "cj:3"
+      ],
+      "total": 962.0,
+      "privacy_sats": 0.0,
+      "bits": 0.0,
+      "fee": 282,
+      "change": 889718,
+      "change_cost": 680,
+      "vsize": 141,
+      "verdict": "permit",
+      "rules": [],
+      "explanations": [],
+      "unconfirmed": []
+    }
+  ],
+  "option": 1,
+  "txid": "47310a77873916c10b2ab39f74d65ed9353ceb96af567346d732fc0efaa4a6f0",
+  "psbt": "psbt:aa:0>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000",
+  "pending_candidates": {},
+  "cut_plan": null
+}
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --json --lang en
+exit 0
+--- stdout
+{
+  "excluded": {
+    "cj:0": [
+      "R3",
+      "R9"
+    ]
+  },
+  "rounds_left": {
+    "cj:0": 13
+  },
+  "left_out": [],
+  "waiting": [],
+  "waiting_could_pay": null,
+  "method": "bnb",
+  "proposals": [
+    {
+      "coins": [
+        "aa:0"
+      ],
+      "total": 962.0,
+      "privacy_sats": 0.0,
+      "bits": 0.0,
+      "fee": 282,
+      "change": 199718,
+      "change_cost": 680,
+      "vsize": 141,
+      "verdict": "permit",
+      "rules": [],
+      "explanations": [],
+      "unconfirmed": []
+    },
+    {
+      "coins": [
+        "bb:1"
+      ],
+      "total": 962.0,
+      "privacy_sats": 0.0,
+      "bits": 0.0,
+      "fee": 282,
+      "change": 99718,
+      "change_cost": 680,
+      "vsize": 141,
+      "verdict": "permit",
+      "rules": [],
+      "explanations": [],
+      "unconfirmed": []
+    },
+    {
+      "coins": [
+        "cj:3"
+      ],
+      "total": 962.0,
+      "privacy_sats": 0.0,
+      "bits": 0.0,
+      "fee": 282,
+      "change": 889718,
+      "change_cost": 680,
+      "vsize": 141,
+      "verdict": "permit",
+      "rules": [],
+      "explanations": [],
+      "unconfirmed": []
+    }
+  ],
+  "option": 1,
+  "txid": "47310a77873916c10b2ab39f74d65ed9353ceb96af567346d732fc0efaa4a6f0",
+  "psbt": "psbt:aa:0>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000",
+  "pending_candidates": {},
+  "cut_plan": null
+}
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --option 2 --lang es
+exit 0
+--- stdout
+Fuera de la selección: cj:0 (R3, R9). Rondas que le faltan para madurar: 13.
+Opción 1: aa:0
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 199.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 2: bb:1
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 99.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 3: cj:3
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 889.718 (gastarlo después: 680). Veredicto: Permitir.
+psbt:bb:1>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --option 2 --lang en
+exit 0
+--- stdout
+Left out: cj:0 (R3, R9). Rounds it still needs to mature: 13.
+Option 1: aa:0
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 199,718 (spending it later: 680). Verdict: Permit.
+Option 2: bb:1
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 99,718 (spending it later: 680). Verdict: Permit.
+Option 3: cj:3
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 889,718 (spending it later: 680). Verdict: Permit.
+psbt:bb:1>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --exclude aa:0 --lang es
+exit 0
+--- stdout
+Fuera de la selección: cj:0 (R3, R9). Rondas que le faltan para madurar: 13.
+Sin usar por elección tuya: aa:0.
+Opción 1: bb:1
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 99.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 2: cj:3
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 889.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 3: ee:0
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 349.718 (gastarlo después: 680). Veredicto: Permitir.
+psbt:bb:1>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --exclude aa:0 --lang en
+exit 0
+--- stdout
+Left out: cj:0 (R3, R9). Rounds it still needs to mature: 13.
+Not used, as you asked: aa:0.
+Option 1: bb:1
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 99,718 (spending it later: 680). Verdict: Permit.
+Option 2: cj:3
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 889,718 (spending it later: 680). Verdict: Permit.
+Option 3: ee:0
+  Total cost 962 sats: privacy 0 (0.00 bits), fee 282, change 349,718 (spending it later: 680). Verdict: Permit.
+psbt:bb:1>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 90000000 --lang es
+exit 1
+--- stdout
+Fuera de la selección: cj:0 (R3, R9). Rondas que le faltan para madurar: 13.
+No hay ninguna combinación que pague 90.000.000 sats sin bloqueo con el perfil Por defecto.
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 90000000 --lang en
+exit 1
+--- stdout
+Left out: cj:0 (R3, R9). Rounds it still needs to mature: 13.
+No combination pays 90,000,000 sats without a block under the Default profile.
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --max --lang es
+exit 0
+--- stdout
+Saldo total: 6.940.000 sats. Gastable en varias transacciones: 1.940.000 sats.
+Máximo sin bloqueo: 1.489.508 sats con aa:0, bb:1, cj:3 (comisión 492). Veredicto: Informativo.
+  - Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Se envía el máximo sin aviso grave: 1.489.508 sats.
+psbt:aa:0,bb:1,cj:3>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:1489508
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --max --lang en
+exit 0
+--- stdout
+Total balance: 6,940,000 sats. Spendable in several transactions: 1,940,000 sats.
+Most without a block: 1,489,508 sats with aa:0, bb:1, cj:3 (fee 492). Verdict: Info.
+  - It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Sending the most without a serious warning: 1,489,508 sats.
+psbt:aa:0,bb:1,cj:3>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:1489508
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --max --json --lang es
+exit 0
+--- stdout
+{
+  "no_block": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "txid": "e59653f2e7ac55a061248ef6bd422574ac5dfc5c869cb56f696967649671bab7",
+  "psbt": "psbt:aa:0,bb:1,cj:3>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:1489508"
+}
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --max --json --lang en
+exit 0
+--- stdout
+{
+  "no_block": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "aa:0",
+      "bb:1",
+      "cj:3"
+    ],
+    "amount": 1489508,
+    "gross": 1490000,
+    "fee": 492,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked."
+    ]
+  },
+  "txid": "e59653f2e7ac55a061248ef6bd422574ac5dfc5c869cb56f696967649671bab7",
+  "psbt": "psbt:aa:0,bb:1,cj:3>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:1489508"
+}
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --psbt <DIR>/pay.psbt
+exit 0
+--- stdout
+Fuera de la selección: cj:0 (R3, R9). Rondas que le faltan para madurar: 13.
+Opción 1: aa:0
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 199.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 2: bb:1
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 99.718 (gastarlo después: 680). Veredicto: Permitir.
+Opción 3: cj:3
+  Coste total 962 sats: privacidad 0 (0,00 bits), comisión 282, cambio 889.718 (gastarlo después: 680). Veredicto: Permitir.
+PSBT de la opción 1 escrita en <DIR>/pay.psbt (txid 47310a77873916c10b2ab39f74d65ed9353ceb96af567346d732fc0efaa4a6f0). Fírmala en tu cartera fría. Este archivo no va cifrado.
+
+$ tgc send <DIR>/data --to bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq --feerate 2 --amount 100000 --psbt <DIR>/pay.psbt
+exit 2
+--- stdout
+--- stderr
+Error: <DIR>/pay.psbt ya existe: usa --force para sobrescribirlo.
+
+# pay.psbt
+psbt:aa:0>bcrt1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq:100000
+
+$ tgc profile <DIR>/data --base strict --set a_min=10
+exit 0
+--- stdout
+Perfil activo: Máxima privacidad, con cambios:
+Tabla de mezclas: identificado con coste, rastro financiero con coste, sin rastro con coste, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): bloqueo.
+- a_min: 10 (de serie: 50)
+Guardado.
+
+$ tgc profile <DIR>/data --lang es
+exit 0
+--- stdout
+Perfil activo: Máxima privacidad, con cambios:
+Tabla de mezclas: identificado con coste, rastro financiero con coste, sin rastro con coste, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): bloqueo.
+- a_min: 10 (de serie: 50)
+
+$ tgc profile <DIR>/data --lang en
+exit 0
+--- stdout
+Active profile: Maximum privacy, with changes:
+Mixing table: identified at a cost, financial trail at a cost, untraced at a cost, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): block.
+- a_min: 10 (built-in: 50)
+
+$ tgc profile <DIR>/data --reset
+exit 0
+--- stdout
+Perfil activo: Máxima privacidad.
+Tabla de mezclas: identificado con coste, rastro financiero con coste, sin rastro con coste, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): bloqueo.
+Guardado.
+
+$ tgc profile <DIR>/data --base standard
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+Guardado.
+
+$ tgc labels export <DIR>/data <DIR>/labels.jsonl
+exit 0
+--- stdout
+Escritos 4 registros en <DIR>/labels.jsonl. Este archivo no va cifrado.
+
+# labels.jsonl
+{"type": "tx", "ref": "aa", "label": "tgc:KYC:Kraken"}
+{"type": "output", "ref": "bb:1", "label": "tgc:KYC:Kraken"}
+{"type": "tx", "ref": "dd", "label": "tgc:KYC:Bitstamp"}
+{"type": "output", "ref": "ee:0", "label": "tgc:F2F-anon"}
+
+$ tgc labels export <DIR>/data <DIR>/labels.jsonl
+exit 2
+--- stdout
+--- stderr
+Error: <DIR>/labels.jsonl ya existe: usa --force para sobrescribirlo.
+
+$ tgc labels import <DIR>/data <DIR>/labels.jsonl --lang es
+exit 0
+--- stdout
+Ninguna etiqueta asigna un origen nuevo.
+
+$ tgc labels import <DIR>/data <DIR>/labels.jsonl --lang en
+exit 0
+--- stdout
+No label assigns a new origin.
+
+$ tgc cut plan <DIR>/data --amount 250000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 250.000 sats: hasta 1.489.508 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 250.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  ee:0: 450.000 sats; minería 244, servicio 2.249; vuelven unos 447.507
+Se envían 450.000 sats, el corte cuesta unos 2.493 (0,6 %) y vuelven unos 447.507. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj: 1 moneda, 5.000.000 sats (72,0 % de lo que tienes)
+
+$ tgc cut plan <DIR>/data --amount 250000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 250,000 sats: up to 1,489,508 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 250,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  ee:0: 450,000 sats; mining 244, service 2,249; about 447,507 come back
+450,000 sats go out, the cut costs about 2,493 (0.6 %) and about 447,507 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj: 1 coin, 5,000,000 sats (72.0 % of what you have)
+
+$ tgc cut new <DIR>/data c1 --kind fedimint --return bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+exit 0
+--- stdout
+Corte c1 (fedimint) creado; la vuelta irá a bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd. Envía cada moneda con «tgc cut send».
+
+$ tgc cut new <DIR>/data c2 --kind zcash --return bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+exit 0
+--- stdout
+Corte c2 (zcash) creado; la vuelta irá a bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq. Envía cada moneda con «tgc cut send».
+
+$ tgc cut new <DIR>/data Bad --kind zcash --return bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+exit 2
+--- stdout
+--- stderr
+Error: Id de corte no válido: Bad. Usa minúsculas, cifras y guiones, hasta 16.
+
+$ tgc cut config <DIR>/data
+exit 0
+--- stdout
+Ajustes de cortes: espera mínima 1.008 bloques; tolerancia de importe 5,0 %; mínimo por moneda 50.000 sats; se ofrece un corte solo ante bloqueo; pago grande previsto: ninguno.
+Comisión de cada tipo de corte:
+  Fedimint: 0,50 % + 0 sats (de serie)
+  Cashu: 0,60 % + 0 sats (de serie)
+  Monero: 3,00 % + 0 sats (de serie)
+  Zcash: 2,00 % + 0 sats (de serie)
+  Otro: 1,00 % + 0 sats (de serie)
+
+$ tgc cut config <DIR>/data --min-wait 500 --tolerance 3
+exit 0
+--- stdout
+Ajustes de cortes: espera mínima 500 bloques; tolerancia de importe 3,0 %; mínimo por moneda 50.000 sats; se ofrece un corte solo ante bloqueo; pago grande previsto: ninguno.
+Comisión de cada tipo de corte:
+  Fedimint: 0,50 % + 0 sats (de serie)
+  Cashu: 0,60 % + 0 sats (de serie)
+  Monero: 3,00 % + 0 sats (de serie)
+  Zcash: 2,00 % + 0 sats (de serie)
+  Otro: 1,00 % + 0 sats (de serie)
+
+$ tgc cut config <DIR>/data --fee fedimint=1+100 --planned 250000
+exit 0
+--- stdout
+Ajustes de cortes: espera mínima 500 bloques; tolerancia de importe 3,0 %; mínimo por moneda 50.000 sats; se ofrece un corte solo ante bloqueo; pago grande previsto: 250.000 sats.
+Comisión de cada tipo de corte:
+  Fedimint: 1,00 % + 100 sats
+  Cashu: 0,60 % + 0 sats (de serie)
+  Monero: 3,00 % + 0 sats (de serie)
+  Zcash: 2,00 % + 0 sats (de serie)
+  Otro: 1,00 % + 0 sats (de serie)
+
+$ tgc cut config <DIR>/data --lang es
+exit 0
+--- stdout
+Ajustes de cortes: espera mínima 500 bloques; tolerancia de importe 3,0 %; mínimo por moneda 50.000 sats; se ofrece un corte solo ante bloqueo; pago grande previsto: 250.000 sats.
+Comisión de cada tipo de corte:
+  Fedimint: 1,00 % + 100 sats
+  Cashu: 0,60 % + 0 sats (de serie)
+  Monero: 3,00 % + 0 sats (de serie)
+  Zcash: 2,00 % + 0 sats (de serie)
+  Otro: 1,00 % + 0 sats (de serie)
+
+$ tgc cut config <DIR>/data --lang en
+exit 0
+--- stdout
+Cut settings: minimum wait 500 blocks; amount tolerance 3.0 %; minimum per coin 50,000 sats; a cut is offered only before a block; planned large payment: 250,000 sats.
+Fee of each kind of cut:
+  Fedimint: 1.00 % + 100 sats
+  Cashu: 0.60 % + 0 sats (default)
+  Monero: 3.00 % + 0 sats (default)
+  Zcash: 2.00 % + 0 sats (default)
+  Other: 1.00 % + 0 sats (default)
+
+$ tgc cut list <DIR>/data --lang es
+exit 0
+--- stdout
+Corte c1 (fedimint): previsto (no ha salido nada).
+  dirección de vuelta: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+Corte c2 (zcash): previsto (no ha salido nada).
+  dirección de vuelta: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc cut list <DIR>/data --lang en
+exit 0
+--- stdout
+Cut c1 (fedimint): planned (nothing sent).
+  return address: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+Cut c2 (zcash): planned (nothing sent).
+  return address: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc cut send <DIR>/data c1 --coin aa:0 --to bcrt1qpppppppppppppppppppppppppppppppppppppp --feerate 2
+exit 0
+--- stdout
+Envía aa:0 entera (299.780 sats) al corte c1:
+psbt:aa:0>bcrt1qpppppppppppppppppppppppppppppppppppppp:299780
+No borres la cartera caliente del corte c1 hasta que la vuelta esté confirmada y se cierren las ventanas de reembolso del servicio.
+
+$ tgc cut list <DIR>/data --lang es
+exit 0
+--- stdout
+Corte c1 (fedimint): previsto (no ha salido nada).
+  dirección de vuelta: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  por enviar: aa:0 (300.000 sats)
+Corte c2 (zcash): previsto (no ha salido nada).
+  dirección de vuelta: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc cut list <DIR>/data --lang en
+exit 0
+--- stdout
+Cut c1 (fedimint): planned (nothing sent).
+  return address: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  to send: aa:0 (300,000 sats)
+Cut c2 (zcash): planned (nothing sent).
+  return address: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc cut list <DIR>/data --json --lang es
+exit 0
+--- stdout
+[
+  {
+    "id": "c1",
+    "kind": "fedimint",
+    "state": "planned",
+    "quality": "none",
+    "reasons": [],
+    "wait": null,
+    "addresses": [
+      "bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd"
+    ],
+    "to_send": [
+      "aa:0"
+    ],
+    "sent": [],
+    "returns": []
+  },
+  {
+    "id": "c2",
+    "kind": "zcash",
+    "state": "planned",
+    "quality": "none",
+    "reasons": [],
+    "wait": null,
+    "addresses": [
+      "bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq"
+    ],
+    "to_send": [],
+    "sent": [],
+    "returns": []
+  }
+]
+
+$ tgc cut list <DIR>/data --json --lang en
+exit 0
+--- stdout
+[
+  {
+    "id": "c1",
+    "kind": "fedimint",
+    "state": "planned",
+    "quality": "none",
+    "reasons": [],
+    "wait": null,
+    "addresses": [
+      "bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd"
+    ],
+    "to_send": [
+      "aa:0"
+    ],
+    "sent": [],
+    "returns": []
+  },
+  {
+    "id": "c2",
+    "kind": "zcash",
+    "state": "planned",
+    "quality": "none",
+    "reasons": [],
+    "wait": null,
+    "addresses": [
+      "bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq"
+    ],
+    "to_send": [],
+    "sent": [],
+    "returns": []
+  }
+]
+
+$ tgc sync <DIR>/data
+exit 0
+--- stdout
+Sincronizado hasta el bloque 2010: 7 transacciones, 5 monedas sin gastar.
+- Corte c1: En el corte c1, la vuelta rr se parece demasiado a lo que salió con aa:0 (menos de un 3,0 % de diferencia): un observador puede casarlas. La vuelta conserva la ascendencia de lo enviado.
+
+$ tgc cut list <DIR>/data --lang es
+exit 0
+--- stdout
+Corte c1 (fedimint): vuelto.
+  dirección de vuelta: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  salió aa:0: 299.780 sats en dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (bloque 30)
+  volvió rr:0: 296.000 sats en rr (bloque 2000)
+  En el corte c1, la vuelta rr se parece demasiado a lo que salió con aa:0 (menos de un 3,0 % de diferencia): un observador puede casarlas. La vuelta conserva la ascendencia de lo enviado.
+Corte c2 (zcash): previsto (no ha salido nada).
+  dirección de vuelta: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc cut list <DIR>/data --lang en
+exit 0
+--- stdout
+Cut c1 (fedimint): returned.
+  return address: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  sent aa:0: 299,780 sats in dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (block 30)
+  came back rr:0: 296,000 sats in rr (block 2000)
+  In cut c1, return rr is too close to what went out with aa:0 (less than 3.0 % apart): an observer can match them. The return keeps the ancestry of what was sent.
+Cut c2 (zcash): planned (nothing sent).
+  return address: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc label <DIR>/data rr:0 KYC:Kraken
+exit 0
+--- stdout
+rr:0: origen KYC:Kraken.
+
+$ tgc cut return <DIR>/data c1 rr:0
+exit 0
+--- stdout
+rr:0 queda como vuelta del corte c1.
+
+$ tgc cut list <DIR>/data --lang es
+exit 0
+--- stdout
+Corte c1 (fedimint): vuelto.
+  dirección de vuelta: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  salió aa:0: 299.780 sats en dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (bloque 30)
+  volvió rr:0: 296.000 sats en rr (bloque 2000)
+  En el corte c1, la vuelta rr se parece demasiado a lo que salió con aa:0 (menos de un 3,0 % de diferencia): un observador puede casarlas. La vuelta conserva la ascendencia de lo enviado.
+Corte c2 (zcash): previsto (no ha salido nada).
+  dirección de vuelta: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc cut list <DIR>/data --lang en
+exit 0
+--- stdout
+Cut c1 (fedimint): returned.
+  return address: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  sent aa:0: 299,780 sats in dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (block 30)
+  came back rr:0: 296,000 sats in rr (block 2000)
+  In cut c1, return rr is too close to what went out with aa:0 (less than 3.0 % apart): an observer can match them. The return keeps the ancestry of what was sent.
+Cut c2 (zcash): planned (nothing sent).
+  return address: bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq
+
+$ tgc cut list <DIR>/data --json --lang es
+exit 0
+--- stdout
+[
+  {
+    "id": "c1",
+    "kind": "fedimint",
+    "state": "returned",
+    "quality": "weak",
+    "reasons": [
+      "amount"
+    ],
+    "wait": 1970,
+    "addresses": [
+      "bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd"
+    ],
+    "to_send": [],
+    "sent": [
+      {
+        "coin": "aa:0",
+        "tx": "dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e",
+        "paid": 299780,
+        "height": 30
+      }
+    ],
+    "returns": [
+      {
+        "tx": "rr",
+        "coins": [
+          "rr:0"
+        ],
+        "amount": 296000,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "kind": "zcash",
+    "state": "planned",
+    "quality": "none",
+    "reasons": [],
+    "wait": null,
+    "addresses": [
+      "bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq"
+    ],
+    "to_send": [],
+    "sent": [],
+    "returns": []
+  }
+]
+
+$ tgc cut list <DIR>/data --json --lang en
+exit 0
+--- stdout
+[
+  {
+    "id": "c1",
+    "kind": "fedimint",
+    "state": "returned",
+    "quality": "weak",
+    "reasons": [
+      "amount"
+    ],
+    "wait": 1970,
+    "addresses": [
+      "bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd"
+    ],
+    "to_send": [],
+    "sent": [
+      {
+        "coin": "aa:0",
+        "tx": "dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e",
+        "paid": 299780,
+        "height": 30
+      }
+    ],
+    "returns": [
+      {
+        "tx": "rr",
+        "coins": [
+          "rr:0"
+        ],
+        "amount": 296000,
+        "height": 2000
+      }
+    ]
+  },
+  {
+    "id": "c2",
+    "kind": "zcash",
+    "state": "planned",
+    "quality": "none",
+    "reasons": [],
+    "wait": null,
+    "addresses": [
+      "bcrt1qk9ca9jh7a2muk2venu26qsc2an5cvnwpmze5gq"
+    ],
+    "to_send": [],
+    "sent": [],
+    "returns": []
+  }
+]
+
+$ tgc eval <DIR>/data --coins rr:0,bb:1 --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval <DIR>/data --coins rr:0,bb:1 --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc cut drop <DIR>/data c1
+exit 2
+--- stdout
+--- stderr
+Error: El corte c1 ya envió algo: no se puede borrar.
+
+$ tgc cut drop <DIR>/data c2
+exit 0
+--- stdout
+Corte c2 borrado.
+
+$ tgc cut list <DIR>/data --lang es
+exit 0
+--- stdout
+Corte c1 (fedimint): vuelto.
+  dirección de vuelta: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  salió aa:0: 299.780 sats en dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (bloque 30)
+  volvió rr:0: 296.000 sats en rr (bloque 2000)
+  En el corte c1, la vuelta rr se parece demasiado a lo que salió con aa:0 (menos de un 3,0 % de diferencia): un observador puede casarlas. La vuelta conserva la ascendencia de lo enviado.
+
+$ tgc cut list <DIR>/data --lang en
+exit 0
+--- stdout
+Cut c1 (fedimint): returned.
+  return address: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  sent aa:0: 299,780 sats in dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (block 30)
+  came back rr:0: 296,000 sats in rr (block 2000)
+  In cut c1, return rr is too close to what went out with aa:0 (less than 3.0 % apart): an observer can match them. The return keeps the ancestry of what was sent.
+
+$ tgc cut new <DIR>/data c3 --kind cashu --return bcrt1ql483wsftk62xvt4k5w608h2w9yy2nrnmskm03v
+exit 0
+--- stdout
+Corte c3 (cashu) creado; la vuelta irá a bcrt1ql483wsftk62xvt4k5w608h2w9yy2nrnmskm03v. Envía cada moneda con «tgc cut send».
+
+$ tgc cut new <DIR>/data c4 --kind monero --return bcrt1ql483wsftk62xvt4k5w608h2w9yy2nrnmskm03v
+exit 2
+--- stdout
+--- stderr
+Error: La dirección bcrt1ql483wsftk62xvt4k5w608h2w9yy2nrnmskm03v ya es la de vuelta del corte c3: pide una nueva a tu cartera.
+
+$ tgc cut list <DIR>/data --lang es
+exit 0
+--- stdout
+Corte c1 (fedimint): vuelto.
+  dirección de vuelta: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  salió aa:0: 299.780 sats en dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (bloque 30)
+  volvió rr:0: 296.000 sats en rr (bloque 2000)
+  En el corte c1, la vuelta rr se parece demasiado a lo que salió con aa:0 (menos de un 3,0 % de diferencia): un observador puede casarlas. La vuelta conserva la ascendencia de lo enviado.
+Corte c3 (cashu): previsto (no ha salido nada).
+  dirección de vuelta: bcrt1ql483wsftk62xvt4k5w608h2w9yy2nrnmskm03v
+
+$ tgc cut list <DIR>/data --lang en
+exit 0
+--- stdout
+Cut c1 (fedimint): returned.
+  return address: bcrt1qfsryn6hh2yhpxpp7m9dh54x89wettyfkhat7dd
+  sent aa:0: 299,780 sats in dc055f979afe1c138953d8fac5705abbd881d887667f2a6538649af5042be89e (block 30)
+  came back rr:0: 296,000 sats in rr (block 2000)
+  In cut c1, return rr is too close to what went out with aa:0 (less than 3.0 % apart): an observer can match them. The return keeps the ancestry of what was sent.
+Cut c3 (cashu): planned (nothing sent).
+  return address: bcrt1ql483wsftk62xvt4k5w608h2w9yy2nrnmskm03v
+
+$ tgc passwd <DIR>/data --password-stdin
+exit 0
+--- stdout
+Contraseña cambiada.
+
+$ tgc eval <DIR>/data --coins bb:1 --password-stdin
+exit 2
+--- stdout
+--- stderr
+Error: Contraseña incorrecta para <DIR>/data (o el archivo está dañado). No se ha tocado nada.
+
+$ tgc eval <DIR>/data --coins bb:1 --password-stdin
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+

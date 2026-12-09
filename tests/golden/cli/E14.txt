@@ -1,0 +1,962 @@
+$ tgc profile tests/scenarios/E14.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E14.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E14.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E14.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E14.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E14.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E14.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 600.000 sats en 2 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: kyc, p2p.
+  En una transacción, sin bloqueo: 599.644 sats con 2 monedas (kyc, p2p).
+  - Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc pockets tests/scenarios/E14.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 600,000 sats in 2 coins. Spending it whole: Info, 0.00 bits.
+  Coins: kyc, p2p.
+  In one transaction, without a block: 599,644 sats with 2 coins (kyc, p2p).
+  - It links your coins from Kraken and SEPA. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc pockets tests/scenarios/E14.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "kyc",
+        "p2p"
+      ],
+      "total": 600000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "kyc",
+          "p2p"
+        ],
+        "amount": 599644,
+        "gross": 600000,
+        "fee": 356,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 600.000 sats. Gastable en varias transacciones: 600.000 sats.
+Máximo sin bloqueo: 599.644 sats con kyc, p2p (comisión 356). Veredicto: Informativo.
+  - Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 600,000 sats. Spendable in several transactions: 600,000 sats.
+Most without a block: 599,644 sats with kyc, p2p (fee 356). Verdict: Info.
+  - It links your coins from Kraken and SEPA. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "amount": 599644,
+    "gross": 600000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "amount": 599644,
+    "gross": 600000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "amount": 599644,
+    "gross": 600000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "total": 600000,
+  "spendable": 600000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc",
+    "p2p"
+  ],
+  "keep_soft": [
+    "kyc",
+    "p2p"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc pockets tests/scenarios/E14.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 600.000 sats en 2 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: kyc, p2p.
+  En una transacción, sin bloqueo: 599.644 sats con 2 monedas (kyc, p2p).
+  - Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc pockets tests/scenarios/E14.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 600,000 sats in 2 coins. Spending it whole: Info, 0.00 bits.
+  Coins: kyc, p2p.
+  In one transaction, without a block: 599,644 sats with 2 coins (kyc, p2p).
+  - It links your coins from Kraken and SEPA. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc pockets tests/scenarios/E14.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "kyc",
+        "p2p"
+      ],
+      "total": 600000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "kyc",
+          "p2p"
+        ],
+        "amount": 599644,
+        "gross": 600000,
+        "fee": 356,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 600.000 sats. Gastable en varias transacciones: 600.000 sats.
+Máximo sin bloqueo: 599.644 sats con kyc, p2p (comisión 356). Veredicto: Informativo.
+  - Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 600,000 sats. Spendable in several transactions: 600,000 sats.
+Most without a block: 599,644 sats with kyc, p2p (fee 356). Verdict: Info.
+  - It links your coins from Kraken and SEPA. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "amount": 599644,
+    "gross": 600000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "amount": 599644,
+    "gross": 600000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "amount": 599644,
+    "gross": 600000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "total": 600000,
+  "spendable": 600000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc",
+    "p2p"
+  ],
+  "keep_soft": [
+    "kyc",
+    "p2p"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc pockets tests/scenarios/E14.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 600.000 sats en 2 monedas. Gastarlo entero: Aviso fuerte, 7,00 bits.
+  Monedas: kyc, p2p.
+  En una transacción, sin bloqueo: 599.644 sats con 2 monedas (kyc, p2p).
+  - Une por primera vez tus monedas de Kraken y SEPA.
+
+$ tgc pockets tests/scenarios/E14.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 600,000 sats in 2 coins. Spending it whole: Strong warning, 7.00 bits.
+  Coins: kyc, p2p.
+  In one transaction, without a block: 599,644 sats with 2 coins (kyc, p2p).
+  - It links your coins from Kraken and SEPA for the first time.
+
+$ tgc pockets tests/scenarios/E14.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "kyc",
+        "p2p"
+      ],
+      "total": 600000,
+      "bits": 7.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "kyc",
+          "p2p"
+        ],
+        "amount": 599644,
+        "gross": 600000,
+        "fee": 356,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 7.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une por primera vez tus monedas de Kraken y SEPA."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 600.000 sats. Gastable en varias transacciones: 600.000 sats.
+Máximo sin bloqueo: 599.644 sats con kyc, p2p (comisión 356). Veredicto: Aviso fuerte.
+  - Une por primera vez tus monedas de Kraken y SEPA.
+Máximo sin aviso grave: 299.780 sats con kyc (comisión 220). Veredicto: Permitir.
+Con un corte de rastro (fedimint) se podría pagar hasta 596.232 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 600,000 sats. Spendable in several transactions: 600,000 sats.
+Most without a block: 599,644 sats with kyc, p2p (fee 356). Verdict: Strong warning.
+  - It links your coins from Kraken and SEPA for the first time.
+Most without a serious warning: 299,780 sats with kyc (fee 220). Verdict: Permit.
+With a trail cut (fedimint) up to 596,232 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E14.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "amount": 599644,
+    "gross": 600000,
+    "fee": 356,
+    "verdict": "strong_warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 7.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une por primera vez tus monedas de Kraken y SEPA."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 299780,
+    "gross": 300000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "kyc"
+    ],
+    "amount": 299780,
+    "gross": 300000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 600000,
+  "spendable": 600000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 596232
+}
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc",
+    "p2p"
+  ],
+  "keep_soft": [
+    "kyc",
+    "p2p"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc exclusions tests/scenarios/E14.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: kyc, p2p.
+
+$ tgc exclusions tests/scenarios/E14.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "kyc",
+    "p2p"
+  ],
+  "keep_soft": [
+    "kyc",
+    "p2p"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc cut plan tests/scenarios/E14.yaml --amount 60000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 60.000 sats: hasta 599.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 60.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  kyc: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
+Se envían 300.000 sats, el corte cuesta unos 1.743 (0,6 %) y vuelven unos 298.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E14.yaml --amount 60000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 60,000 sats: up to 599,644 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 60,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  kyc: 300,000 sats; mining 244, service 1,499; about 298,257 come back
+300,000 sats go out, the cut costs about 1,743 (0.6 %) and about 298,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E14.yaml --amount 60000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "kyc"
+    ],
+    "legs": [
+      {
+        "coin": "kyc",
+        "amount": 300000,
+        "mining": 244,
+        "service": 1499,
+        "back": 298257
+      }
+    ],
+    "sent": 300000,
+    "cost": 1743,
+    "back": 298257,
+    "target": 60282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc cut plan tests/scenarios/E14.yaml --amount 300000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 300.000 sats: hasta 599.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 300.000 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+  kyc: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
+  p2p: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
+Se envían 600.000 sats, el corte cuesta unos 3.486 (0,6 %) y vuelven unos 596.514. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E14.yaml --amount 300000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 300,000 sats: up to 599,644 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 300,000 sats without merging groups or sisters, cut 2 coins with fedimint:
+  kyc: 300,000 sats; mining 244, service 1,499; about 298,257 come back
+  p2p: 300,000 sats; mining 244, service 1,499; about 298,257 come back
+600,000 sats go out, the cut costs about 3,486 (0.6 %) and about 596,514 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E14.yaml --amount 300000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "kyc",
+      "p2p"
+    ],
+    "legs": [
+      {
+        "coin": "kyc",
+        "amount": 300000,
+        "mining": 244,
+        "service": 1499,
+        "back": 298257
+      },
+      {
+        "coin": "p2p",
+        "amount": 300000,
+        "mining": 244,
+        "service": 1499,
+        "back": 298257
+      }
+    ],
+    "sent": 600000,
+    "cost": 3486,
+    "back": 596514,
+    "target": 300282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc genome tests/scenarios/E14.yaml kyc --lang es
+exit 0
+--- stdout
+Moneda kyc
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E14.yaml kyc --lang en
+exit 0
+--- stdout
+Coin kyc
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E14.yaml kyc --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "kyc",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E14.yaml p2p --lang es
+exit 0
+--- stdout
+Moneda p2p
+Fundadores: SEPA (P2P-trace)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E14.yaml p2p --lang en
+exit 0
+--- stdout
+Coin p2p
+Founders: SEPA (P2P-trace)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E14.yaml p2p --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "p2p",
+  "founders": [
+    "P1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Kraken and SEPA. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "kyc",
+    "p2p"
+  ],
+  "profile": "economy",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "K1",
+            "P1"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Kraken and SEPA. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "kyc",
+    "p2p"
+  ],
+  "profile": "standard",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Une tus monedas de Kraken y SEPA. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "K1",
+            "P1"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Aviso fuerte
+Coste: 7,00 bits (140.000 sats). Cadena 7,00, destinatario 7,00.
+- Une por primera vez tus monedas de Kraken y SEPA.
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Strong warning
+Cost: 7.00 bits (140,000 sats). Chain 7.00, recipient 7.00.
+- It links your coins from Kraken and SEPA for the first time.
+
+$ tgc eval tests/scenarios/E14.yaml --coins kyc,p2p --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "kyc",
+    "p2p"
+  ],
+  "profile": "strict",
+  "verdict": "strong_warning",
+  "rules": [
+    "R5"
+  ],
+  "bits": 7.0,
+  "bits_per_observer": {
+    "chain": 7.0,
+    "recipient": 7.0
+  },
+  "sats": 140000.0,
+  "explanations": [
+    "Une por primera vez tus monedas de Kraken y SEPA."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "strong_warning",
+      "data": {
+        "pairs": [
+          [
+            "K1",
+            "P1"
+          ]
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

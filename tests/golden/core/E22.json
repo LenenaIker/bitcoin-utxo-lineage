@@ -1,0 +1,1134 @@
+[
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 200000,
+   "spendable": 0,
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 20000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 14,
+    "tiny": 15
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 100000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 14,
+    "tiny": 15
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 180000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 14,
+    "tiny": 15
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 200000,
+   "spendable": 0,
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 20000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 14,
+    "tiny": 15
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 100000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 14,
+    "tiny": 15
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 180000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 14,
+    "tiny": 15
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 200000,
+   "spendable": 0,
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 20000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 3,
+    "tiny": 4
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 100000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 3,
+    "tiny": 4
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 180000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 3,
+    "tiny": 4
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 200000,
+   "spendable": 0,
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 20000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 3,
+    "tiny": 4
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 100000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 3,
+    "tiny": 4
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 180000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "m1": [
+     "R3"
+    ],
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "m1": 3,
+    "tiny": 4
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "m1"
+    ],
+    "gross": 100000,
+    "fee": 220,
+    "amount": 99780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "m1"
+    ],
+    "gross": 100000,
+    "fee": 220,
+    "amount": 99780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "m1"
+    ],
+    "gross": 100000,
+    "fee": 220,
+    "amount": 99780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 200000,
+   "spendable": 100000,
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 20000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "m1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "7.3",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "7.3",
+           "anonset_after": "7.3"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "7.3",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "7.3",
+           "anonset_after": "7.3"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 79718,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "tiny": 1
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 100000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "tiny": 1
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 180000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "tiny": 1
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "m1"
+    ],
+    "gross": 100000,
+    "fee": 2200,
+    "amount": 97800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "m1"
+    ],
+    "gross": 100000,
+    "fee": 2200,
+    "amount": 97800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "m1"
+    ],
+    "gross": 100000,
+    "fee": 2200,
+    "amount": 97800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "7.3",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "7.3",
+          "anonset_after": "7.3"
+         }
+        ],
+        "links": [],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 200000,
+   "spendable": 100000,
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 20000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "m1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "7.3",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "7.3",
+           "anonset_after": "7.3"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "7.3",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "7.3",
+           "anonset_after": "7.3"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 77180,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "tiny": 1
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 100000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "tiny": 1
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 180000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "tiny": [
+     "R3"
+    ]
+   },
+   "rounds_left": {
+    "tiny": 1
+   },
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 2
+  }
+ }
+]

@@ -1,0 +1,284 @@
+# Wallet observed in the regtest validation of v0.2 (regtest/results), as
+# TheGreyCow synced it: five Wasabi 2.8.5 rounds, a payment and a consolidation,
+# every candidate confirmed. Converted once from regtest/results/observed
+# (not versioned) for tests/unit/test_wasabi_reference.py; the scores to compare
+# with are in regtest/results/results.json. Addresses are left out.
+founders:
+- id: 41a7e89a4edcf0db41b32854baf96c7d4785eeb76eb567db2ed5d0d6fa849510
+  class: KYC
+  provider: Kraken
+- id: 791e7be8c8e60ae183fde8780f69caaf5a429449ca58364b263d9895cd4992d5
+  class: P2P-trace
+  provider: Bisq
+- id: 7b909450a52545343341747b3cc3bfa9f8ce71d63a0815d1943bd4ade29690f2
+  class: F2F-anon
+- id: ae288cd1a5b26bd0b5feb03721d73badccf49af303a304e51c94ade6631ca4a0
+  class: KYC
+  provider: Kraken
+transactions:
+- id: 41a7e89a4edcf0db41b32854baf96c7d4785eeb76eb567db2ed5d0d6fa849510
+  type: receive
+  height: 235
+  outputs:
+  - id: 41a7e89a4edcf0db41b32854baf96c7d4785eeb76eb567db2ed5d0d6fa849510:0
+    amount: 8000000
+    own: true
+    founder: 41a7e89a4edcf0db41b32854baf96c7d4785eeb76eb567db2ed5d0d6fa849510
+    vout: 0
+- id: 791e7be8c8e60ae183fde8780f69caaf5a429449ca58364b263d9895cd4992d5
+  type: receive
+  height: 235
+  outputs:
+  - id: 791e7be8c8e60ae183fde8780f69caaf5a429449ca58364b263d9895cd4992d5:1
+    amount: 10000000
+    own: true
+    founder: 791e7be8c8e60ae183fde8780f69caaf5a429449ca58364b263d9895cd4992d5
+    vout: 1
+- id: 7b909450a52545343341747b3cc3bfa9f8ce71d63a0815d1943bd4ade29690f2
+  type: receive
+  height: 235
+  outputs:
+  - id: 7b909450a52545343341747b3cc3bfa9f8ce71d63a0815d1943bd4ade29690f2:1
+    amount: 5000000
+    own: true
+    founder: 7b909450a52545343341747b3cc3bfa9f8ce71d63a0815d1943bd4ade29690f2
+    vout: 1
+- id: ae288cd1a5b26bd0b5feb03721d73badccf49af303a304e51c94ade6631ca4a0
+  type: receive
+  height: 235
+  outputs:
+  - id: ae288cd1a5b26bd0b5feb03721d73badccf49af303a304e51c94ade6631ca4a0:0
+    amount: 12000000
+    own: true
+    founder: ae288cd1a5b26bd0b5feb03721d73badccf49af303a304e51c94ade6631ca4a0
+    vout: 0
+- id: ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d
+  type: coinjoin
+  height: 236
+  k:
+    262144: 5
+    531441: 9
+    5000000: 4
+  foreign_inputs: 4
+  coordinator: regtest
+  inputs:
+  - ae288cd1a5b26bd0b5feb03721d73badccf49af303a304e51c94ade6631ca4a0:0
+  outputs:
+  - id: ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:0
+    amount: 5000000
+    own: true
+    vout: 0
+  - id: ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:1
+    amount: 5000000
+    own: true
+    vout: 1
+  - id: ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:8
+    amount: 1179217
+    own: true
+    vout: 8
+  - id: ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:19
+    amount: 262144
+    own: true
+    vout: 19
+  - id: ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:20
+    amount: 262144
+    own: true
+    vout: 20
+  - id: ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:21
+    amount: 262144
+    own: true
+    vout: 21
+- id: 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268
+  type: coinjoin
+  height: 237
+  k:
+    16384: 7
+    177147: 9
+    354294: 4
+    4782969: 3
+    9565938: 2
+  foreign_inputs: 6
+  coordinator: regtest
+  foreign_from:
+    ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:
+      262144: 1
+      5000000: 1
+  inputs:
+  - 791e7be8c8e60ae183fde8780f69caaf5a429449ca58364b263d9895cd4992d5:1
+  - ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:0
+  outputs:
+  - id: 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:1
+    amount: 9565938
+    own: true
+    vout: 1
+  - id: 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:4
+    amount: 4782969
+    own: true
+    vout: 4
+  - id: 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:13
+    amount: 177147
+    own: true
+    vout: 13
+  - id: 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:14
+    amount: 177147
+    own: true
+    vout: 14
+  - id: 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:17
+    amount: 177147
+    own: true
+    vout: 17
+  - id: 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:20
+    amount: 67926
+    own: true
+    vout: 20
+- id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d
+  type: coinjoin
+  height: 238
+  k:
+    65536: 16
+    200000: 14
+    8388608: 2
+  foreign_inputs: 8
+  coordinator: regtest
+  foreign_from:
+    649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:
+      16384: 1
+      177147: 2
+      354294: 1
+      9565938: 1
+    ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:
+      262144: 1
+      531441: 1
+      5000000: 1
+  inputs:
+  - 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:1
+  - ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:21
+  outputs:
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:0
+    amount: 8388608
+    own: true
+    vout: 0
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:5
+    amount: 200000
+    own: true
+    vout: 5
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:9
+    amount: 200000
+    own: true
+    vout: 9
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:10
+    amount: 200000
+    own: true
+    vout: 10
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:12
+    amount: 200000
+    own: true
+    vout: 12
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:14
+    amount: 200000
+    own: true
+    vout: 14
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:16
+    amount: 200000
+    own: true
+    vout: 16
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:17
+    amount: 131072
+    own: true
+    vout: 17
+  - id: ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:34
+    amount: 40782
+    own: true
+    vout: 34
+- id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b
+  type: coinjoin
+  height: 239
+  k:
+    50000: 6
+    131072: 5
+    3188646: 3
+    5000000: 4
+  foreign_inputs: 7
+  coordinator: regtest
+  foreign_from:
+    649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:
+      16384: 1
+    ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:
+      531441: 1
+    ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:
+      65536: 4
+      8388608: 1
+  inputs:
+  - ffb22244f667b64eed9b1e0cafa1a737d3a836c78b15bbf56bc8769db387c88d:0
+  - 41a7e89a4edcf0db41b32854baf96c7d4785eeb76eb567db2ed5d0d6fa849510:0
+  - ae5a40d1652101bb1b261d28226dd449a8844ce8d1fc3e5648803bfdb8508e5d:1
+  - 649b094f3ad09617c01b1573f9e2524b0a871d361f958104b5de30fb97c70268:14
+  outputs:
+  - id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:0
+    amount: 5000000
+    own: true
+    vout: 0
+  - id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:2
+    amount: 5000000
+    own: true
+    vout: 2
+  - id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:3
+    amount: 5000000
+    own: true
+    vout: 3
+  - id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:4
+    amount: 3188646
+    own: true
+    vout: 4
+  - id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:5
+    amount: 3188646
+    own: true
+    vout: 5
+  - id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:12
+    amount: 50000
+    own: true
+    vout: 12
+  - id: f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:14
+    amount: 50000
+    own: true
+    vout: 14
+- id: 3a9e52d4622d3c523858b5efcbf3f3dd2a4ca1f3b870323ac10b2c9963449f5b
+  type: normal
+  height: 242
+  inputs:
+  - f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:2
+  outputs:
+  - id: 3a9e52d4622d3c523858b5efcbf3f3dd2a4ca1f3b870323ac10b2c9963449f5b:0
+    amount: 1666666
+    own: false
+    vout: 0
+  - id: 3a9e52d4622d3c523858b5efcbf3f3dd2a4ca1f3b870323ac10b2c9963449f5b:1
+    amount: 3333072
+    own: true
+    vout: 1
+- id: 12a5b376a05f74b83594fa67545f47e40328160bd0b4acdc813e02d8514822f2
+  type: normal
+  height: 243
+  inputs:
+  - f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:12
+  - f6eddf60d4d2a3b9dcc54d2f126bd7557e932fcf268a3f3f9fd655564196029b:14
+  outputs:
+  - id: 12a5b376a05f74b83594fa67545f47e40328160bd0b4acdc813e02d8514822f2:0
+    amount: 99644
+    own: true
+    vout: 0
+- id: dea234ac31db0a2952e83edc57812c730fe752b924523efdf5142cf94d693c4e
+  type: normal
+  height: 244
+  inputs:
+  - 7b909450a52545343341747b3cc3bfa9f8ce71d63a0815d1943bd4ade29690f2:1
+  outputs:
+  - id: dea234ac31db0a2952e83edc57812c730fe752b924523efdf5142cf94d693c4e:0
+    amount: 300000
+    own: false
+    vout: 0
+  - id: dea234ac31db0a2952e83edc57812c730fe752b924523efdf5142cf94d693c4e:1
+    amount: 4699718
+    own: true
+    vout: 1
+tip_height: 244

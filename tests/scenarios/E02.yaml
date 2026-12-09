@@ -1,0 +1,28 @@
+scenario: E02
+title: Salida mezclada junto a su cambio tóxico
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 150000, founder: K1}]
+  - id: cj1
+    type: coinjoin
+    k: {100000: 100}
+    foreign_inputs: 99
+    inputs: [u1]
+    outputs:
+      - {id: m1, amount: 100000}
+      - {id: c1, amount: 49000}
+cases:
+  - name: mix-with-toxic-change
+    spend: {coins: [m1, c1]}
+    expected:
+      standard: {verdict: block, rules: [R2], explanation: "c1 es el cambio de la entrada que produjo m1"}
+      economy: {verdict: block, rules: [R2], explanation: "c1 es el cambio de la entrada que produjo m1"}
+      strict: {verdict: block, rules: [R2]}
+  - name: change-is-toxic
+    genome: {coin: c1}
+    expected:
+      standard: {toxic: true, blind_hops: 0, anonset: {chain: 1}}
+      economy: {toxic: true, blind_hops: 0, anonset: {chain: 1.0}}

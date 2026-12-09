@@ -1,0 +1,19 @@
+scenario: E12
+title: F2F conocido junto a F2F anónimo
+founders:
+  - {id: FK, class: F2F-known}
+  - {id: FA, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: known, amount: 300000, founder: FK}]
+  - id: d2
+    type: receive
+    outputs: [{id: anon, amount: 300000, founder: FA}]
+cases:
+  - name: same-group-different-class
+    spend: {coins: [known, anon]}
+    expected:
+      standard: {verdict: info, rules: [R5], bits: 0, sats: 0, explanation: "si uno de esos orígenes habla"}
+      economy: {verdict: info, rules: [R5], bits: 0, sats: 0}
+      strict: {verdict: strong_warning, rules: [R5], bits: 7, sats: 140000}

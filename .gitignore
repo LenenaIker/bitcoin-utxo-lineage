@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+
+# Local wallet data (ancestry graph, caches, labels)
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+# The public manual, built by make manual
+/site/
+*.egg-info/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Regtest validation: the observed wallet data directory is scratch
+regtest/results/observed/
+regtest/results-v1.0/observed/
+
+# Simulator results: only the table of a report is kept (force-added)
+sim/results/

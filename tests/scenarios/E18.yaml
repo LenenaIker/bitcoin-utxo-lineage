@@ -1,0 +1,13 @@
+scenario: E18
+title: Origen sin etiquetar (R0)
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 300000}]
+cases:
+  - name: unlabelled-deposit
+    spend: {coins: [u1]}
+    expected:
+      standard: {verdict: block, rules: [R0]}
+      economy: {verdict: block, rules: [R0]}
+      strict: {verdict: block, rules: [R0]}

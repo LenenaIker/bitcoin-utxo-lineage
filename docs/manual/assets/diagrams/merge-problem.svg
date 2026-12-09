@@ -1,0 +1,25 @@
+<svg class="tgc-diagram" viewBox="0 0 700 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mp-t">
+  <title id="mp-t">A coin from an exchange that knows you and a coin bought with cash are spent in one payment; the change ties both origins together for good.</title>
+  <defs><marker id="mp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <circle class="d-coin d-kyc" cx="80" cy="50" r="26"/>
+  <text x="80" y="55" text-anchor="middle" class="d-bold">KYC</text>
+  <text x="80" y="92" text-anchor="middle" class="d-small">from an exchange</text>
+  <text x="80" y="105" text-anchor="middle" class="d-small">that knows your name</text>
+  <circle class="d-coin d-cash" cx="80" cy="150" r="26"/>
+  <text x="80" y="155" text-anchor="middle" class="d-bold">Cash</text>
+  <text x="80" y="192" text-anchor="middle" class="d-small">bought in person,</text>
+  <text x="80" y="205" text-anchor="middle" class="d-small">no name given</text>
+  <path class="d-line" d="M108,55 C170,60 190,85 238,92" marker-end="url(#mp-a)"/>
+  <path class="d-line" d="M108,145 C170,140 190,120 238,113" marker-end="url(#mp-a)"/>
+  <rect class="d-tx" x="240" y="70" width="140" height="64" rx="6"/>
+  <text x="310" y="98" text-anchor="middle" class="d-bold">One payment</text>
+  <text x="310" y="116" text-anchor="middle" class="d-small">spends both coins</text>
+  <path class="d-line" d="M380,102 L430,102" marker-end="url(#mp-a)"/>
+  <path class="d-coin d-kyc" d="M458,76 A26,26 0 0,0 458,128 Z"/>
+  <path class="d-coin d-cash" d="M458,76 A26,26 0 0,1 458,128 Z"/>
+  <text x="458" y="148" text-anchor="middle" class="d-small">your change</text>
+  <text x="500" y="88" class="d-bad-text">Linked for good</text>
+  <text x="500" y="108" class="d-small">Anyone reading the chain, and</text>
+  <text x="500" y="122" class="d-small">the exchange, can now tie the</text>
+  <text x="500" y="136" class="d-small">cash coin to your name.</text>
+</svg>

@@ -1,0 +1,37 @@
+scenario: E15
+title: Madurez (R3)
+founders:
+  - {id: F1, class: F2F-anon}
+  - {id: F2, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: f1d, amount: 120000, founder: F1}]
+  - id: d2
+    type: receive
+    outputs: [{id: f2d, amount: 120000, founder: F2}]
+  - remix: {from: f1d, as: m1, rounds: 1, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: f2d, as: small, rounds: 1, k: 20, foreign_inputs: 19, denomination: 100000}
+cases:
+  - name: one-round-k100
+    spend: {coins: [m1]}
+    expected:
+      standard: {verdict: permit}
+      economy: {verdict: permit}
+      strict: {verdict: block, rules: [R3]}
+  - name: one-round-k100-anonset
+    genome: {coin: m1}
+    expected:
+      standard: {anonset: {chain: 70.3}}
+      economy: {anonset: {chain: 70.3}}
+      strict: {anonset: {chain: 50.5}, blind_hops: 1}
+  - name: one-round-k20
+    spend: {coins: [small]}
+    expected:
+      standard: {verdict: block, rules: [R3]}
+      economy: {verdict: permit, absent_rules: [R3]}
+  - name: one-round-k20-anonset
+    genome: {coin: small}
+    expected:
+      standard: {anonset: {chain: 14.3}}
+      economy: {anonset: {chain: 14.3}}

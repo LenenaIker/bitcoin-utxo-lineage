@@ -1,0 +1,4903 @@
+$ tgc profile examples/cartera-variada.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile examples/cartera-variada.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile examples/cartera-variada.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list examples/cartera-variada.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list examples/cartera-variada.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list examples/cartera-variada.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets examples/cartera-variada.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (sin rastro, rastro financiero): 1.879.400 sats en 8 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: d4:0, d5:0, d6:0, d7:0, d8:0, d9:0, d10:0, cj2:1.
+  En una transacción, sin bloqueo: 1.878.228 sats con 8 monedas (cj2:1, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0).
+  - Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj2:1 (149.400 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.
+Bolsillo 2 (identificado): 1.099.000 sats en 3 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: d3:0, cj1:1, p1:1.
+  En una transacción, sin bloqueo: 1.098.508 sats con 3 monedas (cj1:1, d3:0, p1:1).
+  - Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Bolsillo 3 (identificado): 600.000 sats en 2 monedas. Gastarlo entero: Aviso, 2,00 bits.
+  Monedas: cj1:0, cj4:0.
+  En una transacción, sin bloqueo: 599.644 sats con 2 monedas (cj1:0, cj4:0).
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 28 a 14.
+Bolsillo 4 (sin rastro): 600.000 sats en 2 monedas. Gastarlo entero: Aviso, 1,31 bits.
+  Monedas: cj3:0, cj5:0.
+  En una transacción, sin bloqueo: 599.644 sats con 2 monedas (cj3:0, cj5:0).
+  - Une tus monedas de F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 82 a 14.
+Aparte: d12:0 (R0), no se puede gastar ni sola.
+
+$ tgc pockets examples/cartera-variada.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (untraced, financial trail): 1,879,400 sats in 8 coins. Spending it whole: Info, 0.00 bits.
+  Coins: d4:0, d5:0, d6:0, d7:0, d8:0, d9:0, d10:0, cj2:1.
+  In one transaction, without a block: 1,878,228 sats with 8 coins (cj2:1, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0).
+  - It links your coins from 8 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, Ana and Bisq. Your mixing table makes it free, but cj2:1 (149,400 sats), d10:0 (280,000 sats), d5:0 (180,000 sats), d6:0 (200,000 sats), d7:0 (220,000 sats), d8:0 (240,000 sats) and d9:0 (260,000 sats) stay tied to your bank trail for good, and so does the change, if there is one.
+Pocket 2 (identified): 1,099,000 sats in 3 coins. Spending it whole: Info, 0.00 bits.
+  Coins: d3:0, cj1:1, p1:1.
+  In one transaction, without a block: 1,098,508 sats with 3 coins (cj1:1, d3:0, p1:1).
+  - It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Pocket 3 (identified): 600,000 sats in 2 coins. Spending it whole: Warning, 2.00 bits.
+  Coins: cj1:0, cj4:0.
+  In one transaction, without a block: 599,644 sats with 2 coins (cj1:0, cj4:0).
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 28 to 14.
+Pocket 4 (untraced): 600,000 sats in 2 coins. Spending it whole: Warning, 1.31 bits.
+  Coins: cj3:0, cj5:0.
+  In one transaction, without a block: 599,644 sats with 2 coins (cj3:0, cj5:0).
+  - It links your coins from F2F-anon-7 and Ana. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 82 to 14.
+Apart: d12:0 (R0), it cannot be spent even alone.
+
+$ tgc pockets examples/cartera-variada.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "d4:0",
+        "d5:0",
+        "d6:0",
+        "d7:0",
+        "d8:0",
+        "d9:0",
+        "d10:0",
+        "cj2:1"
+      ],
+      "total": 1879400,
+      "bits": 0.0,
+      "groups": [
+        "0",
+        "1"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj2:1",
+          "d10:0",
+          "d4:0",
+          "d5:0",
+          "d6:0",
+          "d7:0",
+          "d8:0",
+          "d9:0"
+        ],
+        "amount": 1878228,
+        "gross": 1879400,
+        "fee": 1172,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj2:1 (149.400 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "d3:0",
+        "cj1:1",
+        "p1:1"
+      ],
+      "total": 1099000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj1:1",
+          "d3:0",
+          "p1:1"
+        ],
+        "amount": 1098508,
+        "gross": 1099000,
+        "fee": 492,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "cj1:0",
+        "cj4:0"
+      ],
+      "total": 600000,
+      "bits": 2.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj1:0",
+          "cj4:0"
+        ],
+        "amount": 599644,
+        "gross": 600000,
+        "fee": 356,
+        "verdict": "warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 2.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Reduce tus posibles orígenes de 28 a 14."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "cj3:0",
+        "cj5:0"
+      ],
+      "total": 600000,
+      "bits": 1.3111068396558454,
+      "groups": [
+        "0"
+      ],
+      "verdict": "warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj3:0",
+          "cj5:0"
+        ],
+        "amount": 599644,
+        "gross": 600000,
+        "fee": 356,
+        "verdict": "warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 1.3111068396558454,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Reduce tus posibles orígenes de 82 a 14."
+        ]
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "d12:0",
+      "rules": [
+        "R0"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 4.298.400 sats. Gastable en varias transacciones: 4.178.400 sats.
+Máximo sin bloqueo: 2.328.692 sats con cj3:0, cj5:0, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0 (comisión 1.308). Veredicto: Aviso fuerte.
+  - Une tus monedas de 9 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj3:0 (300.000 sats), cj5:0 (300.000 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.
+  - Anula la mezcla de tu moneda de Ana: pasa de 82 posibles orígenes a 1.
+Máximo sin aviso grave: 2.178.092 sats con cj2:1, cj5:0, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0 (comisión 1.308). Veredicto: Aviso.
+  - Une tus monedas de 9 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj2:1 (149.400 sats), cj5:0 (300.000 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.
+  - Anula la mezcla de tu moneda de F2F-anon-7: pasa de 28 posibles orígenes a 1.
+Máximo sin ningún aviso: 1.878.228 sats con cj2:1, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0 (comisión 1.172). Veredicto: Informativo.
+  - Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj2:1 (149.400 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 4,298,400 sats. Spendable in several transactions: 4,178,400 sats.
+Most without a block: 2,328,692 sats with cj3:0, cj5:0, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0 (fee 1,308). Verdict: Strong warning.
+  - It links your coins from 9 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7, Ana and Bisq. Your mixing table makes it free, but cj3:0 (300,000 sats), cj5:0 (300,000 sats), d10:0 (280,000 sats), d5:0 (180,000 sats), d6:0 (200,000 sats), d7:0 (220,000 sats), d8:0 (240,000 sats) and d9:0 (260,000 sats) stay tied to your bank trail for good, and so does the change, if there is one.
+  - It cancels the mixing of your coin from Ana: from 82 possible origins to 1.
+Most without a serious warning: 2,178,092 sats with cj2:1, cj5:0, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0 (fee 1,308). Verdict: Warning.
+  - It links your coins from 9 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7, Ana and Bisq. Your mixing table makes it free, but cj2:1 (149,400 sats), cj5:0 (300,000 sats), d10:0 (280,000 sats), d5:0 (180,000 sats), d6:0 (200,000 sats), d7:0 (220,000 sats), d8:0 (240,000 sats) and d9:0 (260,000 sats) stay tied to your bank trail for good, and so does the change, if there is one.
+  - It cancels the mixing of your coin from F2F-anon-7: from 28 possible origins to 1.
+Most without any warning: 1,878,228 sats with cj2:1, d10:0, d4:0, d5:0, d6:0, d7:0, d8:0, d9:0 (fee 1,172). Verdict: Info.
+  - It links your coins from 8 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, Ana and Bisq. Your mixing table makes it free, but cj2:1 (149,400 sats), d10:0 (280,000 sats), d5:0 (180,000 sats), d6:0 (200,000 sats), d7:0 (220,000 sats), d8:0 (240,000 sats) and d9:0 (260,000 sats) stay tied to your bank trail for good, and so does the change, if there is one.
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "cj3:0",
+      "cj5:0",
+      "d10:0",
+      "d4:0",
+      "d5:0",
+      "d6:0",
+      "d7:0",
+      "d8:0",
+      "d9:0"
+    ],
+    "amount": 2328692,
+    "gross": 2330000,
+    "fee": 1308,
+    "verdict": "strong_warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 3.987017943217009,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 9 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj3:0 (300.000 sats), cj5:0 (300.000 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.",
+      "Anula la mezcla de tu moneda de Ana: pasa de 82 posibles orígenes a 1."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "cj2:1",
+      "cj5:0",
+      "d10:0",
+      "d4:0",
+      "d5:0",
+      "d6:0",
+      "d7:0",
+      "d8:0",
+      "d9:0"
+    ],
+    "amount": 2178092,
+    "gross": 2179400,
+    "fee": 1308,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 1.446819044383356,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 9 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj2:1 (149.400 sats), cj5:0 (300.000 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.",
+      "Anula la mezcla de tu moneda de F2F-anon-7: pasa de 28 posibles orígenes a 1."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "cj2:1",
+      "d10:0",
+      "d4:0",
+      "d5:0",
+      "d6:0",
+      "d7:0",
+      "d8:0",
+      "d9:0"
+    ],
+    "amount": 1878228,
+    "gross": 1879400,
+    "fee": 1172,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, Ana y Bisq. Tu tabla de mezclas lo deja libre, pero cj2:1 (149.400 sats), d10:0 (280.000 sats), d5:0 (180.000 sats), d6:0 (200.000 sats), d7:0 (220.000 sats), d8:0 (240.000 sats) y d9:0 (260.000 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay."
+    ]
+  },
+  "total": 4298400,
+  "spendable": 4178400,
+  "excluded": {
+    "d12:0": [
+      "R0"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions examples/cartera-variada.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d4:0  350.000 sats  Bisq  (R1) d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d5:0  180.000 sats  F2F-anon-1  (R1) d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d6:0  200.000 sats  F2F-anon-2  (R1) d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d7:0  220.000 sats  F2F-anon-3  (R1) d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d8:0  240.000 sats  F2F-anon-4  (R1) d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d9:0  260.000 sats  F2F-anon-5  (R1) d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d10:0  280.000 sats  F2F-anon-6  (R1) d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d12:0  120.000 sats  ?  (R0) d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+  cj1:0  300.000 sats  Kraken  (R2) cj1:0 ya está madura y entrar con cj1:1 desharía su mezcla: sale cj1:0 y entra cj1:1, que es la que necesita la ronda.
+  cj2:1  149.400 sats  Ana  (R1) cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj3:0  300.000 sats  Ana  (R1) cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj5:0  300.000 sats  F2F-anon-7  (R1) cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  cj4:0  300.000 sats  Kraken  (-) cj4:0 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+Pueden entrar juntas: d3:0, cj1:1, p1:1.
+
+$ tgc exclusions examples/cartera-variada.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d4:0  350,000 sats  Bisq  (R1) d4:0 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d5:0  180,000 sats  F2F-anon-1  (R1) d5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d6:0  200,000 sats  F2F-anon-2  (R1) d6:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d7:0  220,000 sats  F2F-anon-3  (R1) d7:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d8:0  240,000 sats  F2F-anon-4  (R1) d8:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d9:0  260,000 sats  F2F-anon-5  (R1) d9:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d10:0  280,000 sats  F2F-anon-6  (R1) d10:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d12:0  120,000 sats  ?  (R0) d12:0 has no label: exclude it until you know where it comes from.
+  cj1:0  300,000 sats  Kraken  (R2) cj1:0 is already mature and going in with cj1:1 would undo its mix: cj1:0 leaves and cj1:1, the one that needs the round, goes in.
+  cj2:1  149,400 sats  Ana  (R1) cj2:1 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj3:0  300,000 sats  Ana  (R1) cj3:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj5:0  300,000 sats  F2F-anon-7  (R1) cj5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  cj4:0  300,000 sats  Kraken  (-) cj4:0 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+These can go in together: d3:0, cj1:1, p1:1.
+
+$ tgc exclusions examples/cartera-variada.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "d3:0",
+    "cj1:1",
+    "p1:1",
+    "cj4:0"
+  ],
+  "keep_soft": [
+    "d3:0",
+    "cj1:1",
+    "p1:1"
+  ],
+  "excluded": [
+    {
+      "coin": "d4:0",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d5:0",
+      "txid": "d5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d6:0",
+      "txid": "d6",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d7:0",
+      "txid": "d7",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d8:0",
+      "txid": "d8",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d9:0",
+      "txid": "d9",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d10:0",
+      "txid": "d10",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d12:0",
+      "txid": "d12",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    },
+    {
+      "coin": "cj1:0",
+      "txid": "cj1",
+      "n": 0,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj1:0 ya está madura y entrar con cj1:1 desharía su mezcla: sale cj1:0 y entra cj1:1, que es la que necesita la ronda."
+    },
+    {
+      "coin": "cj2:1",
+      "txid": "cj2",
+      "n": 1,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj3:0",
+      "txid": "cj3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj4:0",
+      "txid": "cj4",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "cj4:0 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "cj5:0",
+      "txid": "cj5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d5",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d6",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d7",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d8",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d9",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d10",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d12",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj2",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj5",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj4",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets examples/cartera-variada.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (sin rastro): 1.529.400 sats en 7 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: d5:0, d6:0, d7:0, d8:0, d9:0, d10:0, cj2:1.
+  En una transacción, sin bloqueo: 1.528.364 sats con 7 monedas (cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0).
+  - Une tus monedas de 7 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Bolsillo 2 (identificado): 1.099.000 sats en 3 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: d3:0, cj1:1, p1:1.
+  En una transacción, sin bloqueo: 1.098.508 sats con 3 monedas (cj1:1, d3:0, p1:1).
+  - Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Bolsillo 3 (identificado): 600.000 sats en 2 monedas. Gastarlo entero: Aviso, 2,00 bits.
+  Monedas: cj1:0, cj4:0.
+  En una transacción, sin bloqueo: 599.644 sats con 2 monedas (cj1:0, cj4:0).
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 28 a 14.
+Bolsillo 4 (sin rastro): 600.000 sats en 2 monedas. Gastarlo entero: Aviso, 1,31 bits.
+  Monedas: cj3:0, cj5:0.
+  En una transacción, sin bloqueo: 599.644 sats con 2 monedas (cj3:0, cj5:0).
+  - Une tus monedas de F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 82 a 14.
+Bolsillo 5 (rastro financiero): 350.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: d4:0.
+  En una transacción, sin bloqueo: 349.780 sats con 1 moneda (d4:0).
+Aparte: d12:0 (R0), no se puede gastar ni sola.
+
+$ tgc pockets examples/cartera-variada.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (untraced): 1,529,400 sats in 7 coins. Spending it whole: Info, 0.00 bits.
+  Coins: d5:0, d6:0, d7:0, d8:0, d9:0, d10:0, cj2:1.
+  In one transaction, without a block: 1,528,364 sats with 7 coins (cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0).
+  - It links your coins from 7 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 and Ana. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Pocket 2 (identified): 1,099,000 sats in 3 coins. Spending it whole: Info, 0.00 bits.
+  Coins: d3:0, cj1:1, p1:1.
+  In one transaction, without a block: 1,098,508 sats with 3 coins (cj1:1, d3:0, p1:1).
+  - It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Pocket 3 (identified): 600,000 sats in 2 coins. Spending it whole: Warning, 2.00 bits.
+  Coins: cj1:0, cj4:0.
+  In one transaction, without a block: 599,644 sats with 2 coins (cj1:0, cj4:0).
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 28 to 14.
+Pocket 4 (untraced): 600,000 sats in 2 coins. Spending it whole: Warning, 1.31 bits.
+  Coins: cj3:0, cj5:0.
+  In one transaction, without a block: 599,644 sats with 2 coins (cj3:0, cj5:0).
+  - It links your coins from F2F-anon-7 and Ana. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 82 to 14.
+Pocket 5 (financial trail): 350,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: d4:0.
+  In one transaction, without a block: 349,780 sats with 1 coin (d4:0).
+Apart: d12:0 (R0), it cannot be spent even alone.
+
+$ tgc pockets examples/cartera-variada.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "d5:0",
+        "d6:0",
+        "d7:0",
+        "d8:0",
+        "d9:0",
+        "d10:0",
+        "cj2:1"
+      ],
+      "total": 1529400,
+      "bits": 0.0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj2:1",
+          "d10:0",
+          "d5:0",
+          "d6:0",
+          "d7:0",
+          "d8:0",
+          "d9:0"
+        ],
+        "amount": 1528364,
+        "gross": 1529400,
+        "fee": 1036,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de 7 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "d3:0",
+        "cj1:1",
+        "p1:1"
+      ],
+      "total": 1099000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj1:1",
+          "d3:0",
+          "p1:1"
+        ],
+        "amount": 1098508,
+        "gross": 1099000,
+        "fee": 492,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "cj1:0",
+        "cj4:0"
+      ],
+      "total": 600000,
+      "bits": 2.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj1:0",
+          "cj4:0"
+        ],
+        "amount": 599644,
+        "gross": 600000,
+        "fee": 356,
+        "verdict": "warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 2.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Reduce tus posibles orígenes de 28 a 14."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "cj3:0",
+        "cj5:0"
+      ],
+      "total": 600000,
+      "bits": 1.3111068396558454,
+      "groups": [
+        "0"
+      ],
+      "verdict": "warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj3:0",
+          "cj5:0"
+        ],
+        "amount": 599644,
+        "gross": 600000,
+        "fee": 356,
+        "verdict": "warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 1.3111068396558454,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Reduce tus posibles orígenes de 82 a 14."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "d4:0"
+      ],
+      "total": 350000,
+      "bits": 0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "d4:0"
+        ],
+        "amount": 349780,
+        "gross": 350000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "d12:0",
+      "rules": [
+        "R0"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 4.298.400 sats. Gastable en varias transacciones: 4.178.400 sats.
+Máximo sin bloqueo: 1.978.828 sats con cj3:0, cj5:0, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (comisión 1.172). Veredicto: Aviso fuerte.
+  - Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Anula la mezcla de tu moneda de Ana: pasa de 82 posibles orígenes a 1.
+Máximo sin aviso grave: 1.828.228 sats con cj2:1, cj5:0, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (comisión 1.172). Veredicto: Aviso.
+  - Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Anula la mezcla de tu moneda de F2F-anon-7: pasa de 28 posibles orígenes a 1.
+Máximo sin ningún aviso: 1.528.364 sats con cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (comisión 1.036). Veredicto: Informativo.
+  - Une tus monedas de 7 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Con un corte de rastro (fedimint) se podría pagar hasta 2.116.284 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 4,298,400 sats. Spendable in several transactions: 4,178,400 sats.
+Most without a block: 1,978,828 sats with cj3:0, cj5:0, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (fee 1,172). Verdict: Strong warning.
+  - It links your coins from 8 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7 and Ana. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It cancels the mixing of your coin from Ana: from 82 possible origins to 1.
+Most without a serious warning: 1,828,228 sats with cj2:1, cj5:0, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (fee 1,172). Verdict: Warning.
+  - It links your coins from 8 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7 and Ana. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It cancels the mixing of your coin from F2F-anon-7: from 28 possible origins to 1.
+Most without any warning: 1,528,364 sats with cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (fee 1,036). Verdict: Info.
+  - It links your coins from 7 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 and Ana. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+With a trail cut (fedimint) up to 2,116,284 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "cj3:0",
+      "cj5:0",
+      "d10:0",
+      "d5:0",
+      "d6:0",
+      "d7:0",
+      "d8:0",
+      "d9:0"
+    ],
+    "amount": 1978828,
+    "gross": 1980000,
+    "fee": 1172,
+    "verdict": "strong_warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 3.987017943217009,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Anula la mezcla de tu moneda de Ana: pasa de 82 posibles orígenes a 1."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "cj2:1",
+      "cj5:0",
+      "d10:0",
+      "d5:0",
+      "d6:0",
+      "d7:0",
+      "d8:0",
+      "d9:0"
+    ],
+    "amount": 1828228,
+    "gross": 1829400,
+    "fee": 1172,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 1.446819044383356,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 8 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-7 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Anula la mezcla de tu moneda de F2F-anon-7: pasa de 28 posibles orígenes a 1."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "cj2:1",
+      "d10:0",
+      "d5:0",
+      "d6:0",
+      "d7:0",
+      "d8:0",
+      "d9:0"
+    ],
+    "amount": 1528364,
+    "gross": 1529400,
+    "fee": 1036,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de 7 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "total": 4298400,
+  "spendable": 4178400,
+  "excluded": {
+    "d12:0": [
+      "R0"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 2116284
+}
+
+$ tgc exclusions examples/cartera-variada.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d4:0  350.000 sats  Bisq  (R1) d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d5:0  180.000 sats  F2F-anon-1  (R1) d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d6:0  200.000 sats  F2F-anon-2  (R1) d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d7:0  220.000 sats  F2F-anon-3  (R1) d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d8:0  240.000 sats  F2F-anon-4  (R1) d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d9:0  260.000 sats  F2F-anon-5  (R1) d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d10:0  280.000 sats  F2F-anon-6  (R1) d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d12:0  120.000 sats  ?  (R0) d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+  cj1:0  300.000 sats  Kraken  (R2) cj1:0 ya está madura y entrar con cj1:1 desharía su mezcla: sale cj1:0 y entra cj1:1, que es la que necesita la ronda.
+  cj2:1  149.400 sats  Ana  (R1) cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj3:0  300.000 sats  Ana  (R1) cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj5:0  300.000 sats  F2F-anon-7  (R1) cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  cj4:0  300.000 sats  Kraken  (-) cj4:0 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+Pueden entrar juntas: d3:0, cj1:1, p1:1.
+
+$ tgc exclusions examples/cartera-variada.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d4:0  350,000 sats  Bisq  (R1) d4:0 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d5:0  180,000 sats  F2F-anon-1  (R1) d5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d6:0  200,000 sats  F2F-anon-2  (R1) d6:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d7:0  220,000 sats  F2F-anon-3  (R1) d7:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d8:0  240,000 sats  F2F-anon-4  (R1) d8:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d9:0  260,000 sats  F2F-anon-5  (R1) d9:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d10:0  280,000 sats  F2F-anon-6  (R1) d10:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d12:0  120,000 sats  ?  (R0) d12:0 has no label: exclude it until you know where it comes from.
+  cj1:0  300,000 sats  Kraken  (R2) cj1:0 is already mature and going in with cj1:1 would undo its mix: cj1:0 leaves and cj1:1, the one that needs the round, goes in.
+  cj2:1  149,400 sats  Ana  (R1) cj2:1 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj3:0  300,000 sats  Ana  (R1) cj3:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj5:0  300,000 sats  F2F-anon-7  (R1) cj5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  cj4:0  300,000 sats  Kraken  (-) cj4:0 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+These can go in together: d3:0, cj1:1, p1:1.
+
+$ tgc exclusions examples/cartera-variada.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "d3:0",
+    "cj1:1",
+    "p1:1",
+    "cj4:0"
+  ],
+  "keep_soft": [
+    "d3:0",
+    "cj1:1",
+    "p1:1"
+  ],
+  "excluded": [
+    {
+      "coin": "d4:0",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d5:0",
+      "txid": "d5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d6:0",
+      "txid": "d6",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d7:0",
+      "txid": "d7",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d8:0",
+      "txid": "d8",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d9:0",
+      "txid": "d9",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d10:0",
+      "txid": "d10",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d12:0",
+      "txid": "d12",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    },
+    {
+      "coin": "cj1:0",
+      "txid": "cj1",
+      "n": 0,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj1:0 ya está madura y entrar con cj1:1 desharía su mezcla: sale cj1:0 y entra cj1:1, que es la que necesita la ronda."
+    },
+    {
+      "coin": "cj2:1",
+      "txid": "cj2",
+      "n": 1,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj3:0",
+      "txid": "cj3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj4:0",
+      "txid": "cj4",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "cj4:0 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "cj5:0",
+      "txid": "cj5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d5",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d6",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d7",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d8",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d9",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d10",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d12",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj2",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj5",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj4",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets examples/cartera-variada.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 1.099.000 sats en 3 monedas. Gastarlo entero: Aviso fuerte, 7,00 bits.
+  Monedas: d3:0, cj1:1, p1:1.
+  En una transacción, sin bloqueo: 1.098.508 sats con 3 monedas (cj1:1, d3:0, p1:1).
+  - Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp.
+Bolsillo 2 (sin rastro): 1.080.000 sats en 4 monedas. Gastarlo entero: Aviso fuerte, 43,03 bits.
+  Monedas: d8:0, d9:0, d10:0, cj3:0.
+  En una transacción, sin bloqueo: 839.508 sats con 3 monedas (cj3:0, d10:0, d9:0).
+  - Une por primera vez tus monedas de 4 orígenes: F2F-anon-4, F2F-anon-5, F2F-anon-6 y Ana.
+  - Anula la mezcla de tu moneda de Ana: pasa de 58 posibles orígenes a 1.
+Bolsillo 3 (sin rastro): 749.400 sats en 4 monedas. Gastarlo entero: Aviso fuerte, 36,00 bits.
+  Monedas: d5:0, d6:0, d7:0, cj2:1.
+  En una transacción, sin bloqueo: 599.508 sats con 3 monedas (d5:0, d6:0, d7:0).
+  - Une por primera vez tus monedas de 4 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3 y Ana.
+Bolsillo 4 (rastro financiero): 350.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: d4:0.
+  En una transacción, sin bloqueo: 349.780 sats con 1 moneda (d4:0).
+Aparte: d12:0 (R0), no se puede gastar ni sola.
+Aparte: cj1:0 (R3), no se puede gastar ni sola. Necesita 2 rondas más para madurar.
+Aparte: cj4:0 (R3), no se puede gastar ni sola. Necesita 2 rondas más para madurar.
+Aparte: cj5:0 (R3), no se puede gastar ni sola. Necesita 2 rondas más para madurar.
+
+$ tgc pockets examples/cartera-variada.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 1,099,000 sats in 3 coins. Spending it whole: Strong warning, 7.00 bits.
+  Coins: d3:0, cj1:1, p1:1.
+  In one transaction, without a block: 1,098,508 sats with 3 coins (cj1:1, d3:0, p1:1).
+  - It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp for the first time.
+Pocket 2 (untraced): 1,080,000 sats in 4 coins. Spending it whole: Strong warning, 43.03 bits.
+  Coins: d8:0, d9:0, d10:0, cj3:0.
+  In one transaction, without a block: 839,508 sats with 3 coins (cj3:0, d10:0, d9:0).
+  - It links your coins from 4 origins: F2F-anon-4, F2F-anon-5, F2F-anon-6 and Ana for the first time.
+  - It cancels the mixing of your coin from Ana: from 58 possible origins to 1.
+Pocket 3 (untraced): 749,400 sats in 4 coins. Spending it whole: Strong warning, 36.00 bits.
+  Coins: d5:0, d6:0, d7:0, cj2:1.
+  In one transaction, without a block: 599,508 sats with 3 coins (d5:0, d6:0, d7:0).
+  - It links your coins from 4 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3 and Ana for the first time.
+Pocket 4 (financial trail): 350,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: d4:0.
+  In one transaction, without a block: 349,780 sats with 1 coin (d4:0).
+Apart: d12:0 (R0), it cannot be spent even alone.
+Apart: cj1:0 (R3), it cannot be spent even alone. It needs 2 rounds more to mature.
+Apart: cj4:0 (R3), it cannot be spent even alone. It needs 2 rounds more to mature.
+Apart: cj5:0 (R3), it cannot be spent even alone. It needs 2 rounds more to mature.
+
+$ tgc pockets examples/cartera-variada.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "d3:0",
+        "cj1:1",
+        "p1:1"
+      ],
+      "total": 1099000,
+      "bits": 7.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj1:1",
+          "d3:0",
+          "p1:1"
+        ],
+        "amount": 1098508,
+        "gross": 1099000,
+        "fee": 492,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 7.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "d8:0",
+        "d9:0",
+        "d10:0",
+        "cj3:0"
+      ],
+      "total": 1080000,
+      "bits": 43.029577194153084,
+      "groups": [
+        "0"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "cj3:0",
+          "d10:0",
+          "d9:0"
+        ],
+        "amount": 839508,
+        "gross": 840000,
+        "fee": 492,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 21.34319239805103,
+        "unconfirmed": [],
+        "explanations": [
+          "Une por primera vez tus monedas de 3 orígenes: F2F-anon-5, F2F-anon-6 y Ana.",
+          "Anula la mezcla de tu moneda de Ana: pasa de 58 posibles orígenes a 1."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "d5:0",
+        "d6:0",
+        "d7:0",
+        "cj2:1"
+      ],
+      "total": 749400,
+      "bits": 36.0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "d5:0",
+          "d6:0",
+          "d7:0"
+        ],
+        "amount": 599508,
+        "gross": 600000,
+        "fee": 492,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 15.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une por primera vez tus monedas de 3 orígenes: F2F-anon-1, F2F-anon-2 y F2F-anon-3."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "d4:0"
+      ],
+      "total": 350000,
+      "bits": 0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "d4:0"
+        ],
+        "amount": 349780,
+        "gross": 350000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "d12:0",
+      "rules": [
+        "R0"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    },
+    {
+      "coin": "cj1:0",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 2,
+      "waiting": false
+    },
+    {
+      "coin": "cj4:0",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 2,
+      "waiting": false
+    },
+    {
+      "coin": "cj5:0",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 2,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 4.298.400 sats. Gastable en varias transacciones: 3.278.400 sats.
+Máximo sin bloqueo: 1.098.508 sats con cj1:1, d3:0, p1:1 (comisión 492). Veredicto: Aviso fuerte.
+  - Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp.
+Máximo sin aviso grave: 849.044 sats con cj1:1, d3:0 (comisión 356). Veredicto: Aviso.
+  - Une por primera vez tus monedas de Kraken (dos depósitos distintos).
+Máximo sin ningún aviso: 599.180 sats con cj1:1 (comisión 220). Veredicto: Permitir.
+Con un corte de rastro (fedimint) se podría pagar hasta 2.116.284 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 4,298,400 sats. Spendable in several transactions: 3,278,400 sats.
+Most without a block: 1,098,508 sats with cj1:1, d3:0, p1:1 (fee 492). Verdict: Strong warning.
+  - It links your coins from 3 origins: Kraken (two separate deposits) and Bitstamp for the first time.
+Most without a serious warning: 849,044 sats with cj1:1, d3:0 (fee 356). Verdict: Warning.
+  - It links your coins from Kraken (two separate deposits) for the first time.
+Most without any warning: 599,180 sats with cj1:1 (fee 220). Verdict: Permit.
+With a trail cut (fedimint) up to 2,116,284 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max examples/cartera-variada.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "cj1:1",
+      "d3:0",
+      "p1:1"
+    ],
+    "amount": 1098508,
+    "gross": 1099000,
+    "fee": 492,
+    "verdict": "strong_warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 7.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y Bitstamp."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "cj1:1",
+      "d3:0"
+    ],
+    "amount": 849044,
+    "gross": 849400,
+    "fee": 356,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 1.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une por primera vez tus monedas de Kraken (dos depósitos distintos)."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "cj1:1"
+    ],
+    "amount": 599180,
+    "gross": 599400,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 4298400,
+  "spendable": 3278400,
+  "excluded": {
+    "cj1:0": [
+      "R3"
+    ],
+    "cj4:0": [
+      "R3"
+    ],
+    "cj5:0": [
+      "R3"
+    ],
+    "d12:0": [
+      "R0"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 2116284
+}
+
+$ tgc exclusions examples/cartera-variada.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d4:0  350.000 sats  Bisq  (R1) d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d5:0  180.000 sats  F2F-anon-1  (R1) d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d6:0  200.000 sats  F2F-anon-2  (R1) d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d7:0  220.000 sats  F2F-anon-3  (R1) d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d8:0  240.000 sats  F2F-anon-4  (R1) d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d9:0  260.000 sats  F2F-anon-5  (R1) d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d10:0  280.000 sats  F2F-anon-6  (R1) d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d12:0  120.000 sats  ?  (R0) d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+  cj1:1  599.400 sats  Kraken  (R2) cj1:1 es el cambio tóxico de la ronda de cj1:0: entrar juntas deshace la mezcla. Se queda cj1:0, que es la que gana con la ronda.
+  cj2:1  149.400 sats  Ana  (R1) cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj3:0  300.000 sats  Ana  (R1) cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj5:0  300.000 sats  F2F-anon-7  (R1) cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: d3:0, cj1:0, p1:1, cj4:0.
+
+$ tgc exclusions examples/cartera-variada.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d4:0  350,000 sats  Bisq  (R1) d4:0 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d5:0  180,000 sats  F2F-anon-1  (R1) d5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d6:0  200,000 sats  F2F-anon-2  (R1) d6:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d7:0  220,000 sats  F2F-anon-3  (R1) d7:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d8:0  240,000 sats  F2F-anon-4  (R1) d8:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d9:0  260,000 sats  F2F-anon-5  (R1) d9:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d10:0  280,000 sats  F2F-anon-6  (R1) d10:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d12:0  120,000 sats  ?  (R0) d12:0 has no label: exclude it until you know where it comes from.
+  cj1:1  599,400 sats  Kraken  (R2) cj1:1 is the toxic change of the round of cj1:0: going in together undoes the mix. cj1:0 stays, since it is the one the round helps.
+  cj2:1  149,400 sats  Ana  (R1) cj2:1 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj3:0  300,000 sats  Ana  (R1) cj3:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj5:0  300,000 sats  F2F-anon-7  (R1) cj5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: d3:0, cj1:0, p1:1, cj4:0.
+
+$ tgc exclusions examples/cartera-variada.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "d3:0",
+    "cj1:0",
+    "p1:1",
+    "cj4:0"
+  ],
+  "keep_soft": [
+    "d3:0",
+    "cj1:0",
+    "p1:1",
+    "cj4:0"
+  ],
+  "excluded": [
+    {
+      "coin": "d4:0",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d5:0",
+      "txid": "d5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d6:0",
+      "txid": "d6",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d7:0",
+      "txid": "d7",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d8:0",
+      "txid": "d8",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d9:0",
+      "txid": "d9",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d10:0",
+      "txid": "d10",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d12:0",
+      "txid": "d12",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    },
+    {
+      "coin": "cj1:1",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj1:1 es el cambio tóxico de la ronda de cj1:0: entrar juntas deshace la mezcla. Se queda cj1:0, que es la que gana con la ronda."
+    },
+    {
+      "coin": "cj2:1",
+      "txid": "cj2",
+      "n": 1,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj3:0",
+      "txid": "cj3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj5:0",
+      "txid": "cj5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d5",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d6",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d7",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d8",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d9",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d10",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d12",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj2",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj5",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions examples/cartera-variada.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d4:0  350.000 sats  Bisq  (R1) d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d5:0  180.000 sats  F2F-anon-1  (R1) d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d6:0  200.000 sats  F2F-anon-2  (R1) d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d7:0  220.000 sats  F2F-anon-3  (R1) d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d8:0  240.000 sats  F2F-anon-4  (R1) d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d9:0  260.000 sats  F2F-anon-5  (R1) d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d10:0  280.000 sats  F2F-anon-6  (R1) d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d12:0  120.000 sats  ?  (R0) d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene.
+  cj1:0  300.000 sats  Kraken  (R2) cj1:0 ya está madura y entrar con cj1:1 desharía su mezcla: sale cj1:0 y entra cj1:1, que es la que necesita la ronda.
+  cj2:1  149.400 sats  Ana  (R1) cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj3:0  300.000 sats  Ana  (R1) cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  cj5:0  300.000 sats  F2F-anon-7  (R1) cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  cj4:0  300.000 sats  Kraken  (-) cj4:0 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+Pueden entrar juntas: d3:0, cj1:1, p1:1.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d4",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d5",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d6",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d7",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d8",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d9",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d10",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d12",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj2",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj3",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj5",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj4",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions examples/cartera-variada.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d4:0  350,000 sats  Bisq  (R1) d4:0 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d5:0  180,000 sats  F2F-anon-1  (R1) d5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d6:0  200,000 sats  F2F-anon-2  (R1) d6:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d7:0  220,000 sats  F2F-anon-3  (R1) d7:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d8:0  240,000 sats  F2F-anon-4  (R1) d8:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d9:0  260,000 sats  F2F-anon-5  (R1) d9:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d10:0  280,000 sats  F2F-anon-6  (R1) d10:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  d12:0  120,000 sats  ?  (R0) d12:0 has no label: exclude it until you know where it comes from.
+  cj1:0  300,000 sats  Kraken  (R2) cj1:0 is already mature and going in with cj1:1 would undo its mix: cj1:0 leaves and cj1:1, the one that needs the round, goes in.
+  cj2:1  149,400 sats  Ana  (R1) cj2:1 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj3:0  300,000 sats  Ana  (R1) cj3:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+  cj5:0  300,000 sats  F2F-anon-7  (R1) cj5:0 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  cj4:0  300,000 sats  Kraken  (-) cj4:0 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+These can go in together: d3:0, cj1:1, p1:1.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d4",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d5",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d6",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d7",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d8",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d9",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d10",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d12",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj2",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj3",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj5",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj4",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions examples/cartera-variada.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "d3:0",
+    "cj1:1",
+    "p1:1",
+    "cj4:0"
+  ],
+  "keep_soft": [
+    "d3:0",
+    "cj1:1",
+    "p1:1"
+  ],
+  "excluded": [
+    {
+      "coin": "d4:0",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d4:0 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d5:0",
+      "txid": "d5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d6:0",
+      "txid": "d6",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d6:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d7:0",
+      "txid": "d7",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d7:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d8:0",
+      "txid": "d8",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d8:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d9:0",
+      "txid": "d9",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d9:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d10:0",
+      "txid": "d10",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "d10:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "d12:0",
+      "txid": "d12",
+      "n": 0,
+      "rule": "R0",
+      "hard": true,
+      "reason": "d12:0 no tiene etiqueta: exclúyela hasta saber de dónde viene."
+    },
+    {
+      "coin": "cj1:0",
+      "txid": "cj1",
+      "n": 0,
+      "rule": "R2",
+      "hard": true,
+      "reason": "cj1:0 ya está madura y entrar con cj1:1 desharía su mezcla: sale cj1:0 y entra cj1:1, que es la que necesita la ronda."
+    },
+    {
+      "coin": "cj2:1",
+      "txid": "cj2",
+      "n": 1,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj2:1 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj3:0",
+      "txid": "cj3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj3:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "cj4:0",
+      "txid": "cj4",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "cj4:0 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "cj5:0",
+      "txid": "cj5",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "cj5:0 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d5",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d6",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d7",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d8",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d9",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d10",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d12",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj2",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj5",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj4",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 429.840 sats: hasta 1.978.828 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 429.840 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+  cj1:0: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
+  cj4:0: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
+Se envían 600.000 sats, el corte cuesta unos 3.486 (0,6 %) y vuelven unos 596.514. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj1: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj2: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj3: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj4: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj5: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+
+$ tgc cut plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 429,840 sats: up to 1,978,828 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 429,840 sats without merging groups or sisters, cut 2 coins with fedimint:
+  cj1:0: 300,000 sats; mining 244, service 1,499; about 298,257 come back
+  cj4:0: 300,000 sats; mining 244, service 1,499; about 298,257 come back
+600,000 sats go out, the cut costs about 3,486 (0.6 %) and about 596,514 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj1: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj2: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj3: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj4: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj5: 1 coin, 300,000 sats (7.0 % of what you have)
+
+$ tgc cut plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "cj1:0",
+      "cj4:0"
+    ],
+    "legs": [
+      {
+        "coin": "cj1:0",
+        "amount": 300000,
+        "mining": 244,
+        "service": 1499,
+        "back": 298257
+      },
+      {
+        "coin": "cj4:0",
+        "amount": 300000,
+        "mining": 244,
+        "service": 1499,
+        "back": 298257
+      }
+    ],
+    "sent": 600000,
+    "cost": 3486,
+    "back": 596514,
+    "target": 430122,
+    "verdict": "permit"
+  },
+  "alternatives": [
+    {
+      "kind": "fedimint",
+      "group": 0,
+      "coins": [
+        "cj3:0",
+        "cj5:0"
+      ],
+      "legs": [
+        {
+          "coin": "cj3:0",
+          "amount": 300000,
+          "mining": 244,
+          "service": 1499,
+          "back": 298257
+        },
+        {
+          "coin": "cj5:0",
+          "amount": 300000,
+          "mining": 244,
+          "service": 1499,
+          "back": 298257
+        }
+      ],
+      "sent": 600000,
+      "cost": 3486,
+      "back": 596514,
+      "target": 430122,
+      "verdict": "permit"
+    }
+  ],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "cj1:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj2",
+      "coins": [
+        "cj3:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj3",
+      "coins": [
+        "cj3:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj4",
+      "coins": [
+        "cj4:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj5",
+      "coins": [
+        "cj5:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    }
+  ]
+}
+
+$ tgc cut plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang es
+exit 1
+--- stdout
+Ningún corte de un solo grupo llega a 2.149.200 sats con las monedas que se pueden cortar.
+Familias (rondas detrás de lo que tienes):
+  cj1: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj2: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj3: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj4: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+  cj5: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
+
+$ tgc cut plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang en
+exit 1
+--- stdout
+No cut of a single group reaches 2,149,200 sats with the coins that can be cut.
+Families (rounds behind what you have):
+  cj1: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj2: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj3: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj4: 1 coin, 300,000 sats (7.0 % of what you have)
+  cj5: 1 coin, 300,000 sats (7.0 % of what you have)
+
+$ tgc cut plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang es --json
+exit 1
+--- stdout
+{
+  "needed": true,
+  "plan": null,
+  "alternatives": [],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "cj1:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj2",
+      "coins": [
+        "cj3:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj3",
+      "coins": [
+        "cj3:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj4",
+      "coins": [
+        "cj4:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    },
+    {
+      "round": "cj5",
+      "coins": [
+        "cj5:0"
+      ],
+      "value": 300000,
+      "share": 0.06979341150195421
+    }
+  ]
+}
+
+$ tgc genome examples/cartera-variada.yaml d3:0 --lang es
+exit 0
+--- stdout
+Moneda d3:0
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d3:0 --lang en
+exit 0
+--- stdout
+Coin d3:0
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d3:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d3:0",
+  "founders": [
+    "KYC-3"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d4:0 --lang es
+exit 0
+--- stdout
+Moneda d4:0
+Fundadores: Bisq (P2P-trace)
+Grupo: rastro financiero
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d4:0 --lang en
+exit 0
+--- stdout
+Coin d4:0
+Founders: Bisq (P2P-trace)
+Group: financial trail
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d4:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d4:0",
+  "founders": [
+    "P2P-trace-1"
+  ],
+  "group": "financial_trail",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d5:0 --lang es
+exit 0
+--- stdout
+Moneda d5:0
+Fundadores: F2F-anon-1 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d5:0 --lang en
+exit 0
+--- stdout
+Coin d5:0
+Founders: F2F-anon-1 (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d5:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d5:0",
+  "founders": [
+    "F2F-anon-1"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d6:0 --lang es
+exit 0
+--- stdout
+Moneda d6:0
+Fundadores: F2F-anon-2 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d6:0 --lang en
+exit 0
+--- stdout
+Coin d6:0
+Founders: F2F-anon-2 (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d6:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d6:0",
+  "founders": [
+    "F2F-anon-2"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d7:0 --lang es
+exit 0
+--- stdout
+Moneda d7:0
+Fundadores: F2F-anon-3 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d7:0 --lang en
+exit 0
+--- stdout
+Coin d7:0
+Founders: F2F-anon-3 (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d7:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d7:0",
+  "founders": [
+    "F2F-anon-3"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d8:0 --lang es
+exit 0
+--- stdout
+Moneda d8:0
+Fundadores: F2F-anon-4 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d8:0 --lang en
+exit 0
+--- stdout
+Coin d8:0
+Founders: F2F-anon-4 (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d8:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d8:0",
+  "founders": [
+    "F2F-anon-4"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d9:0 --lang es
+exit 0
+--- stdout
+Moneda d9:0
+Fundadores: F2F-anon-5 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d9:0 --lang en
+exit 0
+--- stdout
+Coin d9:0
+Founders: F2F-anon-5 (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d9:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d9:0",
+  "founders": [
+    "F2F-anon-5"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d10:0 --lang es
+exit 0
+--- stdout
+Moneda d10:0
+Fundadores: F2F-anon-6 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d10:0 --lang en
+exit 0
+--- stdout
+Coin d10:0
+Founders: F2F-anon-6 (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d10:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d10:0",
+  "founders": [
+    "F2F-anon-6"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml d12:0 --lang es
+exit 0
+--- stdout
+Moneda d12:0
+Fundadores: sin etiquetar
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml d12:0 --lang en
+exit 0
+--- stdout
+Coin d12:0
+Founders: unlabelled
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml d12:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "d12:0",
+  "founders": [],
+  "group": null,
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml cj1:0 --lang es
+exit 0
+--- stdout
+Moneda cj1:0
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 28, destinatario 28
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome examples/cartera-variada.yaml cj1:0 --lang en
+exit 0
+--- stdout
+Coin cj1:0
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 28, recipient 28
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome examples/cartera-variada.yaml cj1:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj1:0",
+  "founders": [
+    "KYC-1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 28.299999999999997,
+    "recipient": 28.299999999999997
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9987513890796489,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml cj1:1 --lang es
+exit 0
+--- stdout
+Moneda cj1:1
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
+
+$ tgc genome examples/cartera-variada.yaml cj1:1 --lang en
+exit 0
+--- stdout
+Coin cj1:1
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+Toxic coinjoin change: do not merge it with what came out of that round.
+
+$ tgc genome examples/cartera-variada.yaml cj1:1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj1:1",
+  "founders": [
+    "KYC-1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": true,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml cj2:1 --lang es
+exit 0
+--- stdout
+Moneda cj2:1
+Fundadores: Ana (F2F-known)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
+
+$ tgc genome examples/cartera-variada.yaml cj2:1 --lang en
+exit 0
+--- stdout
+Coin cj2:1
+Founders: Ana (F2F-known)
+Group: untraced
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+Toxic coinjoin change: do not merge it with what came out of that round.
+
+$ tgc genome examples/cartera-variada.yaml cj2:1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj2:1",
+  "founders": [
+    "F2F-known-1"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": true,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml cj3:0 --lang es
+exit 0
+--- stdout
+Moneda cj3:0
+Fundadores: Ana (F2F-known)
+Grupo: sin rastro
+Posibles orígenes: cadena 82, destinatario 82
+Saltos ciegos: 2
+Madura en el perfil Por defecto.
+
+$ tgc genome examples/cartera-variada.yaml cj3:0 --lang en
+exit 0
+--- stdout
+Coin cj3:0
+Founders: Ana (F2F-known)
+Group: untraced
+Possible origins: chain 82, recipient 82
+Blind hops: 2
+Mature in the Default profile.
+
+$ tgc genome examples/cartera-variada.yaml cj3:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj3:0",
+  "founders": [
+    "F2F-known-1"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 81.6,
+    "recipient": 81.6
+  },
+  "blind_hops": 2,
+  "toxic": false,
+  "diversity": 0.9998498173779315,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml p1:1 --lang es
+exit 0
+--- stdout
+Moneda p1:1
+Fundadores: Bitstamp (KYC), online shop (ID)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome examples/cartera-variada.yaml p1:1 --lang en
+exit 0
+--- stdout
+Coin p1:1
+Founders: Bitstamp (KYC), online shop (ID)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome examples/cartera-variada.yaml p1:1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "p1:1",
+  "founders": [
+    "KYC-2",
+    "p1:payee"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": -1.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml cj4:0 --lang es
+exit 0
+--- stdout
+Moneda cj4:0
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 28, destinatario 28
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome examples/cartera-variada.yaml cj4:0 --lang en
+exit 0
+--- stdout
+Coin cj4:0
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 28, recipient 28
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome examples/cartera-variada.yaml cj4:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj4:0",
+  "founders": [
+    "KYC-4"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 28.299999999999997,
+    "recipient": 28.299999999999997
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9987513890796489,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome examples/cartera-variada.yaml cj5:0 --lang es
+exit 0
+--- stdout
+Moneda cj5:0
+Fundadores: F2F-anon-7 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 28, destinatario 28
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome examples/cartera-variada.yaml cj5:0 --lang en
+exit 0
+--- stdout
+Coin cj5:0
+Founders: F2F-anon-7 (F2F-anon)
+Group: untraced
+Possible origins: chain 28, recipient 28
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome examples/cartera-variada.yaml cj5:0 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "cj5:0",
+  "founders": [
+    "F2F-anon-7"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 28.299999999999997,
+    "recipient": 28.299999999999997
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9987513890796489,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d3:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d3:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d3:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d3:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d4:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d4:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d4:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d4:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d5:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d5:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d5:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d5:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d6:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d6:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d6:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d6:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d7:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d7:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d7:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d7:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d8:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d8:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d8:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d8:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d9:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d9:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d9:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d9:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d10:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d10:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins d10:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "d10:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile economy --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- d12:0 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla.
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile economy --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- d12:0 comes from an unlabelled deposit: label its origin before spending it.
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile economy --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "d12:0"
+  ],
+  "profile": "economy",
+  "verdict": "block",
+  "rules": [
+    "R0"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "d12:0 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "d12:0",
+        "roots": [
+          "d12:0"
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- d12:0 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla.
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- d12:0 comes from an unlabelled deposit: label its origin before spending it.
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "d12:0"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R0"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "d12:0 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "d12:0",
+        "roots": [
+          "d12:0"
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- d12:0 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla.
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- d12:0 comes from an unlabelled deposit: label its origin before spending it.
+
+$ tgc eval examples/cartera-variada.yaml --coins d12:0 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "d12:0"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R0"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "d12:0 viene de un depósito sin etiquetar: etiqueta su origen antes de gastarla."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "d12:0",
+        "roots": [
+          "d12:0"
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj1:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj1:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- cj1:0 aún no ha madurado: tiene 20,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le faltan unas 2 rondas.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- cj1:0 has not matured yet: it has 20.5 possible origins (minimum 50) and 1 round (minimum 2). It needs about 2 more rounds.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:0 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "cj1:0"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R3"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "cj1:0 aún no ha madurado: tiene 20,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le faltan unas 2 rondas."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "cj1:0",
+        "anonset": 20.5,
+        "a_min": 50,
+        "hops": 1,
+        "min_hops": 2,
+        "rounds_left": 2
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj1:1"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj1:1"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj1:1 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj1:1"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj2:1"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj2:1"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj2:1 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj2:1"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj3:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj3:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj3:0 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj3:0"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "p1:1"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "p1:1"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins p1:1 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "p1:1"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj4:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj4:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- cj4:0 aún no ha madurado: tiene 20,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le faltan unas 2 rondas.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- cj4:0 has not matured yet: it has 20.5 possible origins (minimum 50) and 1 round (minimum 2). It needs about 2 more rounds.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj4:0 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "cj4:0"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R3"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "cj4:0 aún no ha madurado: tiene 20,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le faltan unas 2 rondas."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "cj4:0",
+        "anonset": 20.5,
+        "a_min": 50,
+        "hops": 1,
+        "min_hops": 2,
+        "rounds_left": 2
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj5:0"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "cj5:0"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- cj5:0 aún no ha madurado: tiene 20,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le faltan unas 2 rondas.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- cj5:0 has not matured yet: it has 20.5 possible origins (minimum 50) and 1 round (minimum 2). It needs about 2 more rounds.
+
+$ tgc eval examples/cartera-variada.yaml --coins cj5:0 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "cj5:0"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R3"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "cj5:0 aún no ha madurado: tiene 20,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le faltan unas 2 rondas."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "cj5:0",
+        "anonset": 20.5,
+        "a_min": 50,
+        "hops": 1,
+        "min_hops": 2,
+        "rounds_left": 2
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

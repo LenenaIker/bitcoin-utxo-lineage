@@ -1,0 +1,64 @@
+/* Diagrams of the manual. The SVG files in assets/diagrams/ are included
+   inline (pymdownx.snippets), so they follow the theme's light and dark
+   colours through these classes. Nothing here loads anything. */
+
+.tgc-diagram {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin: 1.5em auto;
+  font-family: inherit;
+  --d-kyc: #d1495b;
+  --d-trail: #d98a1c;
+  --d-cash: #2f9e60;
+  --d-you: #3a7fd5;
+  --d-other: #8a8f98;
+}
+
+.tgc-diagram text {
+  fill: var(--md-default-fg-color);
+  font-size: 13px;
+}
+.tgc-diagram .d-small {
+  font-size: 11px;
+  fill: var(--md-default-fg-color--light);
+}
+.tgc-diagram .d-bold { font-weight: 700; }
+.tgc-diagram .d-title { font-size: 14px; font-weight: 700; }
+
+/* Lines: transparent links are solid, blind links are dashed. */
+.tgc-diagram .d-line {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.6;
+}
+.tgc-diagram .d-blind { stroke-dasharray: 5 4; }
+.tgc-diagram .d-arrow { fill: var(--md-default-fg-color--light); }
+
+/* Transactions are boxes, coins are circles. */
+.tgc-diagram .d-tx {
+  fill: var(--md-default-fg-color--lightest);
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.4;
+}
+.tgc-diagram .d-coin { stroke-width: 2; }
+.tgc-diagram .d-kyc   { stroke: var(--d-kyc);   fill: var(--d-kyc); fill-opacity: 0.18; }
+.tgc-diagram .d-trail { stroke: var(--d-trail); fill: var(--d-trail); fill-opacity: 0.18; }
+.tgc-diagram .d-cash  { stroke: var(--d-cash);  fill: var(--d-cash); fill-opacity: 0.18; }
+.tgc-diagram .d-you   { stroke: var(--d-you);   fill: var(--d-you); fill-opacity: 0.18; }
+.tgc-diagram .d-other { stroke: var(--d-other); fill: var(--d-other); fill-opacity: 0.12; }
+.tgc-diagram .d-empty { stroke: var(--md-default-fg-color--light); fill: none; stroke-dasharray: 3 3; }
+
+/* What goes wrong, and what is fine. */
+.tgc-diagram .d-bad  { stroke: var(--d-kyc); fill: none; stroke-width: 2; }
+.tgc-diagram .d-good { stroke: var(--d-cash); fill: none; stroke-width: 2; }
+.tgc-diagram text.d-bad-text  { fill: var(--d-kyc); font-weight: 700; }
+.tgc-diagram text.d-good-text { fill: var(--d-cash); font-weight: 700; }
+.tgc-diagram text.d-warn-text { fill: var(--d-trail); font-weight: 700; }
+.tgc-diagram .d-group {
+  fill: none;
+  stroke: var(--md-default-fg-color--lighter);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}

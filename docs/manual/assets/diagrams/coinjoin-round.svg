@@ -1,0 +1,35 @@
+<svg class="tgc-diagram" viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cj-t">
+  <title id="cj-t">A coinjoin round: your coin and three other people's coins go in; four outputs of the same amount and your change come out. Which equal output is yours cannot be seen; the change stays tied to your coin.</title>
+  <defs><marker id="cj-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <text x="70" y="18" text-anchor="middle" class="d-small">inputs</text>
+  <circle class="d-coin d-you" cx="70" cy="60" r="22"/><text x="70" y="64" text-anchor="middle" class="d-small">0.013</text>
+  <text x="70" y="96" text-anchor="middle" class="d-small">your coin</text>
+  <circle class="d-coin d-other" cx="70" cy="130" r="18"/><circle class="d-coin d-other" cx="70" cy="180" r="18"/><circle class="d-coin d-other" cx="70" cy="230" r="18"/>
+  <text x="70" y="268" text-anchor="middle" class="d-small">other people's coins</text>
+  <path class="d-line" d="M92,60 L228,90" marker-end="url(#cj-a)"/>
+  <path class="d-line" d="M88,130 L228,125" marker-end="url(#cj-a)"/>
+  <path class="d-line" d="M88,180 L228,160" marker-end="url(#cj-a)"/>
+  <path class="d-line" d="M88,230 L228,195" marker-end="url(#cj-a)"/>
+  <rect class="d-tx" x="230" y="40" width="110" height="200" rx="6"/>
+  <text x="285" y="136" text-anchor="middle" class="d-bold">Coinjoin</text>
+  <text x="285" y="152" text-anchor="middle" class="d-small">one transaction,</text>
+  <text x="285" y="165" text-anchor="middle" class="d-small">many owners</text>
+  <text x="440" y="14" text-anchor="middle" class="d-small">outputs</text>
+  <path class="d-line" d="M340,70 L420,45" marker-end="url(#cj-a)"/>
+  <path class="d-line d-blind" d="M340,100 L420,95" marker-end="url(#cj-a)"/>
+  <path class="d-line" d="M340,130 L420,145" marker-end="url(#cj-a)"/>
+  <path class="d-line" d="M340,160 L420,195" marker-end="url(#cj-a)"/>
+  <path class="d-line" d="M340,200 L418,244" marker-end="url(#cj-a)"/>
+  <circle class="d-coin d-other" cx="440" cy="45" r="18"/><text x="440" y="49" text-anchor="middle" class="d-small">0.01</text>
+  <circle class="d-coin d-you" cx="440" cy="95" r="18"/><text x="440" y="99" text-anchor="middle" class="d-small">0.01</text>
+  <circle class="d-coin d-other" cx="440" cy="145" r="18"/><text x="440" y="149" text-anchor="middle" class="d-small">0.01</text>
+  <circle class="d-coin d-other" cx="440" cy="195" r="18"/><text x="440" y="199" text-anchor="middle" class="d-small">0.01</text>
+  <circle class="d-coin d-you" cx="440" cy="248" r="20"/><text x="440" y="252" text-anchor="middle" class="d-small">.003</text>
+  <path class="d-group" d="M415,24 L465,24 L465,218 L415,218 Z"/>
+  <text x="480" y="85" class="d-good-text">Yours, but which one?</text>
+  <text x="480" y="103" class="d-small">Four outputs of the same amount:</text>
+  <text x="480" y="117" class="d-small">an observer can only guess (dashed).</text>
+  <text x="480" y="238" class="d-bad-text">Toxic change</text>
+  <text x="480" y="256" class="d-small">What is left of your coin. It stays</text>
+  <text x="480" y="270" class="d-small">tied to your input for certain.</text>
+</svg>

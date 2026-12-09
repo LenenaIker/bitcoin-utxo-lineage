@@ -1,0 +1,1117 @@
+$ tgc --help
+exit 0
+--- stdout
+uso: tgc [-h] [--version]
+         {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+         ...
+
+TheGreyCow: motor de linaje de UTXOs
+
+argumentos posicionales:
+  {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+    init                crea un directorio de datos
+    net                 muestra o cambia cómo se llega a la cadena
+    sync                lee la cadena
+    label               etiqueta el origen de un depósito
+    passwd              cambia la contraseña
+    encrypt             cifra un directorio de datos de la v0.2 a la v0.6
+    demo                simulador de escritorio (necesita Qt)
+    gui                 app de escritorio sobre un directorio de datos (necesita Qt)
+    coinjoin            candidatos a coinjoin
+    send                elige monedas y escribe una PSBT
+    max                 lo máximo que se puede enviar en una transacción
+    pockets             monedas que se pueden gastar juntas
+    exclusions          monedas que excluir de la siguiente ronda de coinjoin
+    eval                evalúa gastar unas monedas
+    genome              muestra el genoma de una moneda
+    profile             muestra o cambia el perfil activo
+    cut                 cortes de rastro: cuándo y qué cortar
+    labels              etiquetas BIP-329
+    reveal              marca monedas o direcciones que otros saben que son tuyas
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --version             muestra la versión y sale
+
+$ tgc --help --lang en
+exit 0
+--- stdout
+usage: tgc [-h] [--version]
+           {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+           ...
+
+TheGreyCow: UTXO lineage engine
+
+positional arguments:
+  {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+    init                create a data directory
+    net                 show or change how the chain is reached
+    sync                read the chain
+    label               label a deposit's origin
+    passwd              change the password
+    encrypt             encrypt a data directory of v0.2 to v0.6
+    demo                desktop demo simulator (needs Qt)
+    gui                 desktop app on a data directory (needs Qt)
+    coinjoin            coinjoin candidates
+    send                choose coins, write a PSBT
+    max                 most that can be sent in one transaction
+    pockets             coins that can be spent together
+    exclusions          coins to exclude from the next coinjoin round
+    eval                evaluate spending coins
+    genome              show a coin's genome
+    profile             show or change the active profile
+    cut                 trail cuts: when and what to cut
+    labels              BIP-329 labels
+    reveal              mark coins or addresses others know are yours
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+
+$ tgc init --help
+exit 0
+--- stdout
+uso: tgc init [-h] [--json] [--lang {es,en}] [--password-stdin] [--descriptor DESCRIPTOR]
+              [--fingerprint FINGERPRINT] [--xpub KIND:XPUB] [--wallet {standard,wasabi}]
+              [--path KIND:PATH] [--electrum ELECTRUM] [--peer IP[:PORT]] [--birthday HEIGHT]
+              [--proxy auto|none|IP:PORT] [--allow-clearnet]
+              [--network {bitcoin,regtest,signet,testnet,testnet4}] [--stop-gap STOP_GAP]
+              dir
+
+argumentos posicionales:
+  dir
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --descriptor DESCRIPTOR
+                        descriptor público de dos caminos (repetir para cada cuenta); - lo lee de
+                        la entrada estándar, fuera del historial de la terminal
+  --fingerprint FINGERPRINT
+                        huella maestra, con --xpub en vez de descriptores
+  --xpub KIND:XPUB      xpub de la cuenta, KIND segwit o taproot (repetir para cada cuenta);
+                        KIND:- la lee de la entrada estándar, fuera del historial de la terminal
+  --wallet {standard,wasabi}
+                        camino de origen de la clave de cada --xpub, ya preparado
+  --path KIND:PATH      camino de origen de la clave de una --xpub en vez del preparado, como
+                        84h/0h/0h
+  --electrum ELECTRUM   lee la cadena de este servidor Electrum, como tcp://127.0.0.1:50001 (por
+                        defecto: filtros compactos de bloques de nodos de Bitcoin)
+  --peer IP[:PORT]      un nodo que sirve filtros compactos de bloques (solo direcciones IP; por
+                        defecto: los nodos que den las semillas DNS)
+  --birthday HEIGHT     mainnet: ninguna transacción antes de este bloque (la primera
+                        sincronización es más corta)
+  --proxy auto|none|IP:PORT
+                        proxy SOCKS5 (por defecto auto: Tor en 127.0.0.1:9050 o 9150 si responde)
+  --allow-clearnet      se puede usar un servidor Electrum remoto sin Tor (ve tu IP)
+  --network {bitcoin,regtest,signet,testnet,testnet4}
+  --stop-gap STOP_GAP
+
+$ tgc init --help --lang en
+exit 0
+--- stdout
+usage: tgc init [-h] [--json] [--lang {es,en}] [--password-stdin] [--descriptor DESCRIPTOR]
+                [--fingerprint FINGERPRINT] [--xpub KIND:XPUB] [--wallet {standard,wasabi}]
+                [--path KIND:PATH] [--electrum ELECTRUM] [--peer IP[:PORT]] [--birthday HEIGHT]
+                [--proxy auto|none|IP:PORT] [--allow-clearnet]
+                [--network {bitcoin,regtest,signet,testnet,testnet4}] [--stop-gap STOP_GAP]
+                dir
+
+positional arguments:
+  dir
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --descriptor DESCRIPTOR
+                        public two-path descriptor (repeat for each account); - reads it from the
+                        standard input, out of the shell history
+  --fingerprint FINGERPRINT
+                        master fingerprint, with --xpub instead of descriptors
+  --xpub KIND:XPUB      account xpub, KIND segwit or taproot (repeat for each account); KIND:-
+                        reads it from the standard input, out of the shell history
+  --wallet {standard,wasabi}
+                        preset for the key origin path of each --xpub
+  --path KIND:PATH      key origin path of an --xpub instead of the preset, like 84h/0h/0h
+  --electrum ELECTRUM   read the chain from this Electrum server, like tcp://127.0.0.1:50001
+                        (default: compact block filters from Bitcoin nodes)
+  --peer IP[:PORT]      a node that serves compact block filters (IP addresses only; default: the
+                        nodes the DNS seeds give)
+  --birthday HEIGHT     mainnet: no transaction before this block (the first sync is shorter)
+  --proxy auto|none|IP:PORT
+                        SOCKS5 proxy (default auto: Tor on 127.0.0.1:9050 or 9150 when it answers)
+  --allow-clearnet      a remote Electrum server may be used without Tor (it sees your IP)
+  --network {bitcoin,regtest,signet,testnet,testnet4}
+  --stop-gap STOP_GAP
+
+$ tgc net --help
+exit 0
+--- stdout
+uso: tgc net [-h] [--json] [--lang {es,en}] [--password-stdin] [--proxy auto|none|IP:PORT]
+             [--peer IP[:PORT]] [--no-peers] [--allow-clearnet | --deny-clearnet]
+             dir
+
+argumentos posicionales:
+  dir
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --proxy auto|none|IP:PORT
+  --peer IP[:PORT]      filtros compactos: sustituye los nodos (repetir para varios)
+  --no-peers            filtros compactos: las semillas DNS
+  --allow-clearnet
+  --deny-clearnet
+
+$ tgc net --help --lang en
+exit 0
+--- stdout
+usage: tgc net [-h] [--json] [--lang {es,en}] [--password-stdin] [--proxy auto|none|IP:PORT]
+               [--peer IP[:PORT]] [--no-peers] [--allow-clearnet | --deny-clearnet]
+               dir
+
+positional arguments:
+  dir
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --proxy auto|none|IP:PORT
+  --peer IP[:PORT]      compact filters: replace the nodes (repeat for several)
+  --no-peers            compact filters: the DNS seeds
+  --allow-clearnet
+  --deny-clearnet
+
+$ tgc sync --help
+exit 0
+--- stdout
+uso: tgc sync [-h] [--json] [--lang {es,en}] [--password-stdin] dir
+
+argumentos posicionales:
+  dir
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc sync --help --lang en
+exit 0
+--- stdout
+usage: tgc sync [-h] [--json] [--lang {es,en}] [--password-stdin] dir
+
+positional arguments:
+  dir
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc label --help
+exit 0
+--- stdout
+uso: tgc label [-h] [--json] [--lang {es,en}] [--password-stdin] [--accept [N]] dir [ref] [tag]
+
+argumentos posicionales:
+  dir
+  ref               txid (todas las salidas propias) o txid:vout
+  tag               CLASS o CLASS:proveedor, por ejemplo KYC:Kraken; sin ella, se listan las
+                    sugerencias
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+  --accept [N]      etiqueta con la sugerencia N (por defecto la 1)
+
+$ tgc label --help --lang en
+exit 0
+--- stdout
+usage: tgc label [-h] [--json] [--lang {es,en}] [--password-stdin] [--accept [N]] dir [ref] [tag]
+
+positional arguments:
+  dir
+  ref               txid (every own output) or txid:vout
+  tag               CLASS or CLASS:provider, e.g. KYC:Kraken; without it, the suggestions are
+                    listed
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+  --accept [N]      label with suggestion N (default 1)
+
+$ tgc passwd --help
+exit 0
+--- stdout
+uso: tgc passwd [-h] [--json] [--lang {es,en}] [--password-stdin] dir
+
+argumentos posicionales:
+  dir
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc passwd --help --lang en
+exit 0
+--- stdout
+usage: tgc passwd [-h] [--json] [--lang {es,en}] [--password-stdin] dir
+
+positional arguments:
+  dir
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc encrypt --help
+exit 0
+--- stdout
+uso: tgc encrypt [-h] [--json] [--lang {es,en}] [--password-stdin] [--yes] dir
+
+argumentos posicionales:
+  dir
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+  --yes             borra los archivos sin cifrar sin preguntar
+
+$ tgc encrypt --help --lang en
+exit 0
+--- stdout
+usage: tgc encrypt [-h] [--json] [--lang {es,en}] [--password-stdin] [--yes] dir
+
+positional arguments:
+  dir
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+  --yes             delete the plain files without asking
+
+$ tgc demo --help
+exit 0
+--- stdout
+uso: tgc demo [-h] [--json] [--lang {es,en}] [--password-stdin] [wallet]
+
+argumentos posicionales:
+  wallet            archivo de cartera o de escenario, o un directorio de ellos (por defecto: los
+                    ejemplos)
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc demo --help --lang en
+exit 0
+--- stdout
+usage: tgc demo [-h] [--json] [--lang {es,en}] [--password-stdin] [wallet]
+
+positional arguments:
+  wallet            wallet or scenario file, or a directory of them (default: examples)
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc gui --help
+exit 0
+--- stdout
+uso: tgc gui [-h] [--json] [--lang {es,en}] [--password-stdin] dir
+
+argumentos posicionales:
+  dir               directorio de datos (se pregunta si es nuevo)
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc gui --help --lang en
+exit 0
+--- stdout
+usage: tgc gui [-h] [--json] [--lang {es,en}] [--password-stdin] dir
+
+positional arguments:
+  dir               data directory (asked for if new)
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc coinjoin --help
+exit 0
+--- stdout
+uso: tgc coinjoin [-h] [--json] [--lang {es,en}] [--password-stdin] [--coordinator COORDINATOR]
+                  {list,confirm,reject} dir [txid]
+
+argumentos posicionales:
+  {list,confirm,reject}
+  dir
+  txid
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --coordinator COORDINATOR
+
+$ tgc coinjoin --help --lang en
+exit 0
+--- stdout
+usage: tgc coinjoin [-h] [--json] [--lang {es,en}] [--password-stdin] [--coordinator COORDINATOR]
+                    {list,confirm,reject} dir [txid]
+
+positional arguments:
+  {list,confirm,reject}
+  dir
+  txid
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --coordinator COORDINATOR
+
+$ tgc send --help
+exit 0
+--- stdout
+uso: tgc send [-h] [--json] [--lang {es,en}] [--password-stdin] --to DESTINATION
+              (--amount AMOUNT | --max) --feerate FEERATE [--profile PROFILE] [--option OPTION]
+              [--exclude COIN] [--psbt PSBT] [--binary] [--force]
+              dir
+
+argumentos posicionales:
+  dir
+
+opciones:
+  -h, --help         muestra esta ayuda y sale
+  --json             salida para programas (JSON)
+  --lang {es,en}     idioma de la salida
+  --password-stdin   lee la contraseña del directorio de datos de la entrada estándar
+  --to DESTINATION
+  --amount AMOUNT    sats
+  --max              envía lo máximo posible sin un aviso serio (sin cambio)
+  --feerate FEERATE  sat/vB
+  --profile PROFILE  un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --option OPTION    qué opción (1-3)
+  --exclude COIN     no usar esta moneda (repetible)
+  --psbt PSBT        escribe la PSBT aquí (base64)
+  --binary           escribe una PSBT binaria
+  --force            sobrescribe el archivo de la PSBT
+
+$ tgc send --help --lang en
+exit 0
+--- stdout
+usage: tgc send [-h] [--json] [--lang {es,en}] [--password-stdin] --to DESTINATION
+                (--amount AMOUNT | --max) --feerate FEERATE [--profile PROFILE] [--option OPTION]
+                [--exclude COIN] [--psbt PSBT] [--binary] [--force]
+                dir
+
+positional arguments:
+  dir
+
+options:
+  -h, --help         show this help message and exit
+  --json             machine-readable output
+  --lang {es,en}     language of the output
+  --password-stdin   read the data directory's password from standard input
+  --to DESTINATION
+  --amount AMOUNT    sats
+  --max              send the most possible without a serious warning (no change)
+  --feerate FEERATE  sat/vB
+  --profile PROFILE  a built-in or named profile (default: the wallet's active one)
+  --option OPTION    which option (1-3)
+  --exclude COIN     do not use this coin (repeatable)
+  --psbt PSBT        write the PSBT here (base64)
+  --binary           write a binary PSBT
+  --force            overwrite the PSBT file
+
+$ tgc max --help
+exit 0
+--- stdout
+uso: tgc max [-h] [--json] [--lang {es,en}] [--password-stdin] --feerate FEERATE
+             [--profile PROFILE] [--to DESTINATION] [--height HEIGHT]
+             wallet
+
+argumentos posicionales:
+  wallet             directorio de datos o archivo de cartera
+
+opciones:
+  -h, --help         muestra esta ayuda y sale
+  --json             salida para programas (JSON)
+  --lang {es,en}     idioma de la salida
+  --password-stdin   lee la contraseña del directorio de datos de la entrada estándar
+  --feerate FEERATE  sat/vB
+  --profile PROFILE  un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --to DESTINATION   dirección de destino
+  --height HEIGHT    altura actual (activa R9)
+
+$ tgc max --help --lang en
+exit 0
+--- stdout
+usage: tgc max [-h] [--json] [--lang {es,en}] [--password-stdin] --feerate FEERATE
+               [--profile PROFILE] [--to DESTINATION] [--height HEIGHT]
+               wallet
+
+positional arguments:
+  wallet             data directory or wallet file
+
+options:
+  -h, --help         show this help message and exit
+  --json             machine-readable output
+  --lang {es,en}     language of the output
+  --password-stdin   read the data directory's password from standard input
+  --feerate FEERATE  sat/vB
+  --profile PROFILE  a built-in or named profile (default: the wallet's active one)
+  --to DESTINATION   destination address
+  --height HEIGHT    current height (enables R9)
+
+$ tgc pockets --help
+exit 0
+--- stdout
+uso: tgc pockets [-h] [--json] [--lang {es,en}] [--password-stdin] [--feerate FEERATE]
+                 [--profile PROFILE] [--height HEIGHT]
+                 wallet
+
+argumentos posicionales:
+  wallet             directorio de datos o archivo de cartera
+
+opciones:
+  -h, --help         muestra esta ayuda y sale
+  --json             salida para programas (JSON)
+  --lang {es,en}     idioma de la salida
+  --password-stdin   lee la contraseña del directorio de datos de la entrada estándar
+  --feerate FEERATE  sat/vB, para el máximo de cada bolsillo
+  --profile PROFILE  un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --height HEIGHT    altura actual (activa R9)
+
+$ tgc pockets --help --lang en
+exit 0
+--- stdout
+usage: tgc pockets [-h] [--json] [--lang {es,en}] [--password-stdin] [--feerate FEERATE]
+                   [--profile PROFILE] [--height HEIGHT]
+                   wallet
+
+positional arguments:
+  wallet             data directory or wallet file
+
+options:
+  -h, --help         show this help message and exit
+  --json             machine-readable output
+  --lang {es,en}     language of the output
+  --password-stdin   read the data directory's password from standard input
+  --feerate FEERATE  sat/vB, for each pocket's max
+  --profile PROFILE  a built-in or named profile (default: the wallet's active one)
+  --height HEIGHT    current height (enables R9)
+
+$ tgc exclusions --help
+exit 0
+--- stdout
+uso: tgc exclusions [-h] [--json] [--lang {es,en}] [--password-stdin] [--profile PROFILE]
+                    [--group {identified,financial-trail,untraced}] [--rpc]
+                    [--wasabi-wallet WASABI_WALLET] [--wasabi-port WASABI_PORT]
+                    wallet
+
+argumentos posicionales:
+  wallet                directorio de datos o archivo de cartera
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --profile PROFILE     un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --group {identified,financial-trail,untraced}
+                        da la ronda a este grupo en vez de al más sensible
+  --rpc                 muestra también las llamadas RPC a Wasabi
+  --wasabi-wallet WASABI_WALLET
+                        nombre de la cartera de Wasabi para las llamadas RPC
+  --wasabi-port WASABI_PORT
+                        puerto JSON-RPC de Wasabi (por defecto: el de la cartera, o 37128)
+
+$ tgc exclusions --help --lang en
+exit 0
+--- stdout
+usage: tgc exclusions [-h] [--json] [--lang {es,en}] [--password-stdin] [--profile PROFILE]
+                      [--group {identified,financial-trail,untraced}] [--rpc]
+                      [--wasabi-wallet WASABI_WALLET] [--wasabi-port WASABI_PORT]
+                      wallet
+
+positional arguments:
+  wallet                data directory or wallet file
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --profile PROFILE     a built-in or named profile (default: the wallet's active one)
+  --group {identified,financial-trail,untraced}
+                        give the round to this group instead of the most sensitive one
+  --rpc                 also print Wasabi's RPC calls
+  --wasabi-wallet WASABI_WALLET
+                        Wasabi wallet name for the RPC calls
+  --wasabi-port WASABI_PORT
+                        Wasabi JSON-RPC port (default: the wallet's, else 37128)
+
+$ tgc eval --help
+exit 0
+--- stdout
+uso: tgc eval [-h] [--json] [--lang {es,en}] [--password-stdin] --coins COINS [--profile PROFILE]
+              [--to DESTINATION] [--height HEIGHT] [--coinjoin]
+              wallet
+
+argumentos posicionales:
+  wallet             directorio de datos o archivo de cartera
+
+opciones:
+  -h, --help         muestra esta ayuda y sale
+  --json             salida para programas (JSON)
+  --lang {es,en}     idioma de la salida
+  --password-stdin   lee la contraseña del directorio de datos de la entrada estándar
+  --coins COINS      ids de monedas separados por comas
+  --profile PROFILE  un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --to DESTINATION   dirección de destino
+  --height HEIGHT    altura actual (activa R9); por defecto: la punta sincronizada, si la hay
+  --coinjoin         evalúa en cambio registrar las monedas en la misma ronda
+
+$ tgc eval --help --lang en
+exit 0
+--- stdout
+usage: tgc eval [-h] [--json] [--lang {es,en}] [--password-stdin] --coins COINS
+                [--profile PROFILE] [--to DESTINATION] [--height HEIGHT] [--coinjoin]
+                wallet
+
+positional arguments:
+  wallet             data directory or wallet file
+
+options:
+  -h, --help         show this help message and exit
+  --json             machine-readable output
+  --lang {es,en}     language of the output
+  --password-stdin   read the data directory's password from standard input
+  --coins COINS      comma-separated coin ids
+  --profile PROFILE  a built-in or named profile (default: the wallet's active one)
+  --to DESTINATION   destination address
+  --height HEIGHT    current height (enables R9); default: the synced tip, if any
+  --coinjoin         evaluate registering the coins in the same round instead
+
+$ tgc genome --help
+exit 0
+--- stdout
+uso: tgc genome [-h] [--json] [--lang {es,en}] [--password-stdin] [--profile PROFILE] wallet coin
+
+argumentos posicionales:
+  wallet
+  coin
+
+opciones:
+  -h, --help         muestra esta ayuda y sale
+  --json             salida para programas (JSON)
+  --lang {es,en}     idioma de la salida
+  --password-stdin   lee la contraseña del directorio de datos de la entrada estándar
+  --profile PROFILE  un perfil de serie o con nombre (por defecto: el activo de la cartera)
+
+$ tgc genome --help --lang en
+exit 0
+--- stdout
+usage: tgc genome [-h] [--json] [--lang {es,en}] [--password-stdin] [--profile PROFILE]
+                  wallet coin
+
+positional arguments:
+  wallet
+  coin
+
+options:
+  -h, --help         show this help message and exit
+  --json             machine-readable output
+  --lang {es,en}     language of the output
+  --password-stdin   read the data directory's password from standard input
+  --profile PROFILE  a built-in or named profile (default: the wallet's active one)
+
+$ tgc profile --help
+exit 0
+--- stdout
+uso: tgc profile [-h] [--json] [--lang {es,en}] [--password-stdin]
+                 [--base {strict,standard,economy}] [--reset] [--set FIELD=VALUE]
+                 wallet
+
+argumentos posicionales:
+  wallet                directorio de datos o archivo de cartera
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --base {strict,standard,economy}
+                        parte de este perfil
+  --reset               quita los cambios sobre la base
+  --set FIELD=VALUE     cambia un ajuste (repetir para más), por ejemplo a_min=10 o
+                        r1_max_p=1/1000
+
+$ tgc profile --help --lang en
+exit 0
+--- stdout
+usage: tgc profile [-h] [--json] [--lang {es,en}] [--password-stdin]
+                   [--base {strict,standard,economy}] [--reset] [--set FIELD=VALUE]
+                   wallet
+
+positional arguments:
+  wallet                data directory or wallet file
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --base {strict,standard,economy}
+                        start from this profile
+  --reset               drop the changes over the base
+  --set FIELD=VALUE     change one setting (repeat for more), e.g. a_min=10 or r1_max_p=1/1000
+
+$ tgc cut --help
+exit 0
+--- stdout
+uso: tgc cut [-h] {new,plan,send,return,list,drop,config} ...
+
+argumentos posicionales:
+  {new,plan,send,return,list,drop,config}
+    new                 crea un corte
+    plan                qué monedas cortar
+    send                envía una moneda a un corte
+    return              marca una vuelta
+    list                los cortes y su estado
+    drop                olvida un corte que no ha enviado nada
+    config              ajustes de los cortes
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+
+$ tgc cut --help --lang en
+exit 0
+--- stdout
+usage: tgc cut [-h] {new,plan,send,return,list,drop,config} ...
+
+positional arguments:
+  {new,plan,send,return,list,drop,config}
+    new                 create a cut
+    plan                which coins to cut
+    send                send one coin to a cut
+    return              mark a return
+    list                the cuts and their state
+    drop                forget an unsent cut
+    config              cut settings
+
+options:
+  -h, --help            show this help message and exit
+
+$ tgc cut new --help
+exit 0
+--- stdout
+uso: tgc cut new [-h] [--json] [--lang {es,en}] [--password-stdin] --kind
+                 {fedimint,cashu,monero,zcash,other} --return ADDRESS
+                 dir id
+
+argumentos posicionales:
+  dir
+  id                    id corto: minúsculas, cifras y guiones
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --kind {fedimint,cashu,monero,zcash,other}
+  --return ADDRESS      una dirección nueva de tu cartera para la vuelta
+
+$ tgc cut new --help --lang en
+exit 0
+--- stdout
+usage: tgc cut new [-h] [--json] [--lang {es,en}] [--password-stdin] --kind
+                   {fedimint,cashu,monero,zcash,other} --return ADDRESS
+                   dir id
+
+positional arguments:
+  dir
+  id                    short id: lowercase, digits, dashes
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --kind {fedimint,cashu,monero,zcash,other}
+  --return ADDRESS      a new address of your wallet for the return
+
+$ tgc cut plan --help
+exit 0
+--- stdout
+uso: tgc cut plan [-h] [--json] [--lang {es,en}] [--password-stdin] --amount AMOUNT --feerate
+                  FEERATE [--kind {fedimint,cashu,monero,zcash,other}] [--profile PROFILE]
+                  [--exclude COIN]
+                  wallet
+
+argumentos posicionales:
+  wallet                directorio de datos o archivo de cartera
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --amount AMOUNT       sats que pagar
+  --feerate FEERATE     sat/vB
+  --kind {fedimint,cashu,monero,zcash,other}
+  --profile PROFILE     un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --exclude COIN        repetible
+
+$ tgc cut plan --help --lang en
+exit 0
+--- stdout
+usage: tgc cut plan [-h] [--json] [--lang {es,en}] [--password-stdin] --amount AMOUNT --feerate
+                    FEERATE [--kind {fedimint,cashu,monero,zcash,other}] [--profile PROFILE]
+                    [--exclude COIN]
+                    wallet
+
+positional arguments:
+  wallet                data directory or wallet file
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --amount AMOUNT       sats to pay
+  --feerate FEERATE     sat/vB
+  --kind {fedimint,cashu,monero,zcash,other}
+  --profile PROFILE     a built-in or named profile (default: the wallet's active one)
+  --exclude COIN        repeatable
+
+$ tgc cut send --help
+exit 0
+--- stdout
+uso: tgc cut send [-h] [--json] [--lang {es,en}] [--password-stdin] --coin COIN --to DESTINATION
+                  --feerate FEERATE [--profile PROFILE] [--psbt PSBT] [--binary] [--force]
+                  dir id
+
+argumentos posicionales:
+  dir
+  id
+
+opciones:
+  -h, --help         muestra esta ayuda y sale
+  --json             salida para programas (JSON)
+  --lang {es,en}     idioma de la salida
+  --password-stdin   lee la contraseña del directorio de datos de la entrada estándar
+  --coin COIN        txid:vout
+  --to DESTINATION
+  --feerate FEERATE  sat/vB
+  --profile PROFILE  un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --psbt PSBT        escribe la PSBT aquí (base64)
+  --binary           escribe una PSBT binaria
+  --force            sobrescribe el archivo de la PSBT
+
+$ tgc cut send --help --lang en
+exit 0
+--- stdout
+usage: tgc cut send [-h] [--json] [--lang {es,en}] [--password-stdin] --coin COIN --to DESTINATION
+                    --feerate FEERATE [--profile PROFILE] [--psbt PSBT] [--binary] [--force]
+                    dir id
+
+positional arguments:
+  dir
+  id
+
+options:
+  -h, --help         show this help message and exit
+  --json             machine-readable output
+  --lang {es,en}     language of the output
+  --password-stdin   read the data directory's password from standard input
+  --coin COIN        txid:vout
+  --to DESTINATION
+  --feerate FEERATE  sat/vB
+  --profile PROFILE  a built-in or named profile (default: the wallet's active one)
+  --psbt PSBT        write the PSBT here (base64)
+  --binary           write a binary PSBT
+  --force            overwrite the PSBT file
+
+$ tgc cut return --help
+exit 0
+--- stdout
+uso: tgc cut return [-h] [--json] [--lang {es,en}] [--password-stdin] dir id ref
+
+argumentos posicionales:
+  dir
+  id
+  ref               txid:vout del depósito que volvió
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc cut return --help --lang en
+exit 0
+--- stdout
+usage: tgc cut return [-h] [--json] [--lang {es,en}] [--password-stdin] dir id ref
+
+positional arguments:
+  dir
+  id
+  ref               txid:vout of the deposit that came back
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc cut list --help
+exit 0
+--- stdout
+uso: tgc cut list [-h] [--json] [--lang {es,en}] [--password-stdin] wallet
+
+argumentos posicionales:
+  wallet            directorio de datos o archivo de cartera
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc cut list --help --lang en
+exit 0
+--- stdout
+usage: tgc cut list [-h] [--json] [--lang {es,en}] [--password-stdin] wallet
+
+positional arguments:
+  wallet            data directory or wallet file
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc cut drop --help
+exit 0
+--- stdout
+uso: tgc cut drop [-h] [--json] [--lang {es,en}] [--password-stdin] dir id
+
+argumentos posicionales:
+  dir
+  id
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc cut drop --help --lang en
+exit 0
+--- stdout
+usage: tgc cut drop [-h] [--json] [--lang {es,en}] [--password-stdin] dir id
+
+positional arguments:
+  dir
+  id
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc cut config --help
+exit 0
+--- stdout
+uso: tgc cut config [-h] [--json] [--lang {es,en}] [--password-stdin] [--min-wait MIN_WAIT]
+                    [--tolerance TOLERANCE] [--min-amount MIN_AMOUNT]
+                    [--offer {block,serious,profile}] [--planned PLANNED] [--fee KIND=PCT[+SATS]]
+                    dir
+
+argumentos posicionales:
+  dir
+
+opciones:
+  -h, --help            muestra esta ayuda y sale
+  --json                salida para programas (JSON)
+  --lang {es,en}        idioma de la salida
+  --password-stdin      lee la contraseña del directorio de datos de la entrada estándar
+  --min-wait MIN_WAIT   bloques, o 'default'
+  --tolerance TOLERANCE
+                        porcentaje, o 'default'
+  --min-amount MIN_AMOUNT
+                        sats, o 'default'
+  --offer {block,serious,profile}
+  --planned PLANNED     sats de un pago grande, o 'none'
+  --fee KIND=PCT[+SATS]
+                        por ejemplo monero=2.5 o fedimint=0.3+500, o KIND=default
+
+$ tgc cut config --help --lang en
+exit 0
+--- stdout
+usage: tgc cut config [-h] [--json] [--lang {es,en}] [--password-stdin] [--min-wait MIN_WAIT]
+                      [--tolerance TOLERANCE] [--min-amount MIN_AMOUNT]
+                      [--offer {block,serious,profile}] [--planned PLANNED]
+                      [--fee KIND=PCT[+SATS]]
+                      dir
+
+positional arguments:
+  dir
+
+options:
+  -h, --help            show this help message and exit
+  --json                machine-readable output
+  --lang {es,en}        language of the output
+  --password-stdin      read the data directory's password from standard input
+  --min-wait MIN_WAIT   blocks, or 'default'
+  --tolerance TOLERANCE
+                        percent, or 'default'
+  --min-amount MIN_AMOUNT
+                        sats, or 'default'
+  --offer {block,serious,profile}
+  --planned PLANNED     sats of a large payment, or 'none'
+  --fee KIND=PCT[+SATS]
+                        e.g. monero=2.5 or fedimint=0.3+500, or KIND=default
+
+$ tgc labels --help
+exit 0
+--- stdout
+uso: tgc labels [-h] {import,export} ...
+
+argumentos posicionales:
+  {import,export}
+    import         comprueba qué asigna un archivo de etiquetas
+    export         escribe las etiquetas
+
+opciones:
+  -h, --help       muestra esta ayuda y sale
+
+$ tgc labels --help --lang en
+exit 0
+--- stdout
+usage: tgc labels [-h] {import,export} ...
+
+positional arguments:
+  {import,export}
+    import         check what a label file assigns
+    export         write labels
+
+options:
+  -h, --help       show this help message and exit
+
+$ tgc labels import --help
+exit 0
+--- stdout
+uso: tgc labels import [-h] [--json] [--lang {es,en}] [--password-stdin] wallet labels
+
+argumentos posicionales:
+  wallet
+  labels
+
+opciones:
+  -h, --help        muestra esta ayuda y sale
+  --json            salida para programas (JSON)
+  --lang {es,en}    idioma de la salida
+  --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
+
+$ tgc labels import --help --lang en
+exit 0
+--- stdout
+usage: tgc labels import [-h] [--json] [--lang {es,en}] [--password-stdin] wallet labels
+
+positional arguments:
+  wallet
+  labels
+
+options:
+  -h, --help        show this help message and exit
+  --json            machine-readable output
+  --lang {es,en}    language of the output
+  --password-stdin  read the data directory's password from standard input
+
+$ tgc labels export --help
+exit 0
+--- stdout
+uso: tgc labels export [-h] [--json] [--lang {es,en}] [--password-stdin] [--profile PROFILE]
+                       [--summary] [--force]
+                       wallet output
+
+argumentos posicionales:
+  wallet
+  output
+
+opciones:
+  -h, --help         muestra esta ayuda y sale
+  --json             salida para programas (JSON)
+  --lang {es,en}     idioma de la salida
+  --password-stdin   lee la contraseña del directorio de datos de la entrada estándar
+  --profile PROFILE  un perfil de serie o con nombre (por defecto: el activo de la cartera)
+  --summary          añade el resumen del genoma a cada etiqueta (revela el genoma a quien vea el
+                     archivo)
+  --force            sobrescribe la salida
+
+$ tgc labels export --help --lang en
+exit 0
+--- stdout
+usage: tgc labels export [-h] [--json] [--lang {es,en}] [--password-stdin] [--profile PROFILE]
+                         [--summary] [--force]
+                         wallet output
+
+positional arguments:
+  wallet
+  output
+
+options:
+  -h, --help         show this help message and exit
+  --json             machine-readable output
+  --lang {es,en}     language of the output
+  --password-stdin   read the data directory's password from standard input
+  --profile PROFILE  a built-in or named profile (default: the wallet's active one)
+  --summary          add the genome summary to each label (it reveals the genome to anyone who
+                     sees the file)
+  --force            overwrite the output
+
+$ tgc --version
+exit 0
+--- stdout
+tgc <version>
+

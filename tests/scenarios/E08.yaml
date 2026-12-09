@@ -1,0 +1,22 @@
+scenario: E08
+title: 1 BTC KYC junto a 0,01 BTC F2F
+profiles:
+  custom: {base: standard, r1_permissive: true}
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: F1, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: kyc, amount: 100000000, founder: K1}]
+  - id: d2
+    type: receive
+    outputs: [{id: f2f, amount: 1000000, founder: F1}]
+cases:
+  - name: unmixed-cross-group
+    spend: {coins: [kyc, f2f]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}
+      custom: {verdict: block, rules: [R1]}

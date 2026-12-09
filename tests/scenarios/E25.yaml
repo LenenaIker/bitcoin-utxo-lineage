@@ -1,0 +1,24 @@
+scenario: E25
+title: P2P con rastro junto a efectivo según la tabla
+profiles:
+  standard_cost: {base: standard, mix_trail_untraced: cost}
+  economy_block: {base: economy, mix_trail_untraced: block}
+founders:
+  - {id: P1, class: P2P-trace, provider: Bisq}
+  - {id: F1, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: p1d, amount: 200000, founder: P1}]
+  - id: d2
+    type: receive
+    outputs: [{id: f1d, amount: 200000, founder: F1}]
+cases:
+  - name: trail-with-untraced
+    spend: {coins: [p1d, f1d]}
+    expected:
+      strict: {verdict: block, rules: [R1]}
+      standard: {verdict: block, rules: [R1]}
+      economy: {verdict: info, rules: [R5], absent_rules: [R1], bits: 0, explanation: "a tu rastro bancario para siempre"}
+      standard_cost: {verdict: strong_warning, rules: [R1], bits: 10, sats: 20000, explanation: "tu tabla de mezclas lo deja con coste"}
+      economy_block: {verdict: block, rules: [R1]}

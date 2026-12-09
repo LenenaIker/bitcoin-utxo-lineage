@@ -1,0 +1,30 @@
+scenario: E03
+title: Hermanas de la misma ronda
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 200500, founder: K1}]
+  - id: cj1
+    type: coinjoin
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u1]
+    outputs:
+      - {id: m1, amount: 100000}
+      - {id: m2, amount: 100000}
+cases:
+  - name: sister-anonset
+    genome: {coin: m1}
+    expected:
+      standard: {anonset: {chain: 35.3}, blind_hops: 1, toxic: false}
+      economy: {anonset: {chain: 35.3}, blind_hops: 1, toxic: false}
+      strict: {anonset: {chain: 25.5}}
+  - name: merge-sisters
+    spend: {coins: [m1, m2]}
+    expected:
+      standard: {verdict: strong_warning, rules: [R4], bits: 2.27, sats: 4540, explanation: "de 35 a 7"}
+      economy: {verdict: strong_warning, rules: [R4], bits: 2.27, sats: 1137, explanation: "de 35 a 7"}
+      strict: {verdict: block, rules: [R3, R4], explanation: "Remezclarlas por separado no lo arregla"}

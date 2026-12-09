@@ -1,0 +1,55 @@
+scenario: E31
+title: Corte que libera un pago
+# Four sisters of cj1 go out one by one to the same cut and come back as one
+# coin, a week and a half later and with an amount unlike any of them: a
+# strong cut. The two sisters of cj2 stay, to compare.
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 401000, founder: K1}]}
+  - id: cj1
+    type: coinjoin
+    height: 110
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u1]
+    outputs:
+      - {id: m1, amount: 100000}
+      - {id: m2, amount: 100000}
+      - {id: m3, amount: 100000}
+      - {id: m4, amount: 100000}
+  - {id: d2, type: receive, height: 120, outputs: [{id: u2, amount: 200500, founder: K1}]}
+  - id: cj2
+    type: coinjoin
+    height: 130
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u2]
+    outputs:
+      - {id: n1, amount: 100000}
+      - {id: n2, amount: 100000}
+  - {id: o1, type: normal, height: 200, inputs: [m1], outputs: [{id: s1, amount: 99800, own: false}]}
+  - {id: o2, type: normal, height: 230, inputs: [m2], outputs: [{id: s2, amount: 99800, own: false}]}
+  - {id: o3, type: normal, height: 260, inputs: [m3], outputs: [{id: s3, amount: 99800, own: false}]}
+  - {id: o4, type: normal, height: 290, inputs: [m4], outputs: [{id: s4, amount: 99800, own: false}]}
+  - {id: b1, type: receive, height: 1500, outputs: [{id: r1, amount: 395000}]}
+cuts:
+  - {id: c1, kind: fedimint, sent: [m1, m2, m3, m4], returns: [r1]}
+cases:
+  - name: the-return-pays-alone
+    spend: {coins: [r1]}
+    expected:
+      standard: {verdict: permit, absent_rules: [R0, R3, R4, R8]}
+      strict: {verdict: permit, absent_rules: [R0, R3, R4, R8]}
+      economy: {verdict: permit, absent_rules: [R0, R3, R4, R8]}
+  - name: the-return-is-a-fresh-deposit
+    genome: {coin: r1}
+    expected:
+      standard: {anonset: {chain: 1, recipient: 1}, blind_hops: 0, toxic: false}
+  - name: sisters-that-were-not-cut
+    spend: {coins: [n1, n2]}
+    expected:
+      standard: {verdict: strong_warning, rules: [R4]}
+      strict: {verdict: block, rules: [R4]}

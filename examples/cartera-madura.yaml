@@ -1,0 +1,546 @@
+# A mature wallet: about two years of a real user, early mistakes included.
+#   tgc demo examples/cartera-madura.yaml
+#
+# Heights run from 1 000 to the tip at 106 000 (about two years of blocks).
+# Figures at 2 sat/vB in the Default profile.
+#
+# Year 1, buying and spending without care:
+# - Monthly Kraken buys (k1 to k6), cash (e1 to e4), a Bisq buy (b1) and
+#   money from a friend, Ana (a1).
+# - Mistake 1: two Kraken buys and the Bisq one consolidated together (x1).
+#   The identified and the financial trail groups are joined for good: cj2,
+#   the round x1:0 went into later, carries both (cj2:0, cj2:1, cj2:2).
+# - A shop paid with a Kraken coin, declared as the payee (s1); its change
+#   s1:1 is known to the shop.
+# - Mistake 2: Luis paid with cash and Kraken together (w1). The change w1:1
+#   joins the cash coin to the identified group.
+#
+# Year 2, coinjoin with one group per round:
+# - Rounds of Kraken (cj1), of the consolidation (cj2), of cash (cj3), of
+#   Ana's coin (cj4), and remixes of a Kraken and a cash output (cj5, cj6).
+#   Each leaves sisters and a toxic change: the Bolsillos tab warns about
+#   them, and Exclusiones lists what to leave out of the next round.
+# - A large Kraken withdrawal split into six sisters of 200 000 (cj7). Two
+#   were cut through fedimint (c1, strong) and came back as r1:0.
+# - A payjoin from Luis on top of a cash coin (pj1:0).
+# - A pool payout (m1:0) whose address the pool publishes: revealed as
+#   "pool-publica". Joining it with anything tells the reader of that list
+#   that the rest is yours too.
+# - An invoice paid by a client who knows who you are (f1:0, ID).
+# - Recent payments: one to a declared shop (p3), and one whose recipient is
+#   not declared yet (p2): its change p2:1 waits for it (R0).
+# - A Bisq buy mixed alone (cj8), and a Kraken withdrawal still in the
+#   mempool (k8:0), left out until it confirms.
+#
+founders:
+- id: KYC-1
+  class: KYC
+  provider: Kraken
+- id: KYC-2
+  class: KYC
+  provider: Kraken
+- id: KYC-3
+  class: KYC
+  provider: Kraken
+- id: KYC-4
+  class: KYC
+  provider: Kraken
+- id: KYC-5
+  class: KYC
+  provider: Kraken
+- id: KYC-6
+  class: KYC
+  provider: Kraken
+- id: F2F-anon-1
+  class: F2F-anon
+- id: F2F-anon-2
+  class: F2F-anon
+- id: F2F-anon-3
+  class: F2F-anon
+- id: F2F-anon-4
+  class: F2F-anon
+- id: P2P-trace-1
+  class: P2P-trace
+  provider: Bisq
+- id: F2F-known-1
+  class: F2F-known
+  provider: Ana
+- id: s1:payee
+  class: ID
+  provider: tienda online
+- id: w1:payee
+  class: F2F-known
+  provider: Luis
+- id: KYC-7
+  class: KYC
+  provider: Kraken
+- id: F2F-anon-5
+  class: F2F-anon
+- id: F2F-known-2
+  class: F2F-known
+  provider: Luis
+- id: MIN-1
+  class: MIN
+  provider: pool
+- id: ID-1
+  class: ID
+  provider: cliente
+- id: p3:payee
+  class: ID
+  provider: comercio
+- id: P2P-trace-2
+  class: P2P-trace
+  provider: Bisq
+- id: KYC-8
+  class: KYC
+  provider: Kraken
+transactions:
+- id: k1
+  type: receive
+  height: 1000
+  outputs:
+  - id: k1:0
+    amount: 150000
+    vout: 0
+    founder: KYC-1
+- id: k2
+  type: receive
+  height: 5400
+  outputs:
+  - id: k2:0
+    amount: 200000
+    vout: 0
+    founder: KYC-2
+- id: k3
+  type: receive
+  height: 9800
+  outputs:
+  - id: k3:0
+    amount: 250000
+    vout: 0
+    founder: KYC-3
+- id: k4
+  type: receive
+  height: 14200
+  outputs:
+  - id: k4:0
+    amount: 180000
+    vout: 0
+    founder: KYC-4
+- id: k5
+  type: receive
+  height: 18600
+  outputs:
+  - id: k5:0
+    amount: 300000
+    vout: 0
+    founder: KYC-5
+- id: k6
+  type: receive
+  height: 23000
+  outputs:
+  - id: k6:0
+    amount: 220000
+    vout: 0
+    founder: KYC-6
+- id: e1
+  type: receive
+  height: 3000
+  outputs:
+  - id: e1:0
+    amount: 120000
+    vout: 0
+    founder: F2F-anon-1
+- id: e2
+  type: receive
+  height: 11000
+  outputs:
+  - id: e2:0
+    amount: 90000
+    vout: 0
+    founder: F2F-anon-2
+- id: e3
+  type: receive
+  height: 20000
+  outputs:
+  - id: e3:0
+    amount: 250000
+    vout: 0
+    founder: F2F-anon-3
+- id: e4
+  type: receive
+  height: 30000
+  outputs:
+  - id: e4:0
+    amount: 160000
+    vout: 0
+    founder: F2F-anon-4
+- id: b1
+  type: receive
+  height: 6000
+  outputs:
+  - id: b1:0
+    amount: 400000
+    vout: 0
+    founder: P2P-trace-1
+- id: a1
+  type: receive
+  height: 8000
+  outputs:
+  - id: a1:0
+    amount: 300000
+    vout: 0
+    founder: F2F-known-1
+- id: x1
+  type: normal
+  height: 26000
+  inputs:
+  - k1:0
+  - k2:0
+  - b1:0
+  outputs:
+  - id: x1:0
+    amount: 749000
+    vout: 0
+- id: s1
+  type: normal
+  height: 28000
+  inputs:
+  - k3:0
+  outputs:
+  - id: s1:0
+    amount: 120000
+    vout: 0
+    own: false
+  - id: s1:1
+    amount: 129600
+    vout: 1
+- id: w1
+  type: normal
+  height: 32000
+  inputs:
+  - e1:0
+  - k4:0
+  outputs:
+  - id: w1:0
+    amount: 200000
+    vout: 0
+    own: false
+  - id: w1:1
+    amount: 99500
+    vout: 1
+- id: cj1
+  type: coinjoin
+  height: 52000
+  k:
+    200000: 60
+    100000: 90
+  foreign_inputs: 70
+  coordinator: kruw
+  inputs:
+  - k5:0
+  - k6:0
+  outputs:
+  - id: cj1:0
+    amount: 200000
+    vout: 0
+  - id: cj1:1
+    amount: 200000
+    vout: 1
+  - id: cj1:2
+    amount: 100000
+    vout: 2
+  - id: cj1:3
+    amount: 18500
+    vout: 3
+- id: cj2
+  type: coinjoin
+  height: 53000
+  k:
+    500000: 30
+    200000: 60
+  foreign_inputs: 70
+  coordinator: kruw
+  inputs:
+  - x1:0
+  outputs:
+  - id: cj2:0
+    amount: 500000
+    vout: 0
+  - id: cj2:1
+    amount: 200000
+    vout: 1
+  - id: cj2:2
+    amount: 47800
+    vout: 2
+- id: cj3
+  type: coinjoin
+  height: 54000
+  k:
+    200000: 60
+    50000: 120
+  foreign_inputs: 70
+  coordinator: kruw
+  inputs:
+  - e2:0
+  - e3:0
+  - e4:0
+  outputs:
+  - id: cj3:0
+    amount: 200000
+    vout: 0
+  - id: cj3:1
+    amount: 200000
+    vout: 1
+  - id: cj3:2
+    amount: 50000
+    vout: 2
+  - id: cj3:3
+    amount: 48700
+    vout: 3
+- id: cj4
+  type: coinjoin
+  height: 54500
+  k:
+    200000: 60
+    50000: 120
+  foreign_inputs: 70
+  coordinator: kruw
+  inputs:
+  - a1:0
+  outputs:
+  - id: cj4:0
+    amount: 200000
+    vout: 0
+  - id: cj4:1
+    amount: 50000
+    vout: 1
+  - id: cj4:2
+    amount: 48900
+    vout: 2
+- id: cj5
+  type: coinjoin
+  height: 60000
+  k:
+    100000: 90
+    50000: 120
+    20000: 200
+  foreign_inputs: 150
+  coordinator: kruw
+  inputs:
+  - cj1:0
+  outputs:
+  - id: cj5:0
+    amount: 100000
+    vout: 0
+  - id: cj5:1
+    amount: 50000
+    vout: 1
+  - id: cj5:2
+    amount: 20000
+    vout: 2
+  - id: cj5:3
+    amount: 20000
+    vout: 3
+  - id: cj5:4
+    amount: 9400
+    vout: 4
+- id: cj6
+  type: coinjoin
+  height: 61000
+  k:
+    100000: 90
+    50000: 120
+    20000: 200
+  foreign_inputs: 150
+  coordinator: kruw
+  inputs:
+  - cj3:0
+  outputs:
+  - id: cj6:0
+    amount: 100000
+    vout: 0
+  - id: cj6:1
+    amount: 50000
+    vout: 1
+  - id: cj6:2
+    amount: 20000
+    vout: 2
+  - id: cj6:3
+    amount: 20000
+    vout: 3
+  - id: cj6:4
+    amount: 9500
+    vout: 4
+- id: k7
+  type: receive
+  height: 70000
+  outputs:
+  - id: k7:0
+    amount: 1201000
+    vout: 0
+    founder: KYC-7
+- id: cj7
+  type: coinjoin
+  height: 70500
+  k:
+    200000: 300
+  foreign_inputs: 280
+  coordinator: kruw
+  inputs:
+  - k7:0
+  outputs:
+  - id: cj7:0
+    amount: 200000
+    vout: 0
+  - id: cj7:1
+    amount: 200000
+    vout: 1
+  - id: cj7:2
+    amount: 200000
+    vout: 2
+  - id: cj7:3
+    amount: 200000
+    vout: 3
+  - id: cj7:4
+    amount: 200000
+    vout: 4
+  - id: cj7:5
+    amount: 200000
+    vout: 5
+- id: c1a
+  type: normal
+  height: 72000
+  inputs:
+  - cj7:5
+  outputs:
+  - id: c1a:0
+    amount: 199800
+    vout: 0
+    own: false
+- id: c1b
+  type: normal
+  height: 72100
+  inputs:
+  - cj7:4
+  outputs:
+  - id: c1b:0
+    amount: 199800
+    vout: 0
+    own: false
+- id: r1
+  type: receive
+  height: 76000
+  outputs:
+  - id: r1:0
+    amount: 395000
+    vout: 0
+- id: e5
+  type: receive
+  height: 79000
+  outputs:
+  - id: e5:0
+    amount: 250000
+    vout: 0
+    founder: F2F-anon-5
+- id: pj1
+  type: payjoin
+  height: 80000
+  inputs:
+  - e5:0
+  incoming:
+    amount: 150000
+    founder: F2F-known-2
+  outputs:
+  - id: pj1:0
+    amount: 399500
+    vout: 0
+- id: m1
+  type: receive
+  height: 82000
+  outputs:
+  - id: m1:0
+    amount: 85000
+    vout: 0
+    founder: MIN-1
+- id: f1
+  type: receive
+  height: 88000
+  outputs:
+  - id: f1:0
+    amount: 600000
+    vout: 0
+    founder: ID-1
+- id: p3
+  type: normal
+  height: 98000
+  inputs:
+  - cj5:0
+  outputs:
+  - id: p3:0
+    amount: 70000
+    vout: 0
+    own: false
+  - id: p3:1
+    amount: 29600
+    vout: 1
+- id: p2
+  type: normal
+  height: 100000
+  inputs:
+  - cj6:0
+  outputs:
+  - id: p2:0
+    amount: 60000
+    vout: 0
+    own: false
+  - id: p2:1
+    amount: 39700
+    vout: 1
+- id: b2
+  type: receive
+  height: 101000
+  outputs:
+  - id: b2:0
+    amount: 350000
+    vout: 0
+    founder: P2P-trace-2
+- id: cj8
+  type: coinjoin
+  height: 102000
+  k:
+    200000: 60
+    100000: 90
+  foreign_inputs: 70
+  coordinator: kruw
+  inputs:
+  - b2:0
+  outputs:
+  - id: cj8:0
+    amount: 200000
+    vout: 0
+  - id: cj8:1
+    amount: 100000
+    vout: 1
+  - id: cj8:2
+    amount: 48800
+    vout: 2
+- id: k8
+  type: receive
+  outputs:
+  - id: k8:0
+    amount: 500000
+    vout: 0
+    founder: KYC-8
+tip_height: 106000
+cuts:
+- id: c1
+  kind: fedimint
+  sent:
+  - cj7:5
+  - cj7:4
+  returns:
+  - r1:0
+revealed:
+  pool-publica:
+  - m1:0

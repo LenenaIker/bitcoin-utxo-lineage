@@ -1,0 +1,24 @@
+scenario: E27
+title: Una pareja del mismo grupo bloqueada en la tabla
+profiles:
+  standard_no_f2f: {base: standard, mix_untraced: block}
+founders:
+  - {id: FA, class: F2F-anon}
+  - {id: FB, class: F2F-known, provider: Ana}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: fad, amount: 200000, founder: FA}]
+  - id: d2
+    type: receive
+    outputs: [{id: fbd, amount: 200000, founder: FB}]
+cases:
+  - name: untraced-pair-blocked
+    spend: {coins: [fad, fbd]}
+    expected:
+      standard: {verdict: info, rules: [R5], absent_rules: [R1]}
+      standard_no_f2f: {verdict: block, rules: [R1], explanation: "no deja juntar orígenes del grupo sin rastro"}
+  - name: one-coin-alone
+    spend: {coins: [fad]}
+    expected:
+      standard_no_f2f: {verdict: permit}

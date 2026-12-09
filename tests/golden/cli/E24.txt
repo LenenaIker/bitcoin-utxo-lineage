@@ -1,0 +1,1491 @@
+$ tgc profile tests/scenarios/E24.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E24.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E24.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E24.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E24.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E24.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E24.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 400.000 sats en 2 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: k1d, k2d.
+  En una transacción, sin bloqueo: 399.644 sats con 2 monedas (k1d, k2d).
+  - Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Bolsillo 2 (rastro financiero): 400.000 sats en 2 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: p1d, p2d.
+  En una transacción, sin bloqueo: 399.644 sats con 2 monedas (p1d, p2d).
+  - Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc pockets tests/scenarios/E24.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 400,000 sats in 2 coins. Spending it whole: Info, 0.00 bits.
+  Coins: k1d, k2d.
+  In one transaction, without a block: 399,644 sats with 2 coins (k1d, k2d).
+  - It links your coins from Kraken and Binance. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Pocket 2 (financial trail): 400,000 sats in 2 coins. Spending it whole: Info, 0.00 bits.
+  Coins: p1d, p2d.
+  In one transaction, without a block: 399,644 sats with 2 coins (p1d, p2d).
+  - It links your coins from Bisq and HodlHodl. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc pockets tests/scenarios/E24.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "k1d",
+        "k2d"
+      ],
+      "total": 400000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "k1d",
+          "k2d"
+        ],
+        "amount": 399644,
+        "gross": 400000,
+        "fee": 356,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "p1d",
+        "p2d"
+      ],
+      "total": 400000,
+      "bits": 0.0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "p1d",
+          "p2d"
+        ],
+        "amount": 399644,
+        "gross": 400000,
+        "fee": 356,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 800.000 sats. Gastable en varias transacciones: 800.000 sats.
+Máximo sin bloqueo: 399.644 sats con k1d, k2d (comisión 356). Veredicto: Informativo.
+  - Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 800,000 sats. Spendable in several transactions: 800,000 sats.
+Most without a block: 399,644 sats with k1d, k2d (fee 356). Verdict: Info.
+  - It links your coins from Kraken and Binance. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "k1d",
+      "k2d"
+    ],
+    "amount": 399644,
+    "gross": 400000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "k1d",
+      "k2d"
+    ],
+    "amount": 399644,
+    "gross": 400000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "k1d",
+      "k2d"
+    ],
+    "amount": 399644,
+    "gross": 400000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "total": 800000,
+  "spendable": 800000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  200.000 sats  Bisq  (R1) p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d4:0  200.000 sats  HodlHodl  (R1) p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: k1d, k2d.
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  200,000 sats  Bisq  (R1) p1d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d4:0  200,000 sats  HodlHodl  (R1) p2d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+These can go in together: k1d, k2d.
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "k1d",
+    "k2d"
+  ],
+  "keep_soft": [
+    "k1d",
+    "k2d"
+  ],
+  "excluded": [
+    {
+      "coin": "p1d",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "p2d",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E24.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 400.000 sats en 2 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: k1d, k2d.
+  En una transacción, sin bloqueo: 399.644 sats con 2 monedas (k1d, k2d).
+  - Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+Bolsillo 2 (rastro financiero): 400.000 sats en 2 monedas. Gastarlo entero: Informativo, 0,00 bits.
+  Monedas: p1d, p2d.
+  En una transacción, sin bloqueo: 399.644 sats con 2 monedas (p1d, p2d).
+  - Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc pockets tests/scenarios/E24.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 400,000 sats in 2 coins. Spending it whole: Info, 0.00 bits.
+  Coins: k1d, k2d.
+  In one transaction, without a block: 399,644 sats with 2 coins (k1d, k2d).
+  - It links your coins from Kraken and Binance. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+Pocket 2 (financial trail): 400,000 sats in 2 coins. Spending it whole: Info, 0.00 bits.
+  Coins: p1d, p2d.
+  In one transaction, without a block: 399,644 sats with 2 coins (p1d, p2d).
+  - It links your coins from Bisq and HodlHodl. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc pockets tests/scenarios/E24.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "k1d",
+        "k2d"
+      ],
+      "total": 400000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "k1d",
+          "k2d"
+        ],
+        "amount": 399644,
+        "gross": 400000,
+        "fee": 356,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "p1d",
+        "p2d"
+      ],
+      "total": 400000,
+      "bits": 0.0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "info",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "p1d",
+          "p2d"
+        ],
+        "amount": 399644,
+        "gross": 400000,
+        "fee": 356,
+        "verdict": "info",
+        "rules": [
+          "R5"
+        ],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 800.000 sats. Gastable en varias transacciones: 800.000 sats.
+Máximo sin bloqueo: 399.644 sats con k1d, k2d (comisión 356). Veredicto: Informativo.
+  - Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 800,000 sats. Spendable in several transactions: 800,000 sats.
+Most without a block: 399,644 sats with k1d, k2d (fee 356). Verdict: Info.
+  - It links your coins from Kraken and Binance. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "k1d",
+      "k2d"
+    ],
+    "amount": 399644,
+    "gross": 400000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "k1d",
+      "k2d"
+    ],
+    "amount": 399644,
+    "gross": 400000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "k1d",
+      "k2d"
+    ],
+    "amount": 399644,
+    "gross": 400000,
+    "fee": 356,
+    "verdict": "info",
+    "rules": [
+      "R5"
+    ],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+    ]
+  },
+  "total": 800000,
+  "spendable": 800000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  200.000 sats  Bisq  (R1) p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d4:0  200.000 sats  HodlHodl  (R1) p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: k1d, k2d.
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  200,000 sats  Bisq  (R1) p1d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d4:0  200,000 sats  HodlHodl  (R1) p2d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+These can go in together: k1d, k2d.
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "k1d",
+    "k2d"
+  ],
+  "keep_soft": [
+    "k1d",
+    "k2d"
+  ],
+  "excluded": [
+    {
+      "coin": "p1d",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "p2d",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E24.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 400.000 sats en 2 monedas. Gastarlo entero: Aviso fuerte, 3,00 bits.
+  Monedas: k1d, k2d.
+  En una transacción, sin bloqueo: 399.644 sats con 2 monedas (k1d, k2d).
+  - Une por primera vez tus monedas de Kraken y Binance.
+Bolsillo 2 (rastro financiero): 400.000 sats en 2 monedas. Gastarlo entero: Aviso fuerte, 5,00 bits.
+  Monedas: p1d, p2d.
+  En una transacción, sin bloqueo: 399.644 sats con 2 monedas (p1d, p2d).
+  - Une por primera vez tus monedas de Bisq y HodlHodl.
+
+$ tgc pockets tests/scenarios/E24.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 400,000 sats in 2 coins. Spending it whole: Strong warning, 3.00 bits.
+  Coins: k1d, k2d.
+  In one transaction, without a block: 399,644 sats with 2 coins (k1d, k2d).
+  - It links your coins from Kraken and Binance for the first time.
+Pocket 2 (financial trail): 400,000 sats in 2 coins. Spending it whole: Strong warning, 5.00 bits.
+  Coins: p1d, p2d.
+  In one transaction, without a block: 399,644 sats with 2 coins (p1d, p2d).
+  - It links your coins from Bisq and HodlHodl for the first time.
+
+$ tgc pockets tests/scenarios/E24.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "k1d",
+        "k2d"
+      ],
+      "total": 400000,
+      "bits": 3.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "k1d",
+          "k2d"
+        ],
+        "amount": 399644,
+        "gross": 400000,
+        "fee": 356,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 3.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une por primera vez tus monedas de Kraken y Binance."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "p1d",
+        "p2d"
+      ],
+      "total": 400000,
+      "bits": 5.0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "p1d",
+          "p2d"
+        ],
+        "amount": 399644,
+        "gross": 400000,
+        "fee": 356,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 5.0,
+        "unconfirmed": [],
+        "explanations": [
+          "Une por primera vez tus monedas de Bisq y HodlHodl."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 800.000 sats. Gastable en varias transacciones: 800.000 sats.
+Máximo sin bloqueo: 399.644 sats con k1d, k2d (comisión 356). Veredicto: Aviso fuerte.
+  - Une por primera vez tus monedas de Kraken y Binance.
+Máximo sin aviso grave: 199.780 sats con k1d (comisión 220). Veredicto: Permitir.
+Con un corte de rastro (fedimint) se podría pagar hasta 397.232 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 800,000 sats. Spendable in several transactions: 800,000 sats.
+Most without a block: 399,644 sats with k1d, k2d (fee 356). Verdict: Strong warning.
+  - It links your coins from Kraken and Binance for the first time.
+Most without a serious warning: 199,780 sats with k1d (fee 220). Verdict: Permit.
+With a trail cut (fedimint) up to 397,232 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E24.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "k1d",
+      "k2d"
+    ],
+    "amount": 399644,
+    "gross": 400000,
+    "fee": 356,
+    "verdict": "strong_warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 3.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une por primera vez tus monedas de Kraken y Binance."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "k1d"
+    ],
+    "amount": 199780,
+    "gross": 200000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "k1d"
+    ],
+    "amount": 199780,
+    "gross": 200000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 800000,
+  "spendable": 800000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 397232
+}
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  200.000 sats  Bisq  (R1) p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d4:0  200.000 sats  HodlHodl  (R1) p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: k1d, k2d.
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  200,000 sats  Bisq  (R1) p1d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d4:0  200,000 sats  HodlHodl  (R1) p2d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+These can go in together: k1d, k2d.
+
+$ tgc exclusions tests/scenarios/E24.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "k1d",
+    "k2d"
+  ],
+  "keep_soft": [
+    "k1d",
+    "k2d"
+  ],
+  "excluded": [
+    {
+      "coin": "p1d",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "p2d",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions tests/scenarios/E24.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  200.000 sats  Bisq  (R1) p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+  d4:0  200.000 sats  HodlHodl  (R1) p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: k1d, k2d.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d3",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d4",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E24.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  200,000 sats  Bisq  (R1) p1d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+  d4:0  200,000 sats  HodlHodl  (R1) p2d belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+These can go in together: k1d, k2d.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d3",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d4",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E24.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "k1d",
+    "k2d"
+  ],
+  "keep_soft": [
+    "k1d",
+    "k2d"
+  ],
+  "excluded": [
+    {
+      "coin": "p1d",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p1d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "p2d",
+      "txid": "d4",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2d es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d4",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E24.yaml --amount 80000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 80.000 sats: hasta 399.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 80.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  k1d: 200.000 sats; minería 244, servicio 999; vuelven unos 198.757
+Se envían 200.000 sats, el corte cuesta unos 1.243 (0,6 %) y vuelven unos 198.757. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E24.yaml --amount 80000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 80,000 sats: up to 399,644 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 80,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  k1d: 200,000 sats; mining 244, service 999; about 198,757 come back
+200,000 sats go out, the cut costs about 1,243 (0.6 %) and about 198,757 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E24.yaml --amount 80000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "k1d"
+    ],
+    "legs": [
+      {
+        "coin": "k1d",
+        "amount": 200000,
+        "mining": 244,
+        "service": 999,
+        "back": 198757
+      }
+    ],
+    "sent": 200000,
+    "cost": 1243,
+    "back": 198757,
+    "target": 80282,
+    "verdict": "permit"
+  },
+  "alternatives": [
+    {
+      "kind": "fedimint",
+      "group": 1,
+      "coins": [
+        "p1d"
+      ],
+      "legs": [
+        {
+          "coin": "p1d",
+          "amount": 200000,
+          "mining": 244,
+          "service": 999,
+          "back": 198757
+        }
+      ],
+      "sent": 200000,
+      "cost": 1243,
+      "back": 198757,
+      "target": 80282,
+      "verdict": "permit"
+    }
+  ],
+  "families": []
+}
+
+$ tgc cut plan tests/scenarios/E24.yaml --amount 400000 --feerate 2 --lang es
+exit 1
+--- stdout
+Ningún corte de un solo grupo llega a 400.000 sats con las monedas que se pueden cortar.
+
+$ tgc cut plan tests/scenarios/E24.yaml --amount 400000 --feerate 2 --lang en
+exit 1
+--- stdout
+No cut of a single group reaches 400,000 sats with the coins that can be cut.
+
+$ tgc cut plan tests/scenarios/E24.yaml --amount 400000 --feerate 2 --lang es --json
+exit 1
+--- stdout
+{
+  "needed": true,
+  "plan": null,
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc genome tests/scenarios/E24.yaml k1d --lang es
+exit 0
+--- stdout
+Moneda k1d
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E24.yaml k1d --lang en
+exit 0
+--- stdout
+Coin k1d
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E24.yaml k1d --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "k1d",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E24.yaml k2d --lang es
+exit 0
+--- stdout
+Moneda k2d
+Fundadores: Binance (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E24.yaml k2d --lang en
+exit 0
+--- stdout
+Coin k2d
+Founders: Binance (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E24.yaml k2d --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "k2d",
+  "founders": [
+    "K2"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E24.yaml p1d --lang es
+exit 0
+--- stdout
+Moneda p1d
+Fundadores: Bisq (P2P-trace)
+Grupo: rastro financiero
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E24.yaml p1d --lang en
+exit 0
+--- stdout
+Coin p1d
+Founders: Bisq (P2P-trace)
+Group: financial trail
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E24.yaml p1d --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "p1d",
+  "founders": [
+    "P1"
+  ],
+  "group": "financial_trail",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E24.yaml p2d --lang es
+exit 0
+--- stdout
+Moneda p2d
+Fundadores: HodlHodl (P2P-trace)
+Grupo: rastro financiero
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E24.yaml p2d --lang en
+exit 0
+--- stdout
+Coin p2d
+Founders: HodlHodl (P2P-trace)
+Group: financial trail
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E24.yaml p2d --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "p2d",
+  "founders": [
+    "P2"
+  ],
+  "group": "financial_trail",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Kraken and Binance. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "k1d",
+    "k2d"
+  ],
+  "profile": "economy",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "K1",
+            "K2"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Kraken and Binance. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "k1d",
+    "k2d"
+  ],
+  "profile": "standard",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Une tus monedas de Kraken y Binance. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "K1",
+            "K2"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Aviso fuerte
+Coste: 3,00 bits (60.000 sats). Cadena 3,00, destinatario 3,00.
+- Une por primera vez tus monedas de Kraken y Binance.
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Strong warning
+Cost: 3.00 bits (60,000 sats). Chain 3.00, recipient 3.00.
+- It links your coins from Kraken and Binance for the first time.
+
+$ tgc eval tests/scenarios/E24.yaml --coins k1d,k2d --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "k1d",
+    "k2d"
+  ],
+  "profile": "strict",
+  "verdict": "strong_warning",
+  "rules": [
+    "R5"
+  ],
+  "bits": 3.0,
+  "bits_per_observer": {
+    "chain": 3.0,
+    "recipient": 3.0
+  },
+  "sats": 60000.0,
+  "explanations": [
+    "Une por primera vez tus monedas de Kraken y Binance."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "strong_warning",
+      "data": {
+        "pairs": [
+          [
+            "K1",
+            "K2"
+          ]
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Bisq and HodlHodl. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "p1d",
+    "p2d"
+  ],
+  "profile": "economy",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "P1",
+            "P2"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Informativo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Info
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It links your coins from Bisq and HodlHodl. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "p1d",
+    "p2d"
+  ],
+  "profile": "standard",
+  "verdict": "info",
+  "rules": [
+    "R5"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Une tus monedas de Bisq y HodlHodl. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "P1",
+            "P2"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Aviso fuerte
+Coste: 5,00 bits (100.000 sats). Cadena 5,00, destinatario 5,00.
+- Une por primera vez tus monedas de Bisq y HodlHodl.
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Strong warning
+Cost: 5.00 bits (100,000 sats). Chain 5.00, recipient 5.00.
+- It links your coins from Bisq and HodlHodl for the first time.
+
+$ tgc eval tests/scenarios/E24.yaml --coins p1d,p2d --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "p1d",
+    "p2d"
+  ],
+  "profile": "strict",
+  "verdict": "strong_warning",
+  "rules": [
+    "R5"
+  ],
+  "bits": 5.0,
+  "bits_per_observer": {
+    "chain": 5.0,
+    "recipient": 5.0
+  },
+  "sats": 100000.0,
+  "explanations": [
+    "Une por primera vez tus monedas de Bisq y HodlHodl."
+  ],
+  "findings": [
+    {
+      "rule": "R5",
+      "verdict": "strong_warning",
+      "data": {
+        "pairs": [
+          [
+            "P1",
+            "P2"
+          ]
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

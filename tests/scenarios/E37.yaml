@@ -1,0 +1,28 @@
+scenario: E37
+title: Dos monedas de la misma revelación
+# u1 and u2 never met on the chain and both are in the same leak. The leak
+# already ties them: joining them costs what it costs the chain, the same
+# as u3 and u4, which nobody revealed.
+founders:
+  - {id: F1, class: F2F-anon, provider: Ana}
+  - {id: F2, class: F2F-anon, provider: Bea}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 200000, founder: F1}]}
+  - {id: d2, type: receive, height: 101, outputs: [{id: u2, amount: 150000, founder: F2}]}
+  - {id: d3, type: receive, height: 102, outputs: [{id: u3, amount: 200000, founder: F1}]}
+  - {id: d4, type: receive, height: 103, outputs: [{id: u4, amount: 150000, founder: F2}]}
+revealed:
+  leak: [u1, u2]
+cases:
+  - name: revealed-together
+    spend: {coins: [u1, u2]}
+    expected:
+      standard: {verdict: info, bits: 0}
+      strict: {verdict: strong_warning, rules: [R5], bits: 5}
+      economy: {verdict: info, bits: 0}
+  - name: the-same-without-the-leak
+    spend: {coins: [u3, u4]}
+    expected:
+      standard: {verdict: info, bits: 0}
+      strict: {verdict: strong_warning, rules: [R5], bits: 5}
+      economy: {verdict: info, bits: 0}

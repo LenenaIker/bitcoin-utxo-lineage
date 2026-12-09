@@ -1,0 +1,38 @@
+scenario: E38
+title: Moneda revelada con una moneda privada
+# u1 (cash) and u4 (KYC Bitstamp) are revealed. With a coin of cash, R1
+# blocks: the revealed coin is identified. With a KYC coin, the leak learns
+# it all (10 bits), even where the mixing table frees two exchanges: u3
+# with u5, not revealed, costs nothing in Estándar and Ahorro.
+founders:
+  - {id: F1, class: F2F-anon, provider: Ana}
+  - {id: F2, class: F2F-anon, provider: Bea}
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: K2, class: KYC, provider: Bitstamp}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 200000, founder: F1}]}
+  - {id: d2, type: receive, height: 101, outputs: [{id: u2, amount: 150000, founder: F2}]}
+  - {id: d3, type: receive, height: 102, outputs: [{id: u3, amount: 300000, founder: K1}]}
+  - {id: d4, type: receive, height: 103, outputs: [{id: u4, amount: 250000, founder: K2}]}
+  - {id: d5, type: receive, height: 104, outputs: [{id: u5, amount: 260000, founder: K2}]}
+revealed:
+  leak: [u1, u4]
+cases:
+  - name: revealed-cash-with-cash
+    spend: {coins: [u1, u2]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}
+  - name: revealed-kyc-with-kyc
+    spend: {coins: [u3, u4]}
+    expected:
+      standard: {verdict: strong_warning, rules: [R5], bits: 10}
+      strict: {verdict: strong_warning, rules: [R5], bits: 13}
+      economy: {verdict: strong_warning, rules: [R5], bits: 10}
+  - name: the-same-without-the-leak
+    spend: {coins: [u3, u5]}
+    expected:
+      standard: {verdict: info, bits: 0}
+      strict: {verdict: strong_warning, rules: [R5], bits: 3}
+      economy: {verdict: info, bits: 0}

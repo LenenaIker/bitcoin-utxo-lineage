@@ -1,0 +1,238 @@
+# A wallet to play with in the demo: tgc demo examples/cartera-variada.yaml
+#
+# - Identified (KYC): two Kraken deposits and a Bitstamp one. One Kraken coin
+#   went through a round (one equal output, about 28 possible origins: mature
+#   in Standard, not in Strict) and left a toxic change. The Bitstamp coin paid
+#   an online shop and left a change; the shop is declared (ID): undeclared,
+#   the change would wait for it (R0).
+# - Financial trail: a Bisq purchase.
+# - Untraced: six cash deposits (F2F-anon), and money from a friend (F2F-known)
+#   mixed and then remixed (mature in both profiles), with its toxic change.
+# - One deposit without a label (R0: cannot be spent until labelled).
+# - Two coins that went through a round alone, without change: one from
+#   Kraken (cj4:0) and one from cash (cj5:0). Mature in Standard, not in
+#   Strict, and with nothing linked to them, so the Exclusiones tab advises
+#   (not requires) leaving them out of the next round of their group.
+#
+# The profiles differ in what you can send and how it is charged:
+# - Maximum privacy charges every pair of origins and allows 3 inputs: the
+#   most is the identified group, with a strong warning.
+# - Default lets origins of the same group go together for free (a line of
+#   information only), so the cash coins make one pocket; 5 inputs.
+# - Economy also lets the Bisq coin (d4:0) join the cash, and allows 8
+#   inputs. Undoing a mix is charged in every profile.
+founders:
+- id: p1:payee
+  class: ID
+  provider: online shop
+- id: KYC-1
+  class: KYC
+  provider: Kraken
+- id: KYC-2
+  class: KYC
+  provider: Bitstamp
+- id: KYC-3
+  class: KYC
+  provider: Kraken
+- id: P2P-trace-1
+  class: P2P-trace
+  provider: Bisq
+- id: F2F-anon-1
+  class: F2F-anon
+- id: F2F-anon-2
+  class: F2F-anon
+- id: F2F-anon-3
+  class: F2F-anon
+- id: F2F-anon-4
+  class: F2F-anon
+- id: F2F-anon-5
+  class: F2F-anon
+- id: F2F-anon-6
+  class: F2F-anon
+- id: F2F-known-1
+  class: F2F-known
+  provider: Ana
+- id: KYC-4
+  class: KYC
+  provider: Kraken
+- id: F2F-anon-7
+  class: F2F-anon
+transactions:
+- id: d1
+  type: receive
+  outputs:
+  - id: d1:0
+    amount: 900000
+    founder: KYC-1
+    vout: 0
+- id: d2
+  type: receive
+  outputs:
+  - id: d2:0
+    amount: 400000
+    founder: KYC-2
+    vout: 0
+- id: d3
+  type: receive
+  outputs:
+  - id: d3:0
+    amount: 250000
+    founder: KYC-3
+    vout: 0
+- id: d4
+  type: receive
+  outputs:
+  - id: d4:0
+    amount: 350000
+    founder: P2P-trace-1
+    vout: 0
+- id: d5
+  type: receive
+  outputs:
+  - id: d5:0
+    amount: 180000
+    founder: F2F-anon-1
+    vout: 0
+- id: d6
+  type: receive
+  outputs:
+  - id: d6:0
+    amount: 200000
+    founder: F2F-anon-2
+    vout: 0
+- id: d7
+  type: receive
+  outputs:
+  - id: d7:0
+    amount: 220000
+    founder: F2F-anon-3
+    vout: 0
+- id: d8
+  type: receive
+  outputs:
+  - id: d8:0
+    amount: 240000
+    founder: F2F-anon-4
+    vout: 0
+- id: d9
+  type: receive
+  outputs:
+  - id: d9:0
+    amount: 260000
+    founder: F2F-anon-5
+    vout: 0
+- id: d10
+  type: receive
+  outputs:
+  - id: d10:0
+    amount: 280000
+    founder: F2F-anon-6
+    vout: 0
+- id: d11
+  type: receive
+  outputs:
+  - id: d11:0
+    amount: 450000
+    founder: F2F-known-1
+    vout: 0
+- id: d12
+  type: receive
+  outputs:
+  - id: d12:0
+    amount: 120000
+    vout: 0
+- id: d13
+  type: receive
+  outputs:
+  - id: d13:0
+    amount: 300000
+    founder: KYC-4
+    vout: 0
+- id: d14
+  type: receive
+  outputs:
+  - id: d14:0
+    amount: 300000
+    founder: F2F-anon-7
+    vout: 0
+- id: cj1
+  type: coinjoin
+  k:
+    300000: 40
+  foreign_inputs: 35
+  coordinator: kruw
+  inputs:
+  - d1:0
+  outputs:
+  - id: cj1:0
+    amount: 300000
+    vout: 0
+  - id: cj1:1
+    amount: 599400
+    vout: 1
+- id: cj2
+  type: coinjoin
+  k:
+    300000: 40
+  foreign_inputs: 35
+  coordinator: kruw
+  inputs:
+  - d11:0
+  outputs:
+  - id: cj2:0
+    amount: 300000
+    vout: 0
+  - id: cj2:1
+    amount: 149400
+    vout: 1
+- id: cj3
+  type: coinjoin
+  k:
+    300000: 80
+  foreign_inputs: 70
+  coordinator: kruw
+  foreign_from:
+    cj2:
+      300000: 2
+  inputs:
+  - cj2:0
+  outputs:
+  - id: cj3:0
+    amount: 300000
+    vout: 0
+- id: p1
+  type: normal
+  inputs:
+  - d2:0
+  outputs:
+  - id: p1:0
+    amount: 150000
+    own: false
+    vout: 0
+  - id: p1:1
+    amount: 249600
+    vout: 1
+- id: cj4
+  type: coinjoin
+  k:
+    300000: 40
+  foreign_inputs: 35
+  coordinator: kruw
+  inputs:
+  - d13:0
+  outputs:
+  - id: cj4:0
+    amount: 300000
+    vout: 0
+- id: cj5
+  type: coinjoin
+  k:
+    300000: 40
+  foreign_inputs: 35
+  coordinator: kruw
+  inputs:
+  - d14:0
+  outputs:
+  - id: cj5:0
+    amount: 300000
+    vout: 0

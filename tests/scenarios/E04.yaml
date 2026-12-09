@@ -1,0 +1,21 @@
+scenario: E04
+title: KYC mezclada junto a F2F mezclada
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: F1, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: k1d, amount: 120000, founder: K1}]
+  - id: d2
+    type: receive
+    outputs: [{id: f1d, amount: 120000, founder: F1}]
+  - remix: {from: k1d, as: k1m, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: f1d, as: f1m, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+cases:
+  - name: kyc-with-f2f
+    spend: {coins: [k1m, f1m]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}

@@ -1,0 +1,31 @@
+scenario: E06b
+title: Cambio post-mix junto a otra mezclada, destinatario sin declarar (R0)
+founders:
+  - {id: FA, class: F2F-anon}
+  - {id: FB, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: fad, amount: 120000, founder: FA}]
+  - id: d2
+    type: receive
+    outputs: [{id: fbd, amount: 120000, founder: FB}]
+  - remix: {from: fad, as: ma, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: fbd, as: mb, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+  - id: pay1
+    type: normal
+    inputs: [ma]
+    outputs:
+      - {id: shop, amount: 60000, own: false, address: bc1qshop}
+      - {id: ch1, amount: 39000}
+cases:
+  - name: change-genome
+    genome: {coin: ch1}
+    expected:
+      standard: {founders: [FA], anonset: {chain: 139.6, recipient: 1}}
+  - name: change-with-mixed
+    spend: {coins: [ch1, mb]}
+    expected:
+      standard: {verdict: block, rules: [R0, R7, R5], explanation: "di a quién pagaste"}
+      economy: {verdict: block, rules: [R0, R7, R5]}
+      strict: {verdict: block, rules: [R0, R5, R7]}

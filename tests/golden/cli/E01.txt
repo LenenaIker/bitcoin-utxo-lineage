@@ -1,0 +1,831 @@
+$ tgc profile tests/scenarios/E01.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E01.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E01.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E01.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E01.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E01.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E01.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 500.000 sats en 2 monedas. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: u1, u2.
+  En una transacción, sin bloqueo: 499.644 sats con 2 monedas (u1, u2).
+
+$ tgc pockets tests/scenarios/E01.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 500,000 sats in 2 coins. Spending it whole: Permit, 0.00 bits.
+  Coins: u1, u2.
+  In one transaction, without a block: 499,644 sats with 2 coins (u1, u2).
+
+$ tgc pockets tests/scenarios/E01.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "u1",
+        "u2"
+      ],
+      "total": 500000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "u1",
+          "u2"
+        ],
+        "amount": 499644,
+        "gross": 500000,
+        "fee": 356,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 500.000 sats. Gastable en varias transacciones: 500.000 sats.
+Máximo sin bloqueo: 499.644 sats con u1, u2 (comisión 356). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 500,000 sats. Spendable in several transactions: 500,000 sats.
+Most without a block: 499,644 sats with u1, u2 (fee 356). Verdict: Permit.
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 500000,
+  "spendable": 500000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "u1",
+    "u2"
+  ],
+  "keep_soft": [
+    "u1",
+    "u2"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc pockets tests/scenarios/E01.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 500.000 sats en 2 monedas. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: u1, u2.
+  En una transacción, sin bloqueo: 499.644 sats con 2 monedas (u1, u2).
+
+$ tgc pockets tests/scenarios/E01.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 500,000 sats in 2 coins. Spending it whole: Permit, 0.00 bits.
+  Coins: u1, u2.
+  In one transaction, without a block: 499,644 sats with 2 coins (u1, u2).
+
+$ tgc pockets tests/scenarios/E01.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "u1",
+        "u2"
+      ],
+      "total": 500000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "u1",
+          "u2"
+        ],
+        "amount": 499644,
+        "gross": 500000,
+        "fee": 356,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 500.000 sats. Gastable en varias transacciones: 500.000 sats.
+Máximo sin bloqueo: 499.644 sats con u1, u2 (comisión 356). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 500,000 sats. Spendable in several transactions: 500,000 sats.
+Most without a block: 499,644 sats with u1, u2 (fee 356). Verdict: Permit.
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 500000,
+  "spendable": 500000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "u1",
+    "u2"
+  ],
+  "keep_soft": [
+    "u1",
+    "u2"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc pockets tests/scenarios/E01.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 500.000 sats en 2 monedas. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: u1, u2.
+  En una transacción, sin bloqueo: 499.644 sats con 2 monedas (u1, u2).
+
+$ tgc pockets tests/scenarios/E01.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 500,000 sats in 2 coins. Spending it whole: Permit, 0.00 bits.
+  Coins: u1, u2.
+  In one transaction, without a block: 499,644 sats with 2 coins (u1, u2).
+
+$ tgc pockets tests/scenarios/E01.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "u1",
+        "u2"
+      ],
+      "total": 500000,
+      "bits": 0.0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "u1",
+          "u2"
+        ],
+        "amount": 499644,
+        "gross": 500000,
+        "fee": 356,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 500.000 sats. Gastable en varias transacciones: 500.000 sats.
+Máximo sin bloqueo: 499.644 sats con u1, u2 (comisión 356). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 500,000 sats. Spendable in several transactions: 500,000 sats.
+Most without a block: 499,644 sats with u1, u2 (fee 356). Verdict: Permit.
+
+$ tgc max tests/scenarios/E01.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "u1",
+      "u2"
+    ],
+    "amount": 499644,
+    "gross": 500000,
+    "fee": 356,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 500000,
+  "spendable": 500000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "u1",
+    "u2"
+  ],
+  "keep_soft": [
+    "u1",
+    "u2"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc exclusions tests/scenarios/E01.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: u1, u2.
+
+$ tgc exclusions tests/scenarios/E01.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "u1",
+    "u2"
+  ],
+  "keep_soft": [
+    "u1",
+    "u2"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc cut plan tests/scenarios/E01.yaml --amount 50000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 50.000 sats: hasta 499.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 50.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  u1: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
+Se envían 300.000 sats, el corte cuesta unos 1.743 (0,6 %) y vuelven unos 298.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E01.yaml --amount 50000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 50,000 sats: up to 499,644 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 50,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  u1: 300,000 sats; mining 244, service 1,499; about 298,257 come back
+300,000 sats go out, the cut costs about 1,743 (0.6 %) and about 298,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E01.yaml --amount 50000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "u1"
+    ],
+    "legs": [
+      {
+        "coin": "u1",
+        "amount": 300000,
+        "mining": 244,
+        "service": 1499,
+        "back": 298257
+      }
+    ],
+    "sent": 300000,
+    "cost": 1743,
+    "back": 298257,
+    "target": 50282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc cut plan tests/scenarios/E01.yaml --amount 250000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 250.000 sats: hasta 499.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 250.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  u1: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
+Se envían 300.000 sats, el corte cuesta unos 1.743 (0,6 %) y vuelven unos 298.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E01.yaml --amount 250000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 250,000 sats: up to 499,644 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 250,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  u1: 300,000 sats; mining 244, service 1,499; about 298,257 come back
+300,000 sats go out, the cut costs about 1,743 (0.6 %) and about 298,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E01.yaml --amount 250000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "u1"
+    ],
+    "legs": [
+      {
+        "coin": "u1",
+        "amount": 300000,
+        "mining": 244,
+        "service": 1499,
+        "back": 298257
+      }
+    ],
+    "sent": 300000,
+    "cost": 1743,
+    "back": 298257,
+    "target": 250282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc genome tests/scenarios/E01.yaml u1 --lang es
+exit 0
+--- stdout
+Moneda u1
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E01.yaml u1 --lang en
+exit 0
+--- stdout
+Coin u1
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E01.yaml u1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "u1",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E01.yaml u2 --lang es
+exit 0
+--- stdout
+Moneda u2
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E01.yaml u2 --lang en
+exit 0
+--- stdout
+Coin u2
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E01.yaml u2 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "u2",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "u1",
+    "u2"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "u1",
+    "u2"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E01.yaml --coins u1,u2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "u1",
+    "u2"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+

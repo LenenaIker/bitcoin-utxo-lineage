@@ -1,0 +1,5594 @@
+[
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 20000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 20000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 20000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 468000,
+   "spendable": 468000,
+   "excluded": {},
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 46800,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 20000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 300918,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    },
+    {
+     "_type": "Proposal",
+     "coins": [
+      "u3"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 20000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 72918,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 234000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 20000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 113718,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 421200,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 20000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 20000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.5",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 20000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 468000,
+   "spendable": 468000,
+   "excluded": {},
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 46800,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 20000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 298380,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    },
+    {
+     "_type": "Proposal",
+     "coins": [
+      "u3"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 20000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 70380,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 234000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.5",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 20000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 111180,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 421200,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 2000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 2000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 2000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 468000,
+   "spendable": 468000,
+   "excluded": {},
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 46800,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 2000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 300918,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    },
+    {
+     "_type": "Proposal",
+     "coins": [
+      "u3"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 2000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 72918,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 234000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 2000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 113718,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 421200,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 2000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 2000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 2000
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 468000,
+   "spendable": 468000,
+   "excluded": {},
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 46800,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 2000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 298380,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    },
+    {
+     "_type": "Proposal",
+     "coins": [
+      "u3"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 2000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 70380,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 234000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 2000
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 111180,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 421200,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 220,
+    "amount": 347780,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 220,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 468000,
+   "spendable": 468000,
+   "excluded": {},
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 46800,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 300918,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    },
+    {
+     "_type": "Proposal",
+     "coins": [
+      "u3"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 72918,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 234000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 282,
+      "change": 113718,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 421200,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_serious": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "no_warning": {
+    "_type": "MaxResult",
+    "coins": [
+     "e1"
+    ],
+    "gross": 348000,
+    "fee": 2200,
+    "amount": 345800,
+    "report": {
+     "_type": "Report",
+     "verdict": 0,
+     "rules": [],
+     "bits": "0.0",
+     "bits_per_observer": {
+      "chain": "0.0",
+      "recipient": "0.0",
+      "leak": "0.0"
+     },
+     "sats": "0.0",
+     "explanations": [],
+     "findings": [],
+     "cost": {
+      "_type": "PrivacyCost",
+      "per_observer": {
+       "chain": {
+        "_type": "ObserverCost",
+        "observer": "chain",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "recipient": {
+        "_type": "ObserverCost",
+        "observer": "recipient",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       },
+       "leak": {
+        "_type": "ObserverCost",
+        "observer": "leak",
+        "anonset_after": "1.0",
+        "losses": [
+         {
+          "_type": "FounderLoss",
+          "founder": "F1",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "F2",
+          "sensitivity": "0.3",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         },
+         {
+          "_type": "FounderLoss",
+          "founder": "rev:leak",
+          "sensitivity": "1.0",
+          "anonset_before": "1.0",
+          "anonset_after": "1.0"
+         }
+        ],
+        "links": [
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "F2",
+          "sensitivity": "0.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F1",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         },
+         {
+          "_type": "Link",
+          "f": "F2",
+          "g": "rev:leak",
+          "sensitivity": "1.0",
+          "p_after": "1.0",
+          "already_linked": "1.0"
+         }
+        ],
+        "warning_bits": 0
+       }
+      },
+      "p_bit": 500
+     }
+    },
+    "fees": {
+     "_type": "FeePlan",
+     "fee": 2200,
+     "change": 0,
+     "change_cost": 0,
+     "weight": 438,
+     "excess": 0,
+     "change_type": "p2wpkh"
+    },
+    "unconfirmed": []
+   },
+   "total": 468000,
+   "spendable": 468000,
+   "excluded": {},
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 46800,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 298380,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    },
+    {
+     "_type": "Proposal",
+     "coins": [
+      "u3"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F3",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 70380,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 234000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [
+    {
+     "_type": "Proposal",
+     "coins": [
+      "e1"
+     ],
+     "report": {
+      "_type": "Report",
+      "verdict": 0,
+      "rules": [],
+      "bits": "0.0",
+      "bits_per_observer": {
+       "chain": "0.0",
+       "recipient": "0.0",
+       "leak": "0.0"
+      },
+      "sats": "0.0",
+      "explanations": [],
+      "findings": [],
+      "cost": {
+       "_type": "PrivacyCost",
+       "per_observer": {
+        "chain": {
+         "_type": "ObserverCost",
+         "observer": "chain",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "recipient": {
+         "_type": "ObserverCost",
+         "observer": "recipient",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        },
+        "leak": {
+         "_type": "ObserverCost",
+         "observer": "leak",
+         "anonset_after": "1.0",
+         "losses": [
+          {
+           "_type": "FounderLoss",
+           "founder": "F1",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "F2",
+           "sensitivity": "0.3",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          },
+          {
+           "_type": "FounderLoss",
+           "founder": "rev:leak",
+           "sensitivity": "1.0",
+           "anonset_before": "1.0",
+           "anonset_after": "1.0"
+          }
+         ],
+         "links": [
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "F2",
+           "sensitivity": "0.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F1",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          },
+          {
+           "_type": "Link",
+           "f": "F2",
+           "g": "rev:leak",
+           "sensitivity": "1.0",
+           "p_after": "1.0",
+           "already_linked": "1.0"
+          }
+         ],
+         "warning_bits": 0
+        }
+       },
+       "p_bit": 500
+      }
+     },
+     "fees": {
+      "_type": "FeePlan",
+      "fee": 2820,
+      "change": 111180,
+      "change_cost": 680,
+      "weight": 562,
+      "excess": 0,
+      "change_type": "p2wpkh"
+     },
+     "unconfirmed": []
+    }
+   ],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 421200,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {},
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 3
+  }
+ }
+]

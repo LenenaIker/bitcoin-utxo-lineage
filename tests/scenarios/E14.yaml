@@ -1,0 +1,21 @@
+scenario: E14
+title: Grupos fusionados en ajustes
+settings:
+  groups: {P2P-trace: 2}
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: P1, class: P2P-trace, method: SEPA}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: kyc, amount: 300000, founder: K1}]
+  - id: d2
+    type: receive
+    outputs: [{id: p2p, amount: 300000, founder: P1}]
+cases:
+  - name: merged-groups
+    spend: {coins: [kyc, p2p]}
+    expected:
+      standard: {verdict: info, rules: [R5], absent_rules: [R1], bits: 0, sats: 0}
+      economy: {verdict: info, rules: [R5], absent_rules: [R1], bits: 0, sats: 0}
+      strict: {verdict: strong_warning, rules: [R5], absent_rules: [R1], bits: 7, sats: 140000}

@@ -1,0 +1,1282 @@
+$ tgc profile tests/scenarios/E32.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E32.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E32.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E32.yaml --lang es
+exit 0
+--- stdout
+Corte c1 (cashu): vuelto.
+  salió a1: 99.800 sats en o1 (bloque 200)
+  salió b1: 99.800 sats en o2 (bloque 300)
+  volvió r1: 198.000 sats en back (bloque 2000)
+  El corte c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
+
+$ tgc cut list tests/scenarios/E32.yaml --lang en
+exit 0
+--- stdout
+Cut c1 (cashu): returned.
+  sent a1: 99,800 sats in o1 (block 200)
+  sent b1: 99,800 sats in o2 (block 300)
+  came back r1: 198,000 sats in back (block 2000)
+  Cut c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
+
+$ tgc cut list tests/scenarios/E32.yaml --lang es --json
+exit 0
+--- stdout
+[
+  {
+    "id": "c1",
+    "kind": "cashu",
+    "state": "returned",
+    "quality": "strong",
+    "reasons": [],
+    "wait": 1700,
+    "addresses": [],
+    "to_send": [],
+    "sent": [
+      {
+        "coin": "a1",
+        "tx": "o1",
+        "paid": 99800,
+        "height": 200
+      },
+      {
+        "coin": "b1",
+        "tx": "o2",
+        "paid": 99800,
+        "height": 300
+      }
+    ],
+    "returns": [
+      {
+        "tx": "back",
+        "coins": [
+          "r1"
+        ],
+        "amount": 198000,
+        "height": 2000
+      }
+    ]
+  }
+]
+
+$ tgc pockets tests/scenarios/E32.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 398.000 sats en 3 monedas. Gastarlo entero: Aviso fuerte, 12,28 bits.
+  Monedas: a2, b2, r1.
+  En una transacción, sin bloqueo: 397.508 sats con 3 monedas (a2, b2, r1).
+  - Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1.
+
+$ tgc pockets tests/scenarios/E32.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 398,000 sats in 3 coins. Spending it whole: Strong warning, 12.28 bits.
+  Coins: a2, b2, r1.
+  In one transaction, without a block: 397,508 sats with 3 coins (a2, b2, r1).
+  - It links your coins from Kraken and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It cancels the mixing of your coin from Kraken: from 35 possible origins to 1.
+
+$ tgc pockets tests/scenarios/E32.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "a2",
+        "b2",
+        "r1"
+      ],
+      "total": 398000,
+      "bits": 12.283192556767636,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "a2",
+          "b2",
+          "r1"
+        ],
+        "amount": 397508,
+        "gross": 398000,
+        "fee": 492,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 10.283192556767636,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 398.000 sats. Gastable en varias transacciones: 398.000 sats.
+Máximo sin bloqueo: 397.508 sats con a2, b2, r1 (comisión 492). Veredicto: Aviso fuerte.
+  - Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1.
+Máximo sin aviso grave: 199.644 sats con a2, b2 (comisión 356). Veredicto: Aviso.
+  - Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 35 a 18.
+Máximo sin ningún aviso: 197.780 sats con r1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 398,000 sats. Spendable in several transactions: 398,000 sats.
+Most without a block: 397,508 sats with a2, b2, r1 (fee 492). Verdict: Strong warning.
+  - It links your coins from Kraken and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It cancels the mixing of your coin from Kraken: from 35 possible origins to 1.
+Most without a serious warning: 199,644 sats with a2, b2 (fee 356). Verdict: Warning.
+  - It links your coins from Kraken and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 35 to 18.
+Most without any warning: 197,780 sats with r1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "a2",
+      "b2",
+      "r1"
+    ],
+    "amount": 397508,
+    "gross": 398000,
+    "fee": 492,
+    "verdict": "strong_warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 10.283192556767636,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "a2",
+      "b2"
+    ],
+    "amount": 199644,
+    "gross": 200000,
+    "fee": 356,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 2.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Reduce tus posibles orígenes de 35 a 18."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 197780,
+    "gross": 198000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 398000,
+  "spendable": 398000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Mejor excluirlas también (recomendado):
+  cj1:1  100.000 sats  Kraken  (-) a2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj2:1  100.000 sats  Bitstamp  (-) b2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  back:0  198.000 sats  Bitstamp, Kraken  (-) r1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Better exclude these too (advised):
+  cj1:1  100,000 sats  Kraken  (-) a2 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+  cj2:1  100,000 sats  Bitstamp  (-) b2 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+  back:0  198,000 sats  Bitstamp, Kraken  (-) r1 is the only coin of its group that needs the round: it waits until another one comes, to share a round and its leftover (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "a2",
+    "b2",
+    "r1"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "a2",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "a2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "b2",
+      "txid": "cj2",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "b2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "r1",
+      "txid": "back",
+      "n": 0,
+      "rule": "wait",
+      "hard": false,
+      "reason": "r1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj2",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "back",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E32.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 398.000 sats en 3 monedas. Gastarlo entero: Aviso fuerte, 12,28 bits.
+  Monedas: a2, b2, r1.
+  En una transacción, sin bloqueo: 397.508 sats con 3 monedas (a2, b2, r1).
+  - Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1.
+
+$ tgc pockets tests/scenarios/E32.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 398,000 sats in 3 coins. Spending it whole: Strong warning, 12.28 bits.
+  Coins: a2, b2, r1.
+  In one transaction, without a block: 397,508 sats with 3 coins (a2, b2, r1).
+  - It links your coins from Kraken and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It cancels the mixing of your coin from Kraken: from 35 possible origins to 1.
+
+$ tgc pockets tests/scenarios/E32.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "a2",
+        "b2",
+        "r1"
+      ],
+      "total": 398000,
+      "bits": 12.283192556767636,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "a2",
+          "b2",
+          "r1"
+        ],
+        "amount": 397508,
+        "gross": 398000,
+        "fee": 492,
+        "verdict": "strong_warning",
+        "rules": [
+          "R5"
+        ],
+        "bits": 10.283192556767636,
+        "unconfirmed": [],
+        "explanations": [
+          "Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 398.000 sats. Gastable en varias transacciones: 398.000 sats.
+Máximo sin bloqueo: 397.508 sats con a2, b2, r1 (comisión 492). Veredicto: Aviso fuerte.
+  - Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1.
+Máximo sin aviso grave: 199.644 sats con a2, b2 (comisión 356). Veredicto: Aviso.
+  - Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 35 a 18.
+Máximo sin ningún aviso: 197.780 sats con r1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 398,000 sats. Spendable in several transactions: 398,000 sats.
+Most without a block: 397,508 sats with a2, b2, r1 (fee 492). Verdict: Strong warning.
+  - It links your coins from Kraken and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It cancels the mixing of your coin from Kraken: from 35 possible origins to 1.
+Most without a serious warning: 199,644 sats with a2, b2 (fee 356). Verdict: Warning.
+  - It links your coins from Kraken and Bitstamp. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 35 to 18.
+Most without any warning: 197,780 sats with r1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "a2",
+      "b2",
+      "r1"
+    ],
+    "amount": 397508,
+    "gross": 398000,
+    "fee": 492,
+    "verdict": "strong_warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 10.283192556767636,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "a2",
+      "b2"
+    ],
+    "amount": 199644,
+    "gross": 200000,
+    "fee": 356,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 2.0,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken y Bitstamp. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Reduce tus posibles orígenes de 35 a 18."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 197780,
+    "gross": 198000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 398000,
+  "spendable": 398000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Mejor excluirlas también (recomendado):
+  cj1:1  100.000 sats  Kraken  (-) a2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj2:1  100.000 sats  Bitstamp  (-) b2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+Pueden entrar juntas: r1.
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Better exclude these too (advised):
+  cj1:1  100,000 sats  Kraken  (-) a2 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+  cj2:1  100,000 sats  Bitstamp  (-) b2 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+These can go in together: r1.
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "a2",
+    "b2",
+    "r1"
+  ],
+  "keep_soft": [
+    "r1"
+  ],
+  "excluded": [
+    {
+      "coin": "a2",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "a2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "b2",
+      "txid": "cj2",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "b2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj2",
+        1,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E32.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 198.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: r1.
+  En una transacción, sin bloqueo: 197.780 sats con 1 moneda (r1).
+Aparte: a2 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: b2 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+
+$ tgc pockets tests/scenarios/E32.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 198,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: r1.
+  In one transaction, without a block: 197,780 sats with 1 coin (r1).
+Apart: a2 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: b2 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+
+$ tgc pockets tests/scenarios/E32.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "r1"
+      ],
+      "total": 198000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "r1"
+        ],
+        "amount": 197780,
+        "gross": 198000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "a2",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "b2",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 398.000 sats. Gastable en varias transacciones: 198.000 sats.
+Máximo sin bloqueo: 197.780 sats con r1 (comisión 220). Veredicto: Permitir.
+Con un corte de rastro (fedimint) se podría pagar hasta 394.999 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 398,000 sats. Spendable in several transactions: 198,000 sats.
+Most without a block: 197,780 sats with r1 (fee 220). Verdict: Permit.
+With a trail cut (fedimint) up to 394,999 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E32.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 197780,
+    "gross": 198000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 197780,
+    "gross": 198000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 197780,
+    "gross": 198000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 398000,
+  "spendable": 198000,
+  "excluded": {
+    "a2": [
+      "R3"
+    ],
+    "b2": [
+      "R3"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 394999
+}
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: a2, b2, r1.
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: a2, b2, r1.
+
+$ tgc exclusions tests/scenarios/E32.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "a2",
+    "b2",
+    "r1"
+  ],
+  "keep_soft": [
+    "a2",
+    "b2",
+    "r1"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc exclusions tests/scenarios/E32.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Mejor excluirlas también (recomendado):
+  cj1:1  100.000 sats  Kraken  (-) a2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj2:1  100.000 sats  Bitstamp  (-) b2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+Pueden entrar juntas: r1.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj2",1,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E32.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Better exclude these too (advised):
+  cj1:1  100,000 sats  Kraken  (-) a2 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+  cj2:1  100,000 sats  Bitstamp  (-) b2 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+These can go in together: r1.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj2",1,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E32.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "a2",
+    "b2",
+    "r1"
+  ],
+  "keep_soft": [
+    "r1"
+  ],
+  "excluded": [
+    {
+      "coin": "a2",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "a2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "b2",
+      "txid": "cj2",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "b2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj2",
+        1,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E32.yaml --amount 39800 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 39.800 sats: hasta 397.508 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 39.800 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  a2: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj1: 1 moneda, 100.000 sats (25,1 % de lo que tienes)
+  cj2: 1 moneda, 100.000 sats (25,1 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E32.yaml --amount 39800 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 39,800 sats: up to 397,508 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 39,800 sats without merging groups or sisters, cut 1 coin with fedimint:
+  a2: 100,000 sats; mining 244, service 499; about 99,257 come back
+100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj1: 1 coin, 100,000 sats (25.1 % of what you have)
+  cj2: 1 coin, 100,000 sats (25.1 % of what you have)
+
+$ tgc cut plan tests/scenarios/E32.yaml --amount 39800 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "a2"
+    ],
+    "legs": [
+      {
+        "coin": "a2",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 100000,
+    "cost": 743,
+    "back": 99257,
+    "target": 40082,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "a2"
+      ],
+      "value": 100000,
+      "share": 0.25125628140703515
+    },
+    {
+      "round": "cj2",
+      "coins": [
+        "b2"
+      ],
+      "value": 100000,
+      "share": 0.25125628140703515
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E32.yaml --amount 199000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 199.000 sats: hasta 397.508 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 199.000 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+  b2: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+  r1: 198.000 sats; minería 244, servicio 989; vuelven unos 196.767
+Se envían 298.000 sats, el corte cuesta unos 1.976 (0,7 %) y vuelven unos 296.024. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj1: 1 moneda, 100.000 sats (25,1 % de lo que tienes)
+  cj2: 1 moneda, 100.000 sats (25,1 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E32.yaml --amount 199000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 199,000 sats: up to 397,508 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 199,000 sats without merging groups or sisters, cut 2 coins with fedimint:
+  b2: 100,000 sats; mining 244, service 499; about 99,257 come back
+  r1: 198,000 sats; mining 244, service 989; about 196,767 come back
+298,000 sats go out, the cut costs about 1,976 (0.7 %) and about 296,024 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj1: 1 coin, 100,000 sats (25.1 % of what you have)
+  cj2: 1 coin, 100,000 sats (25.1 % of what you have)
+
+$ tgc cut plan tests/scenarios/E32.yaml --amount 199000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "b2",
+      "r1"
+    ],
+    "legs": [
+      {
+        "coin": "b2",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      },
+      {
+        "coin": "r1",
+        "amount": 198000,
+        "mining": 244,
+        "service": 989,
+        "back": 196767
+      }
+    ],
+    "sent": 298000,
+    "cost": 1976,
+    "back": 296024,
+    "target": 199282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "a2"
+      ],
+      "value": 100000,
+      "share": 0.25125628140703515
+    },
+    {
+      "round": "cj2",
+      "coins": [
+        "b2"
+      ],
+      "value": 100000,
+      "share": 0.25125628140703515
+    }
+  ]
+}
+
+$ tgc genome tests/scenarios/E32.yaml a2 --lang es
+exit 0
+--- stdout
+Moneda a2
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 35, destinatario 35
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E32.yaml a2 --lang en
+exit 0
+--- stdout
+Coin a2
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 35, recipient 35
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E32.yaml a2 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "a2",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 35.3,
+    "recipient": 35.3
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9991974897479315,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E32.yaml b2 --lang es
+exit 0
+--- stdout
+Moneda b2
+Fundadores: Bitstamp (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 35, destinatario 35
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E32.yaml b2 --lang en
+exit 0
+--- stdout
+Coin b2
+Founders: Bitstamp (KYC)
+Group: identified
+Possible origins: chain 35, recipient 35
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E32.yaml b2 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "b2",
+  "founders": [
+    "K2"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 35.3,
+    "recipient": 35.3
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9991974897479315,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E32.yaml r1 --lang es
+exit 0
+--- stdout
+Moneda r1
+Fundadores: Bitstamp (KYC), Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E32.yaml r1 --lang en
+exit 0
+--- stdout
+Coin r1
+Founders: Bitstamp (KYC), Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E32.yaml r1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "r1",
+  "founders": [
+    "K1",
+    "K2"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": -1.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "r1"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0,
+  "bits_per_observer": {
+    "chain": 0,
+    "recipient": 0
+  },
+  "sats": 0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "r1"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0,
+  "bits_per_observer": {
+    "chain": 0,
+    "recipient": 0
+  },
+  "sats": 0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1,a2 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Aviso fuerte
+Coste: 5,14 bits (10.283 sats). Cadena 5,14, destinatario 5,14.
+- Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1,a2 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Strong warning
+Cost: 5.14 bits (10,283 sats). Chain 5.14, recipient 5.14.
+- It cancels the mixing of your coin from Kraken: from 35 possible origins to 1.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1,a2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "r1",
+    "a2"
+  ],
+  "profile": "standard",
+  "verdict": "strong_warning",
+  "rules": [],
+  "bits": 5.141596278383818,
+  "bits_per_observer": {
+    "chain": 5.141596278383818,
+    "recipient": 5.141596278383818
+  },
+  "sats": 10283.192556767635,
+  "explanations": [
+    "Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1."
+  ],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1,a2 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 4,67 bits (93.449 sats). Cadena 4,67, destinatario 4,67.
+- a2 aún no ha madurado: tiene 25,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
+- Anula la mezcla de tu moneda de Kraken: pasa de 26 posibles orígenes a 1.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1,a2 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 4.67 bits (93,449 sats). Chain 4.67, recipient 4.67.
+- a2 has not matured yet: it has 25.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
+- It cancels the mixing of your coin from Kraken: from 26 possible origins to 1.
+
+$ tgc eval tests/scenarios/E32.yaml --coins r1,a2 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "r1",
+    "a2"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R3"
+  ],
+  "bits": 4.672425341971495,
+  "bits_per_observer": {
+    "chain": 4.672425341971495,
+    "recipient": 4.672425341971495
+  },
+  "sats": 93448.5068394299,
+  "explanations": [
+    "a2 aún no ha madurado: tiene 25,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.",
+    "Anula la mezcla de tu moneda de Kraken: pasa de 26 posibles orígenes a 1."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "a2",
+        "anonset": 25.5,
+        "a_min": 50,
+        "hops": 1,
+        "min_hops": 2,
+        "rounds_left": 1
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

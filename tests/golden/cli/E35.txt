@@ -1,0 +1,1336 @@
+$ tgc profile tests/scenarios/E35.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E35.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E35.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E35.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E35.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E35.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E35.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 348.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: e1.
+  En una transacción, sin bloqueo: 347.780 sats con 1 moneda (e1).
+Bolsillo 2 (sin rastro): 120.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: u3.
+  En una transacción, sin bloqueo: 119.780 sats con 1 moneda (u3).
+
+$ tgc pockets tests/scenarios/E35.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 348,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: e1.
+  In one transaction, without a block: 347,780 sats with 1 coin (e1).
+Pocket 2 (untraced): 120,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: u3.
+  In one transaction, without a block: 119,780 sats with 1 coin (u3).
+
+$ tgc pockets tests/scenarios/E35.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "e1"
+      ],
+      "total": 348000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "e1"
+        ],
+        "amount": 347780,
+        "gross": 348000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "u3"
+      ],
+      "total": 120000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "u3"
+        ],
+        "amount": 119780,
+        "gross": 120000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 468.000 sats. Gastable en varias transacciones: 468.000 sats.
+Máximo sin bloqueo: 347.780 sats con e1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 468,000 sats. Spendable in several transactions: 468,000 sats.
+Most without a block: 347,780 sats with e1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 468000,
+  "spendable": 468000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  120.000 sats  Carla  (R1) u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  t2:0  348.000 sats  Ana, Bea, revelación leak  (-) e1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  120,000 sats  Carla  (R1) u3 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  t2:0  348,000 sats  Ana, Bea, revelación leak  (-) e1 is the only coin of its group that needs the round: it waits until another one comes, to share a round and its leftover (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "e1"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "u3",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "e1",
+      "txid": "t2",
+      "n": 0,
+      "rule": "wait",
+      "hard": false,
+      "reason": "e1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "t2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E35.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 348.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: e1.
+  En una transacción, sin bloqueo: 347.780 sats con 1 moneda (e1).
+Bolsillo 2 (sin rastro): 120.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: u3.
+  En una transacción, sin bloqueo: 119.780 sats con 1 moneda (u3).
+
+$ tgc pockets tests/scenarios/E35.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 348,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: e1.
+  In one transaction, without a block: 347,780 sats with 1 coin (e1).
+Pocket 2 (untraced): 120,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: u3.
+  In one transaction, without a block: 119,780 sats with 1 coin (u3).
+
+$ tgc pockets tests/scenarios/E35.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "e1"
+      ],
+      "total": 348000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "e1"
+        ],
+        "amount": 347780,
+        "gross": 348000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "u3"
+      ],
+      "total": 120000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "u3"
+        ],
+        "amount": 119780,
+        "gross": 120000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 468.000 sats. Gastable en varias transacciones: 468.000 sats.
+Máximo sin bloqueo: 347.780 sats con e1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 468,000 sats. Spendable in several transactions: 468,000 sats.
+Most without a block: 347,780 sats with e1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 468000,
+  "spendable": 468000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  120.000 sats  Carla  (R1) u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: e1.
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  120,000 sats  Carla  (R1) u3 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: e1.
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "e1"
+  ],
+  "keep_soft": [
+    "e1"
+  ],
+  "excluded": [
+    {
+      "coin": "u3",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E35.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 348.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: e1.
+  En una transacción, sin bloqueo: 347.780 sats con 1 moneda (e1).
+Bolsillo 2 (sin rastro): 120.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: u3.
+  En una transacción, sin bloqueo: 119.780 sats con 1 moneda (u3).
+
+$ tgc pockets tests/scenarios/E35.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 348,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: e1.
+  In one transaction, without a block: 347,780 sats with 1 coin (e1).
+Pocket 2 (untraced): 120,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: u3.
+  In one transaction, without a block: 119,780 sats with 1 coin (u3).
+
+$ tgc pockets tests/scenarios/E35.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "e1"
+      ],
+      "total": 348000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "e1"
+        ],
+        "amount": 347780,
+        "gross": 348000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "u3"
+      ],
+      "total": 120000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "u3"
+        ],
+        "amount": 119780,
+        "gross": 120000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 468.000 sats. Gastable en varias transacciones: 468.000 sats.
+Máximo sin bloqueo: 347.780 sats con e1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 468,000 sats. Spendable in several transactions: 468,000 sats.
+Most without a block: 347,780 sats with e1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E35.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "e1"
+    ],
+    "amount": 347780,
+    "gross": 348000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 468000,
+  "spendable": 468000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  120.000 sats  Carla  (R1) u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: e1.
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  120,000 sats  Carla  (R1) u3 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: e1.
+
+$ tgc exclusions tests/scenarios/E35.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "e1"
+  ],
+  "keep_soft": [
+    "e1"
+  ],
+  "excluded": [
+    {
+      "coin": "u3",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions tests/scenarios/E35.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  120.000 sats  Carla  (R1) u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: e1.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d3",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E35.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  120,000 sats  Carla  (R1) u3 belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: e1.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d3",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E35.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "e1"
+  ],
+  "keep_soft": [
+    "e1"
+  ],
+  "excluded": [
+    {
+      "coin": "u3",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "u3 es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E35.yaml --amount 46800 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 46.800 sats: hasta 347.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 46.800 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  u3: 120.000 sats; minería 244, servicio 599; vuelven unos 119.157
+Se envían 120.000 sats, el corte cuesta unos 843 (0,7 %) y vuelven unos 119.157. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E35.yaml --amount 46800 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 46,800 sats: up to 347,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 46,800 sats without merging groups or sisters, cut 1 coin with fedimint:
+  u3: 120,000 sats; mining 244, service 599; about 119,157 come back
+120,000 sats go out, the cut costs about 843 (0.7 %) and about 119,157 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E35.yaml --amount 46800 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 0,
+    "coins": [
+      "u3"
+    ],
+    "legs": [
+      {
+        "coin": "u3",
+        "amount": 120000,
+        "mining": 244,
+        "service": 599,
+        "back": 119157
+      }
+    ],
+    "sent": 120000,
+    "cost": 843,
+    "back": 119157,
+    "target": 47082,
+    "verdict": "permit"
+  },
+  "alternatives": [
+    {
+      "kind": "fedimint",
+      "group": 2,
+      "coins": [
+        "e1"
+      ],
+      "legs": [
+        {
+          "coin": "e1",
+          "amount": 348000,
+          "mining": 244,
+          "service": 1739,
+          "back": 346017
+        }
+      ],
+      "sent": 348000,
+      "cost": 1983,
+      "back": 346017,
+      "target": 47082,
+      "verdict": "permit"
+    }
+  ],
+  "families": []
+}
+
+$ tgc cut plan tests/scenarios/E35.yaml --amount 234000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 234.000 sats: hasta 347.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 234.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  e1: 348.000 sats; minería 244, servicio 1.739; vuelven unos 346.017
+Se envían 348.000 sats, el corte cuesta unos 1.983 (0,6 %) y vuelven unos 346.017. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E35.yaml --amount 234000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 234,000 sats: up to 347,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 234,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  e1: 348,000 sats; mining 244, service 1,739; about 346,017 come back
+348,000 sats go out, the cut costs about 1,983 (0.6 %) and about 346,017 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E35.yaml --amount 234000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "e1"
+    ],
+    "legs": [
+      {
+        "coin": "e1",
+        "amount": 348000,
+        "mining": 244,
+        "service": 1739,
+        "back": 346017
+      }
+    ],
+    "sent": 348000,
+    "cost": 1983,
+    "back": 346017,
+    "target": 234282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc genome tests/scenarios/E35.yaml u3 --lang es
+exit 0
+--- stdout
+Moneda u3
+Fundadores: Carla (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 1, destinatario 1, filtración 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E35.yaml u3 --lang en
+exit 0
+--- stdout
+Coin u3
+Founders: Carla (F2F-anon)
+Group: untraced
+Possible origins: chain 1, recipient 1, leak 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E35.yaml u3 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "u3",
+  "founders": [
+    "F3"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0,
+    "leak": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E35.yaml e1 --lang es
+exit 0
+--- stdout
+Moneda e1
+Fundadores: Ana (F2F-anon), Bea (F2F-anon)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1, filtración 1
+Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E35.yaml e1 --lang en
+exit 0
+--- stdout
+Coin e1
+Founders: Ana (F2F-anon), Bea (F2F-anon)
+Group: identified
+Possible origins: chain 1, recipient 1, leak 1
+Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E35.yaml e1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "e1",
+  "founders": [
+    "F1",
+    "F2",
+    "rev:leak"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0,
+    "leak": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": -2.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E35.yaml u1 --lang es
+exit 0
+--- stdout
+Moneda u1
+Fundadores: Ana (F2F-anon)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1, filtración 1
+Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E35.yaml u1 --lang en
+exit 0
+--- stdout
+Coin u1
+Founders: Ana (F2F-anon)
+Group: identified
+Possible origins: chain 1, recipient 1, leak 1
+Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E35.yaml u1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "u1",
+  "founders": [
+    "F1",
+    "rev:leak"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0,
+    "leak": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": -1.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "e1"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0,
+    "leak": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "e1"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0,
+    "leak": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile strict --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile strict --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "e1"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0,
+    "leak": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile economy --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 10,00 bits (5.000 sats). Cadena 0,00, destinatario 0,00, filtración 10,00.
+- Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).
+- Une tus monedas de 3 orígenes: Ana, Carla y Bea. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+- Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile economy --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 10.00 bits (5,000 sats). Chain 0.00, recipient 0.00, leak 10.00.
+- It merges coins of different traceability groups (untraced and identified).
+- It links your coins from 3 origins: Ana, Carla and Bea. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+- Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile economy --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "e1",
+    "u3"
+  ],
+  "profile": "economy",
+  "verdict": "block",
+  "rules": [
+    "R1",
+    "R5"
+  ],
+  "bits": 10.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0,
+    "leak": 10.0
+  },
+  "sats": 5000.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).",
+    "Une tus monedas de 3 orígenes: Ana, Carla y Bea. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+    "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "F1",
+            "F2",
+            "rev:leak"
+          ],
+          "0": [
+            "F3"
+          ]
+        }
+      }
+    },
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "F1",
+            "F3"
+          ],
+          [
+            "F2",
+            "F3"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 10,00 bits (20.000 sats). Cadena 0,00, destinatario 0,00, filtración 10,00.
+- Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).
+- Une tus monedas de 3 orígenes: Ana, Carla y Bea. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+- Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 10.00 bits (20,000 sats). Chain 0.00, recipient 0.00, leak 10.00.
+- It merges coins of different traceability groups (untraced and identified).
+- It links your coins from 3 origins: Ana, Carla and Bea. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+- Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "e1",
+    "u3"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R1",
+    "R5"
+  ],
+  "bits": 10.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0,
+    "leak": 10.0
+  },
+  "sats": 20000.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).",
+    "Une tus monedas de 3 orígenes: Ana, Carla y Bea. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+    "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "F1",
+            "F2",
+            "rev:leak"
+          ],
+          "0": [
+            "F3"
+          ]
+        }
+      }
+    },
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "F1",
+            "F3"
+          ],
+          [
+            "F2",
+            "F3"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 20,00 bits (400.000 sats). Cadena 10,00, destinatario 10,00, filtración 20,00.
+- Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).
+- Une por primera vez tus monedas de 3 orígenes: Ana, Carla y Bea.
+- Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 20.00 bits (400,000 sats). Chain 10.00, recipient 10.00, leak 20.00.
+- It merges coins of different traceability groups (untraced and identified).
+- It links your coins from 3 origins: Ana, Carla and Bea for the first time.
+- Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+
+$ tgc eval tests/scenarios/E35.yaml --coins e1,u3 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "e1",
+    "u3"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R1",
+    "R5"
+  ],
+  "bits": 20.0,
+  "bits_per_observer": {
+    "chain": 10.0,
+    "recipient": 10.0,
+    "leak": 20.0
+  },
+  "sats": 400000.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (sin rastro y identificado).",
+    "Une por primera vez tus monedas de 3 orígenes: Ana, Carla y Bea.",
+    "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "F1",
+            "F2",
+            "rev:leak"
+          ],
+          "0": [
+            "F3"
+          ]
+        }
+      }
+    },
+    {
+      "rule": "R5",
+      "verdict": "strong_warning",
+      "data": {
+        "pairs": [
+          [
+            "F1",
+            "F3"
+          ],
+          [
+            "F2",
+            "F3"
+          ]
+        ]
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

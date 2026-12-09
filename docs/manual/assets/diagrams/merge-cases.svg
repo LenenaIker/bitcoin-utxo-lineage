@@ -1,0 +1,49 @@
+<svg class="tgc-diagram" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mc-t">
+  <title id="mc-t">Three merges that undo mixing. a: a coinjoin output spent with the toxic change of the same round, which undoes the round. b: two equal outputs of the same round, which then hide only among the few participants who could own both. c: two coins that came from the same coin through different rounds, which cancels the rounds below the common ancestor.</title>
+  <defs><marker id="mc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <text x="120" y="20" text-anchor="middle" class="d-title">a) With its toxic change</text>
+  <circle class="d-coin d-you" cx="35" cy="90" r="16"/>
+  <path class="d-line" d="M51,90 L83,90" marker-end="url(#mc-a)"/>
+  <rect class="d-tx" x="85" y="50" width="60" height="80" rx="6"/>
+  <text x="115" y="94" text-anchor="middle" class="d-small">round</text>
+  <path class="d-line d-blind" d="M145,70 L182,62" marker-end="url(#mc-a)"/>
+  <path class="d-line" d="M145,110 L184,118" marker-end="url(#mc-a)"/>
+  <circle class="d-coin d-you" cx="200" cy="60" r="15"/><text x="200" y="64" text-anchor="middle" class="d-small">m</text>
+  <circle class="d-coin d-you" cx="200" cy="120" r="13"/><text x="200" y="124" text-anchor="middle" class="d-small">c</text>
+  <rect class="d-bad" x="178" y="38" width="44" height="104" rx="18"/>
+  <text x="120" y="175" text-anchor="middle" class="d-bad-text">The round gives nothing</text>
+  <text x="120" y="195" text-anchor="middle" class="d-small">c is tied to your input for certain;</text>
+  <text x="120" y="209" text-anchor="middle" class="d-small">spent with it, m is too. The same goes</text>
+  <text x="120" y="223" text-anchor="middle" class="d-small">for a coin from before the mix. (R2)</text>
+  <text x="360" y="20" text-anchor="middle" class="d-title">b) Two sisters</text>
+  <circle class="d-coin d-you" cx="275" cy="90" r="16"/>
+  <path class="d-line" d="M291,90 L323,90" marker-end="url(#mc-a)"/>
+  <rect class="d-tx" x="325" y="50" width="60" height="80" rx="6"/>
+  <text x="355" y="94" text-anchor="middle" class="d-small">round</text>
+  <path class="d-line d-blind" d="M385,70 L422,62" marker-end="url(#mc-a)"/>
+  <path class="d-line d-blind" d="M385,110 L422,118" marker-end="url(#mc-a)"/>
+  <circle class="d-coin d-you" cx="440" cy="60" r="15"/><text x="440" y="64" text-anchor="middle" class="d-small">m1</text>
+  <circle class="d-coin d-you" cx="440" cy="120" r="15"/><text x="440" y="124" text-anchor="middle" class="d-small">m2</text>
+  <rect class="d-bad" x="418" y="38" width="44" height="104" rx="18"/>
+  <text x="360" y="175" text-anchor="middle" class="d-warn-text">Far fewer possible owners</text>
+  <text x="360" y="195" text-anchor="middle" class="d-small">Now they hide only among the</text>
+  <text x="360" y="209" text-anchor="middle" class="d-small">participants who could have got</text>
+  <text x="360" y="223" text-anchor="middle" class="d-small">both outputs. (R4)</text>
+  <text x="600" y="20" text-anchor="middle" class="d-title">c) Cousins</text>
+  <circle class="d-coin d-you" cx="500" cy="90" r="15"/><text x="500" y="94" text-anchor="middle" class="d-small">x</text>
+  <path class="d-line" d="M512,81 L539,62" marker-end="url(#mc-a)"/>
+  <path class="d-line" d="M512,99 L539,118" marker-end="url(#mc-a)"/>
+  <rect class="d-tx" x="541" y="40" width="66" height="40" rx="6"/><text x="574" y="64" text-anchor="middle" class="d-small">round 1</text>
+  <rect class="d-tx" x="541" y="100" width="66" height="40" rx="6"/><text x="574" y="124" text-anchor="middle" class="d-small">round 2</text>
+  <path class="d-line d-blind" d="M607,60 L662,60" marker-end="url(#mc-a)"/>
+  <path class="d-line d-blind" d="M607,120 L662,120" marker-end="url(#mc-a)"/>
+  <circle class="d-coin d-you" cx="680" cy="60" r="15"/><text x="680" y="64" text-anchor="middle" class="d-small">m1</text>
+  <circle class="d-coin d-you" cx="680" cy="120" r="15"/><text x="680" y="124" text-anchor="middle" class="d-small">m2</text>
+  <rect class="d-bad" x="658" y="38" width="44" height="104" rx="18"/>
+  <text x="600" y="175" text-anchor="middle" class="d-bad-text">Both rounds cancel</text>
+  <text x="600" y="195" text-anchor="middle" class="d-small">The only owner they can have in</text>
+  <text x="600" y="209" text-anchor="middle" class="d-small">common is whoever owned x, so the</text>
+  <text x="600" y="223" text-anchor="middle" class="d-small">rounds below x are lost. (R8)</text>
+  <rect class="d-bad" x="250" y="246" width="30" height="16" rx="7"/>
+  <text x="290" y="258" class="d-small">spent together in one transaction</text>
+</svg>

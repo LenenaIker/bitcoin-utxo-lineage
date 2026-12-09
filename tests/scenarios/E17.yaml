@@ -1,0 +1,30 @@
+scenario: E17
+title: Dirección reutilizada (R6)
+founders:
+  - {id: F1, class: F2F-anon}
+  - {id: F2, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 300000, founder: F1}]
+  - id: d2
+    type: receive
+    outputs: [{id: u2, amount: 300000, founder: F2}]
+  - id: pay1
+    type: normal
+    inputs: [u1]
+    outputs:
+      - {id: shop1, amount: 100000, own: false, address: bc1qshop}
+      - {id: ch1, amount: 199000}
+cases:
+  - name: pay-reused-address
+    spend: {coins: [u2], to: bc1qshop}
+    expected:
+      standard: {verdict: strong_warning, rules: [R6]}
+      economy: {verdict: strong_warning, rules: [R6]}
+      strict: {verdict: strong_warning, rules: [R6]}
+  - name: pay-fresh-address
+    spend: {coins: [u2], to: bc1qfresh}
+    expected:
+      standard: {verdict: permit, absent_rules: [R6]}
+      economy: {verdict: permit, absent_rules: [R6]}

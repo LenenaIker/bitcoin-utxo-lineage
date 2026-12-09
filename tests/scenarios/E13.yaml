@@ -1,0 +1,19 @@
+scenario: E13
+title: Dos F2F anónimos distintos
+founders:
+  - {id: FA, class: F2F-anon}
+  - {id: FB, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: a, amount: 300000, founder: FA}]
+  - id: d2
+    type: receive
+    outputs: [{id: b, amount: 300000, founder: FB}]
+cases:
+  - name: same-class
+    spend: {coins: [a, b]}
+    expected:
+      standard: {verdict: info, rules: [R5], bits: 0, sats: 0, explanation: "si uno de esos orígenes habla"}
+      economy: {verdict: info, rules: [R5], bits: 0, sats: 0}
+      strict: {verdict: strong_warning, rules: [R5], bits: 5, sats: 100000}

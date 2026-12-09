@@ -1,0 +1,1179 @@
+$ tgc profile tests/scenarios/E34.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E34.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E34.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E34.yaml --lang es
+exit 0
+--- stdout
+Corte c1 (other): vuelto.
+  salió k1: 149.800 sats en o1 (bloque 200)
+  salió p1: 149.800 sats en o2 (bloque 260)
+  volvió r1: 290.000 sats en back (bloque 2000)
+  El corte c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
+
+$ tgc cut list tests/scenarios/E34.yaml --lang en
+exit 0
+--- stdout
+Cut c1 (other): returned.
+  sent k1: 149,800 sats in o1 (block 200)
+  sent p1: 149,800 sats in o2 (block 260)
+  came back r1: 290,000 sats in back (block 2000)
+  Cut c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
+
+$ tgc cut list tests/scenarios/E34.yaml --lang es --json
+exit 0
+--- stdout
+[
+  {
+    "id": "c1",
+    "kind": "other",
+    "state": "returned",
+    "quality": "strong",
+    "reasons": [],
+    "wait": 1740,
+    "addresses": [],
+    "to_send": [],
+    "sent": [
+      {
+        "coin": "k1",
+        "tx": "o1",
+        "paid": 149800,
+        "height": 200
+      },
+      {
+        "coin": "p1",
+        "tx": "o2",
+        "paid": 149800,
+        "height": 260
+      }
+    ],
+    "returns": [
+      {
+        "tx": "back",
+        "coins": [
+          "r1"
+        ],
+        "amount": 290000,
+        "height": 2000
+      }
+    ]
+  }
+]
+
+$ tgc pockets tests/scenarios/E34.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 290.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: r1.
+  En una transacción, sin bloqueo: 289.780 sats con 1 moneda (r1).
+Bolsillo 2 (rastro financiero): 80.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: p2.
+  En una transacción, sin bloqueo: 79.780 sats con 1 moneda (p2).
+
+$ tgc pockets tests/scenarios/E34.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 290,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: r1.
+  In one transaction, without a block: 289,780 sats with 1 coin (r1).
+Pocket 2 (financial trail): 80,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: p2.
+  In one transaction, without a block: 79,780 sats with 1 coin (p2).
+
+$ tgc pockets tests/scenarios/E34.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "r1"
+      ],
+      "total": 290000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "r1"
+        ],
+        "amount": 289780,
+        "gross": 290000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "p2"
+      ],
+      "total": 80000,
+      "bits": 0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "p2"
+        ],
+        "amount": 79780,
+        "gross": 80000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 370.000 sats. Gastable en varias transacciones: 370.000 sats.
+Máximo sin bloqueo: 289.780 sats con r1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 370,000 sats. Spendable in several transactions: 370,000 sats.
+Most without a block: 289,780 sats with r1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 370000,
+  "spendable": 370000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  80.000 sats  P2  (R1) p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  back:0  290.000 sats  Kraken, P1  (-) r1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  80,000 sats  P2  (R1) p2 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  back:0  290,000 sats  Kraken, P1  (-) r1 is the only coin of its group that needs the round: it waits until another one comes, to share a round and its leftover (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "r1"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "p2",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    },
+    {
+      "coin": "r1",
+      "txid": "back",
+      "n": 0,
+      "rule": "wait",
+      "hard": false,
+      "reason": "r1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "back",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E34.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 290.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: r1.
+  En una transacción, sin bloqueo: 289.780 sats con 1 moneda (r1).
+Bolsillo 2 (rastro financiero): 80.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: p2.
+  En una transacción, sin bloqueo: 79.780 sats con 1 moneda (p2).
+
+$ tgc pockets tests/scenarios/E34.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 290,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: r1.
+  In one transaction, without a block: 289,780 sats with 1 coin (r1).
+Pocket 2 (financial trail): 80,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: p2.
+  In one transaction, without a block: 79,780 sats with 1 coin (p2).
+
+$ tgc pockets tests/scenarios/E34.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "r1"
+      ],
+      "total": 290000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "r1"
+        ],
+        "amount": 289780,
+        "gross": 290000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "p2"
+      ],
+      "total": 80000,
+      "bits": 0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "p2"
+        ],
+        "amount": 79780,
+        "gross": 80000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 370.000 sats. Gastable en varias transacciones: 370.000 sats.
+Máximo sin bloqueo: 289.780 sats con r1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 370,000 sats. Spendable in several transactions: 370,000 sats.
+Most without a block: 289,780 sats with r1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 370000,
+  "spendable": 370000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  80.000 sats  P2  (R1) p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: r1.
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  80,000 sats  P2  (R1) p2 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+These can go in together: r1.
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "r1"
+  ],
+  "keep_soft": [
+    "r1"
+  ],
+  "excluded": [
+    {
+      "coin": "p2",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E34.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 290.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: r1.
+  En una transacción, sin bloqueo: 289.780 sats con 1 moneda (r1).
+Bolsillo 2 (rastro financiero): 80.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: p2.
+  En una transacción, sin bloqueo: 79.780 sats con 1 moneda (p2).
+
+$ tgc pockets tests/scenarios/E34.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 290,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: r1.
+  In one transaction, without a block: 289,780 sats with 1 coin (r1).
+Pocket 2 (financial trail): 80,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: p2.
+  In one transaction, without a block: 79,780 sats with 1 coin (p2).
+
+$ tgc pockets tests/scenarios/E34.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "r1"
+      ],
+      "total": 290000,
+      "bits": 0,
+      "groups": [
+        "2"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "r1"
+        ],
+        "amount": 289780,
+        "gross": 290000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    },
+    {
+      "coins": [
+        "p2"
+      ],
+      "total": 80000,
+      "bits": 0,
+      "groups": [
+        "1"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "p2"
+        ],
+        "amount": 79780,
+        "gross": 80000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 370.000 sats. Gastable en varias transacciones: 370.000 sats.
+Máximo sin bloqueo: 289.780 sats con r1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 370,000 sats. Spendable in several transactions: 370,000 sats.
+Most without a block: 289,780 sats with r1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E34.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "r1"
+    ],
+    "amount": 289780,
+    "gross": 290000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 370000,
+  "spendable": 370000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  80.000 sats  P2  (R1) p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: r1.
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  80,000 sats  P2  (R1) p2 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+These can go in together: r1.
+
+$ tgc exclusions tests/scenarios/E34.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "r1"
+  ],
+  "keep_soft": [
+    "r1"
+  ],
+  "excluded": [
+    {
+      "coin": "p2",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions tests/scenarios/E34.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  d3:0  80.000 sats  P2  (R1) p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: r1.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d3",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E34.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  d3:0  80,000 sats  P2  (R1) p2 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
+These can go in together: r1.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["d3",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E34.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "r1"
+  ],
+  "keep_soft": [
+    "r1"
+  ],
+  "excluded": [
+    {
+      "coin": "p2",
+      "txid": "d3",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "p2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "d3",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E34.yaml --amount 37000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 37.000 sats: hasta 289.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 37.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  p2: 80.000 sats; minería 244, servicio 399; vuelven unos 79.357
+Se envían 80.000 sats, el corte cuesta unos 643 (0,8 %) y vuelven unos 79.357. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E34.yaml --amount 37000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 37,000 sats: up to 289,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 37,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  p2: 80,000 sats; mining 244, service 399; about 79,357 come back
+80,000 sats go out, the cut costs about 643 (0.8 %) and about 79,357 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E34.yaml --amount 37000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 1,
+    "coins": [
+      "p2"
+    ],
+    "legs": [
+      {
+        "coin": "p2",
+        "amount": 80000,
+        "mining": 244,
+        "service": 399,
+        "back": 79357
+      }
+    ],
+    "sent": 80000,
+    "cost": 643,
+    "back": 79357,
+    "target": 37282,
+    "verdict": "permit"
+  },
+  "alternatives": [
+    {
+      "kind": "fedimint",
+      "group": 2,
+      "coins": [
+        "r1"
+      ],
+      "legs": [
+        {
+          "coin": "r1",
+          "amount": 290000,
+          "mining": 244,
+          "service": 1449,
+          "back": 288307
+        }
+      ],
+      "sent": 290000,
+      "cost": 1693,
+      "back": 288307,
+      "target": 37282,
+      "verdict": "permit"
+    }
+  ],
+  "families": []
+}
+
+$ tgc cut plan tests/scenarios/E34.yaml --amount 185000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 185.000 sats: hasta 289.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 185.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  r1: 290.000 sats; minería 244, servicio 1.449; vuelven unos 288.307
+Se envían 290.000 sats, el corte cuesta unos 1.693 (0,6 %) y vuelven unos 288.307. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+
+$ tgc cut plan tests/scenarios/E34.yaml --amount 185000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 185,000 sats: up to 289,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 185,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  r1: 290,000 sats; mining 244, service 1,449; about 288,307 come back
+290,000 sats go out, the cut costs about 1,693 (0.6 %) and about 288,307 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+
+$ tgc cut plan tests/scenarios/E34.yaml --amount 185000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "r1"
+    ],
+    "legs": [
+      {
+        "coin": "r1",
+        "amount": 290000,
+        "mining": 244,
+        "service": 1449,
+        "back": 288307
+      }
+    ],
+    "sent": 290000,
+    "cost": 1693,
+    "back": 288307,
+    "target": 185282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": []
+}
+
+$ tgc genome tests/scenarios/E34.yaml p2 --lang es
+exit 0
+--- stdout
+Moneda p2
+Fundadores: P2 (P2P-trace)
+Grupo: rastro financiero
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E34.yaml p2 --lang en
+exit 0
+--- stdout
+Coin p2
+Founders: P2 (P2P-trace)
+Group: financial trail
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E34.yaml p2 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "p2",
+  "founders": [
+    "P2"
+  ],
+  "group": "financial_trail",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E34.yaml r1 --lang es
+exit 0
+--- stdout
+Moneda r1
+Fundadores: Kraken (KYC), P1 (P2P-trace)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E34.yaml r1 --lang en
+exit 0
+--- stdout
+Coin r1
+Founders: Kraken (KYC), P1 (P2P-trace)
+Group: identified
+Possible origins: chain 1, recipient 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E34.yaml r1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "r1",
+  "founders": [
+    "K1",
+    "P1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": -1.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1 --profile standard --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1 --profile standard --lang en
+exit 0
+--- stdout
+Verdict: Permit
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "r1"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0,
+  "bits_per_observer": {
+    "chain": 0,
+    "recipient": 0
+  },
+  "sats": 0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile economy --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Junta monedas de grupos de trazabilidad distintos (rastro financiero y identificado).
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile economy --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It merges coins of different traceability groups (financial trail and identified).
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile economy --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "r1",
+    "p2"
+  ],
+  "profile": "economy",
+  "verdict": "block",
+  "rules": [
+    "R1"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (rastro financiero y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "K1",
+            "P1"
+          ],
+          "1": [
+            "P2"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Junta monedas de grupos de trazabilidad distintos (rastro financiero y identificado).
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It merges coins of different traceability groups (financial trail and identified).
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "r1",
+    "p2"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R1"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (rastro financiero y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "K1",
+            "P1"
+          ],
+          "1": [
+            "P2"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00.
+- Junta monedas de grupos de trazabilidad distintos (rastro financiero y identificado).
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00.
+- It merges coins of different traceability groups (financial trail and identified).
+
+$ tgc eval tests/scenarios/E34.yaml --coins r1,p2 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "r1",
+    "p2"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R1"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {
+    "chain": 0.0,
+    "recipient": 0.0
+  },
+  "sats": 0.0,
+  "explanations": [
+    "Junta monedas de grupos de trazabilidad distintos (rastro financiero y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "block",
+      "data": {
+        "groups": {
+          "2": [
+            "K1",
+            "P1"
+          ],
+          "1": [
+            "P2"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

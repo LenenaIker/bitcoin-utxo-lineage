@@ -1,0 +1,43 @@
+scenario: E40
+title: Revelación y cortes de rastro
+# u1 and u2 are revealed. u1 goes out to a strong cut (c1) and comes back
+# as r1, without the revelation: the cut breaks the link it is about. u2
+# goes out to a weak cut (c2, back in ten blocks) and r2 keeps it.
+founders:
+  - {id: F1, class: F2F-anon, provider: Ana}
+  - {id: F2, class: F2F-anon, provider: Bea}
+  - {id: F9, class: F2F-anon, provider: Zoe}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 200000, founder: F1}]}
+  - {id: d2, type: receive, height: 101, outputs: [{id: u2, amount: 150000, founder: F2}]}
+  - {id: d9, type: receive, height: 102, outputs: [{id: u9, amount: 120000, founder: F9}]}
+  - {id: o1, type: normal, height: 200, inputs: [u1], outputs: [{id: s1, amount: 199800, own: false}]}
+  - {id: o2, type: normal, height: 200, inputs: [u2], outputs: [{id: s2, amount: 149800, own: false}]}
+  - {id: b2, type: receive, height: 210, outputs: [{id: r2, amount: 140000}]}
+  - {id: b1, type: receive, height: 1500, outputs: [{id: r1, amount: 160000}]}
+cuts:
+  - {id: c1, kind: fedimint, sent: [u1], returns: [r1]}
+  - {id: c2, kind: monero, sent: [u2], returns: [r2]}
+revealed:
+  leak: [u1, u2]
+cases:
+  - name: a-strong-cut-leaves-it-behind
+    genome: {coin: r1}
+    expected:
+      standard: {founders: [F1], group: untraced}
+  - name: a-weak-cut-keeps-it
+    genome: {coin: r2}
+    expected:
+      standard: {founders: [F2, rev:leak], group: identified, anonset: {leak: 1}}
+  - name: the-strong-return-with-cash
+    spend: {coins: [r1, u9]}
+    expected:
+      standard: {verdict: permit}
+      strict: {verdict: permit}
+      economy: {verdict: permit}
+  - name: the-weak-return-with-cash
+    spend: {coins: [r2, u9]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}

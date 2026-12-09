@@ -1,0 +1,20 @@
+scenario: E10
+title: Anonset inflado por sybils
+profiles:
+  custom: {base: standard, sybil_discount: 0.8}
+founders:
+  - {id: F1, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 120000, founder: F1}]
+  # 50 equal outputs, 40 of them from one actor: undetectable by design.
+  - remix: {from: u1, as: m1, rounds: 1, k: 50, foreign_inputs: 49, denomination: 100000}
+cases:
+  - name: sybil-limit
+    genome: {coin: m1}
+    expected:
+      standard: {anonset: {chain: 35.3}, wasabi_anonset: 50}
+      economy: {anonset: {chain: 35.3}, wasabi_anonset: 50.0}
+      strict: {anonset: {chain: 25.5}, wasabi_anonset: 50}
+      custom: {anonset: {chain: 10.8}, wasabi_anonset: 50}

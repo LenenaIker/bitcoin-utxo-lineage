@@ -1,0 +1,18 @@
+scenario: E26
+title: Pareja libre que sigue pagando la pérdida de anonset
+founders:
+  - {id: FA, class: F2F-anon}
+  - {id: FB, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: fad, amount: 120000, founder: FA}]
+  - id: d2
+    type: receive
+    outputs: [{id: fbd, amount: 120000, founder: FB}]
+  - remix: {from: fad, as: ma, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+cases:
+  - name: mixed-with-unmixed
+    spend: {coins: [ma, fbd]}
+    expected:
+      standard: {verdict: warning, rules: [R5], bits: 2.14, sats: 4275, explanation: "pasa de 140 posibles orígenes a 1"}

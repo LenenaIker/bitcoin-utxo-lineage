@@ -1,0 +1,8 @@
+{"type": "xpub", "ref": "xpub661MyMwAqRbcFtXgS5sYJABqqG9YLmC4Q1Rdap9gSE8NqtwybGhePY2gZ29ESFjqJoCu1Rupje8YtGqsefD265TMg7usUDFdp6W1EGMcet8", "label": "Cold wallet"}
+{"type": "tx", "ref": "d1", "label": "Kraken withdrawal tgc:KYC:Kraken", "origin": "wpkh([d34db33f/84'/0'/0'])", "height": 100, "time": "2026-04-01T10:00:00Z"}
+{"type": "output", "ref": "d1:1", "label": "Rent money", "spendable": true}
+{"type": "output", "ref": "d2:0", "label": "Bisq trade tgc:P2P-trace:Bisq", "spendable": true}
+{"type": "addr", "ref": "bc1q34aq5drpuwy3wgl9lhup9892qp6svr8ldzyy7c", "label": "Café", "keypath": "/0/3"}
+{"type": "output", "ref": "d3:0", "label": "From a friend", "spendable": false}
+{"type": "output", "ref": "cj1:0", "label": "Mixed tgc:F2F-anon"}
+{"type": "silentpayment", "ref": "sp1qq", "label": "Unknown to the BIP", "extra": {"a": [1, 2]}}

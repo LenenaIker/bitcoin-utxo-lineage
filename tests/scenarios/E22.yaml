@@ -1,0 +1,30 @@
+scenario: E22
+title: Ahorro, madurez antes que en Por defecto
+founders:
+  - {id: F1, class: F2F-anon}
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: f1d, amount: 120000, founder: F1}]
+  - id: d2
+    type: receive
+    outputs: [{id: k1d, amount: 120000, founder: K1}]
+  - remix: {from: f1d, as: m1, rounds: 1, k: 10, foreign_inputs: 9, denomination: 100000}
+  - remix: {from: k1d, as: tiny, rounds: 1, k: 5, foreign_inputs: 4, denomination: 100000}
+cases:
+  - name: one-round-k10
+    spend: {coins: [m1]}
+    expected:
+      strict: {verdict: block, rules: [R3]}
+      standard: {verdict: block, rules: [R3]}
+      economy: {verdict: permit, absent_rules: [R3]}
+  - name: one-round-k10-progress
+    genome: {coin: m1}
+    expected:
+      standard: {anonset: {chain: 7.3}, rounds_left: 3}
+      economy: {anonset: {chain: 7.3}, rounds_left: 0}
+  - name: one-round-k5-still-immature
+    spend: {coins: [tiny]}
+    expected:
+      economy: {verdict: block, rules: [R3]}

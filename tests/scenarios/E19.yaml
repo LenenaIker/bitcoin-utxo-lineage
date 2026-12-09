@@ -1,0 +1,28 @@
+scenario: E19
+title: Mezclada junto a una moneda del mismo cluster que su entrada
+founders:
+  - {id: F1, class: F2F-anon}
+  - {id: F2, class: F2F-anon}
+transactions:
+  # u1 and u2 share an address, so they are in the same transparent cluster.
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 150000, founder: F1, address: bc1qshared}]
+  - id: d2
+    type: receive
+    outputs: [{id: u2, amount: 150000, founder: F2, address: bc1qshared}]
+  - id: cj1
+    type: coinjoin
+    k: {100000: 100}
+    foreign_inputs: 99
+    inputs: [u1]
+    outputs:
+      - {id: m1, amount: 100000}
+      - {id: c1, amount: 49000}
+cases:
+  - name: mixed-with-cluster-sibling
+    spend: {coins: [m1, u2]}
+    expected:
+      standard: {verdict: block, rules: [R2]}
+      economy: {verdict: block, rules: [R2]}
+      strict: {verdict: block, rules: [R2]}

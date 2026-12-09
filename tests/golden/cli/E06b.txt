@@ -1,0 +1,1249 @@
+$ tgc profile tests/scenarios/E06b.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E06b.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E06b.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E06b.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E06b.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E06b.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (sin rastro): 100.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: mb.
+  En una transacción, sin bloqueo: 99.780 sats con 1 moneda (mb).
+Aparte: ch1 (R0, R7), no se puede gastar ni sola.
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (untraced): 100,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: mb.
+  In one transaction, without a block: 99,780 sats with 1 coin (mb).
+Apart: ch1 (R0, R7), it cannot be spent even alone.
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "mb"
+      ],
+      "total": 100000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "mb"
+        ],
+        "amount": 99780,
+        "gross": 100000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "ch1",
+      "rules": [
+        "R0",
+        "R7"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 139.000 sats. Gastable en varias transacciones: 100.000 sats.
+Máximo sin bloqueo: 99.780 sats con mb (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 139,000 sats. Spendable in several transactions: 100,000 sats.
+Most without a block: 99,780 sats with mb (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 139000,
+  "spendable": 100000,
+  "excluded": {
+    "ch1": [
+      "R0",
+      "R7"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  pay1:1  39.000 sats  FA  (R0) ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste.
+Mejor excluirlas también (recomendado):
+  mb-cj2:0  100.000 sats  FB  (-) mb ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  pay1:1  39,000 sats  FA  (R0) ch1 is the change of an undeclared payment (pay1): exclude it until you say whom you paid.
+Better exclude these too (advised):
+  mb-cj2:0  100,000 sats  FB  (-) mb is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "mb"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "mb",
+      "txid": "mb-cj2",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "mb ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "ch1",
+      "txid": "pay1",
+      "n": 1,
+      "rule": "R0",
+      "hard": true,
+      "reason": "ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "pay1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "mb-cj2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (sin rastro): 100.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: mb.
+  En una transacción, sin bloqueo: 99.780 sats con 1 moneda (mb).
+Aparte: ch1 (R0, R7), no se puede gastar ni sola.
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (untraced): 100,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: mb.
+  In one transaction, without a block: 99,780 sats with 1 coin (mb).
+Apart: ch1 (R0, R7), it cannot be spent even alone.
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "mb"
+      ],
+      "total": 100000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "mb"
+        ],
+        "amount": 99780,
+        "gross": 100000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "ch1",
+      "rules": [
+        "R0",
+        "R7"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 139.000 sats. Gastable en varias transacciones: 100.000 sats.
+Máximo sin bloqueo: 99.780 sats con mb (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 139,000 sats. Spendable in several transactions: 100,000 sats.
+Most without a block: 99,780 sats with mb (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 139000,
+  "spendable": 100000,
+  "excluded": {
+    "ch1": [
+      "R0",
+      "R7"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  pay1:1  39.000 sats  FA  (R0) ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste.
+Mejor excluirlas también (recomendado):
+  mb-cj2:0  100.000 sats  FB  (-) mb ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  pay1:1  39,000 sats  FA  (R0) ch1 is the change of an undeclared payment (pay1): exclude it until you say whom you paid.
+Better exclude these too (advised):
+  mb-cj2:0  100,000 sats  FB  (-) mb is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "mb"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "mb",
+      "txid": "mb-cj2",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "mb ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "ch1",
+      "txid": "pay1",
+      "n": 1,
+      "rule": "R0",
+      "hard": true,
+      "reason": "ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "pay1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "mb-cj2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile strict --lang es
+exit 0
+--- stdout
+Bolsillo 1 (sin rastro): 100.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: mb.
+  En una transacción, sin bloqueo: 99.780 sats con 1 moneda (mb).
+Aparte: ch1 (R0, R7), no se puede gastar ni sola.
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile strict --lang en
+exit 0
+--- stdout
+Pocket 1 (untraced): 100,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: mb.
+  In one transaction, without a block: 99,780 sats with 1 coin (mb).
+Apart: ch1 (R0, R7), it cannot be spent even alone.
+
+$ tgc pockets tests/scenarios/E06b.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "mb"
+      ],
+      "total": 100000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "mb"
+        ],
+        "amount": 99780,
+        "gross": 100000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": [
+    {
+      "coin": "ch1",
+      "rules": [
+        "R0",
+        "R7"
+      ],
+      "rounds_left": null,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile strict --lang es
+exit 0
+--- stdout
+Saldo total: 139.000 sats. Gastable en varias transacciones: 100.000 sats.
+Máximo sin bloqueo: 99.780 sats con mb (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile strict --lang en
+exit 0
+--- stdout
+Total balance: 139,000 sats. Spendable in several transactions: 100,000 sats.
+Most without a block: 99,780 sats with mb (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E06b.yaml --feerate 2 --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "no_block": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_serious": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "mb"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 139000,
+  "spendable": 100000,
+  "excluded": {
+    "ch1": [
+      "R0",
+      "R7"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  pay1:1  39.000 sats  FA  (R0) ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste.
+Pueden entrar juntas: mb.
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  pay1:1  39,000 sats  FA  (R0) ch1 is the change of an undeclared payment (pay1): exclude it until you say whom you paid.
+These can go in together: mb.
+
+$ tgc exclusions tests/scenarios/E06b.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "mb"
+  ],
+  "keep_soft": [
+    "mb"
+  ],
+  "excluded": [
+    {
+      "coin": "ch1",
+      "txid": "pay1",
+      "n": 1,
+      "rule": "R0",
+      "hard": true,
+      "reason": "ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "pay1",
+        1,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions tests/scenarios/E06b.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo sin rastro: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  pay1:1  39.000 sats  FA  (R0) ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste.
+Mejor excluirlas también (recomendado):
+  mb-cj2:0  100.000 sats  FB  (-) mb ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["pay1",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["mb-cj2",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E06b.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the untraced group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  pay1:1  39,000 sats  FA  (R0) ch1 is the change of an undeclared payment (pay1): exclude it until you say whom you paid.
+Better exclude these too (advised):
+  mb-cj2:0  100,000 sats  FB  (-) mb is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["pay1",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["mb-cj2",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E06b.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "untraced",
+  "chosen": false,
+  "keep": [
+    "mb"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "mb",
+      "txid": "mb-cj2",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "mb ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "ch1",
+      "txid": "pay1",
+      "n": 1,
+      "rule": "R0",
+      "hard": true,
+      "reason": "ch1 es el cambio de un pago sin declarar (pay1): exclúyela hasta decir a quién pagaste."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "pay1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "mb-cj2",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 13.900 sats: hasta 99.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 13.900 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  mb: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  mb-cj1: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
+  mb-cj2: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
+  ma-cj1: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
+  ma-cj2: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 13,900 sats: up to 99,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 13,900 sats without merging groups or sisters, cut 1 coin with fedimint:
+  mb: 100,000 sats; mining 244, service 499; about 99,257 come back
+100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  mb-cj1: 1 coin, 100,000 sats (71.9 % of what you have)
+  mb-cj2: 1 coin, 100,000 sats (71.9 % of what you have)
+  ma-cj1: 1 coin, 39,000 sats (28.1 % of what you have)
+  ma-cj2: 1 coin, 39,000 sats (28.1 % of what you have)
+
+$ tgc cut plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 0,
+    "coins": [
+      "mb"
+    ],
+    "legs": [
+      {
+        "coin": "mb",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 100000,
+    "cost": 743,
+    "back": 99257,
+    "target": 14182,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "mb-cj1",
+      "coins": [
+        "mb"
+      ],
+      "value": 100000,
+      "share": 0.7194244604316546
+    },
+    {
+      "round": "mb-cj2",
+      "coins": [
+        "mb"
+      ],
+      "value": 100000,
+      "share": 0.7194244604316546
+    },
+    {
+      "round": "ma-cj1",
+      "coins": [
+        "ch1"
+      ],
+      "value": 39000,
+      "share": 0.2805755395683453
+    },
+    {
+      "round": "ma-cj2",
+      "coins": [
+        "ch1"
+      ],
+      "value": 39000,
+      "share": 0.2805755395683453
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 69.500 sats: hasta 99.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 69.500 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  mb: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  mb-cj1: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
+  mb-cj2: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
+  ma-cj1: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
+  ma-cj2: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 69,500 sats: up to 99,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 69,500 sats without merging groups or sisters, cut 1 coin with fedimint:
+  mb: 100,000 sats; mining 244, service 499; about 99,257 come back
+100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  mb-cj1: 1 coin, 100,000 sats (71.9 % of what you have)
+  mb-cj2: 1 coin, 100,000 sats (71.9 % of what you have)
+  ma-cj1: 1 coin, 39,000 sats (28.1 % of what you have)
+  ma-cj2: 1 coin, 39,000 sats (28.1 % of what you have)
+
+$ tgc cut plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 0,
+    "coins": [
+      "mb"
+    ],
+    "legs": [
+      {
+        "coin": "mb",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 100000,
+    "cost": 743,
+    "back": 99257,
+    "target": 69782,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "mb-cj1",
+      "coins": [
+        "mb"
+      ],
+      "value": 100000,
+      "share": 0.7194244604316546
+    },
+    {
+      "round": "mb-cj2",
+      "coins": [
+        "mb"
+      ],
+      "value": 100000,
+      "share": 0.7194244604316546
+    },
+    {
+      "round": "ma-cj1",
+      "coins": [
+        "ch1"
+      ],
+      "value": 39000,
+      "share": 0.2805755395683453
+    },
+    {
+      "round": "ma-cj2",
+      "coins": [
+        "ch1"
+      ],
+      "value": 39000,
+      "share": 0.2805755395683453
+    }
+  ]
+}
+
+$ tgc genome tests/scenarios/E06b.yaml mb --lang es
+exit 0
+--- stdout
+Moneda mb
+Fundadores: FB (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 140, destinatario 140
+Saltos ciegos: 2
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E06b.yaml mb --lang en
+exit 0
+--- stdout
+Coin mb
+Founders: FB (F2F-anon)
+Group: untraced
+Possible origins: chain 140, recipient 140
+Blind hops: 2
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E06b.yaml mb --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "mb",
+  "founders": [
+    "FB"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 139.6,
+    "recipient": 139.6
+  },
+  "blind_hops": 2,
+  "toxic": false,
+  "diversity": 0.9999486867923909,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E06b.yaml ch1 --lang es
+exit 0
+--- stdout
+Moneda ch1
+Fundadores: FA (F2F-anon)
+Fundadores: sin etiquetar
+Posibles orígenes: cadena 140, destinatario 1
+Saltos ciegos: 2
+
+$ tgc genome tests/scenarios/E06b.yaml ch1 --lang en
+exit 0
+--- stdout
+Coin ch1
+Founders: FA (F2F-anon)
+Founders: unlabelled
+Possible origins: chain 140, recipient 1
+Blind hops: 2
+
+$ tgc genome tests/scenarios/E06b.yaml ch1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "ch1",
+  "founders": [
+    "FA"
+  ],
+  "group": null,
+  "anonset": {
+    "chain": 139.6,
+    "recipient": 1.0
+  },
+  "blind_hops": 2,
+  "toxic": false,
+  "diversity": 0.9999486867923909,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile economy --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 2,14 bits (1.069 sats). Cadena 0,60, destinatario 2,14.
+- ch1 es el cambio de un pago sin declarar (pay1): di a quién pagaste antes de gastarla.
+- ch1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.
+- Une tus monedas de FA y FB. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+- Anula la mezcla de tu moneda de FB: pasa de 140 posibles orígenes a 1.
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile economy --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 2.14 bits (1,069 sats). Chain 0.60, recipient 2.14.
+- ch1 is the change of an undeclared payment (pay1): say whom you paid before spending it.
+- ch1 is the change of a payment: the merchant you paid will know that the other coin is yours too.
+- It links your coins from FA and FB. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+- It cancels the mixing of your coin from FB: from 140 possible origins to 1.
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile economy --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "ch1",
+    "mb"
+  ],
+  "profile": "economy",
+  "verdict": "block",
+  "rules": [
+    "R0",
+    "R5",
+    "R7"
+  ],
+  "bits": 2.137546539396687,
+  "bits_per_observer": {
+    "chain": 0.6,
+    "recipient": 2.137546539396687
+  },
+  "sats": 1068.7732696983435,
+  "explanations": [
+    "ch1 es el cambio de un pago sin declarar (pay1): di a quién pagaste antes de gastarla.",
+    "ch1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.",
+    "Une tus monedas de FA y FB. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+    "Anula la mezcla de tu moneda de FB: pasa de 140 posibles orígenes a 1."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "ch1",
+        "roots": [
+          "pay1:payee"
+        ]
+      }
+    },
+    {
+      "rule": "R7",
+      "verdict": "warning",
+      "data": {
+        "coin": "ch1",
+        "merged": true
+      }
+    },
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "FA",
+            "FB"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 2,14 bits (4.275 sats). Cadena 0,60, destinatario 2,14.
+- ch1 es el cambio de un pago sin declarar (pay1): di a quién pagaste antes de gastarla.
+- ch1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.
+- Une tus monedas de FA y FB. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+- Anula la mezcla de tu moneda de FB: pasa de 140 posibles orígenes a 1.
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 2.14 bits (4,275 sats). Chain 0.60, recipient 2.14.
+- ch1 is the change of an undeclared payment (pay1): say whom you paid before spending it.
+- ch1 is the change of a payment: the merchant you paid will know that the other coin is yours too.
+- It links your coins from FA and FB. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+- It cancels the mixing of your coin from FB: from 140 possible origins to 1.
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "ch1",
+    "mb"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R0",
+    "R5",
+    "R7"
+  ],
+  "bits": 2.137546539396687,
+  "bits_per_observer": {
+    "chain": 0.6,
+    "recipient": 2.137546539396687
+  },
+  "sats": 4275.093078793374,
+  "explanations": [
+    "ch1 es el cambio de un pago sin declarar (pay1): di a quién pagaste antes de gastarla.",
+    "ch1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.",
+    "Une tus monedas de FA y FB. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+    "Anula la mezcla de tu moneda de FB: pasa de 140 posibles orígenes a 1."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "ch1",
+        "roots": [
+          "pay1:payee"
+        ]
+      }
+    },
+    {
+      "rule": "R7",
+      "verdict": "warning",
+      "data": {
+        "coin": "ch1",
+        "merged": true
+      }
+    },
+    {
+      "rule": "R5",
+      "verdict": "info",
+      "data": {
+        "pairs": [
+          [
+            "FA",
+            "FB"
+          ]
+        ],
+        "cross": false,
+        "free": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 6,99 bits (139.863 sats). Cadena 0,70, destinatario 6,99.
+- ch1 es el cambio de un pago sin declarar (pay1): di a quién pagaste antes de gastarla.
+- Une por primera vez tus monedas de FA y FB.
+- ch1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.
+- Anula la mezcla de tu moneda de FB: pasa de 100 posibles orígenes a 1.
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 6.99 bits (139,863 sats). Chain 0.70, recipient 6.99.
+- ch1 is the change of an undeclared payment (pay1): say whom you paid before spending it.
+- It links your coins from FA and FB for the first time.
+- ch1 is the change of a payment: the merchant you paid will know that the other coin is yours too.
+- It cancels the mixing of your coin from FB: from 100 possible origins to 1.
+
+$ tgc eval tests/scenarios/E06b.yaml --coins ch1,mb --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "ch1",
+    "mb"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R0",
+    "R5",
+    "R7"
+  ],
+  "bits": 6.993156856932417,
+  "bits_per_observer": {
+    "chain": 0.7,
+    "recipient": 6.993156856932417
+  },
+  "sats": 139863.13713864834,
+  "explanations": [
+    "ch1 es el cambio de un pago sin declarar (pay1): di a quién pagaste antes de gastarla.",
+    "Une por primera vez tus monedas de FA y FB.",
+    "ch1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.",
+    "Anula la mezcla de tu moneda de FB: pasa de 100 posibles orígenes a 1."
+  ],
+  "findings": [
+    {
+      "rule": "R0",
+      "verdict": "block",
+      "data": {
+        "coin": "ch1",
+        "roots": [
+          "pay1:payee"
+        ]
+      }
+    },
+    {
+      "rule": "R5",
+      "verdict": "strong_warning",
+      "data": {
+        "pairs": [
+          [
+            "FA",
+            "FB"
+          ]
+        ]
+      }
+    },
+    {
+      "rule": "R7",
+      "verdict": "strong_warning",
+      "data": {
+        "coin": "ch1",
+        "merged": true
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

@@ -1,0 +1,1586 @@
+$ tgc profile tests/scenarios/E07.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E07.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E07.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E07.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E07.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E07.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E07.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 300.000 sats en 3 monedas. Gastarlo entero: Aviso fuerte, 8,26 bits.
+  Monedas: m1, m2, k2m.
+  En una transacción, sin bloqueo: 299.508 sats con 3 monedas (k2m, m1, m2).
+  - m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 70 a 7.
+Bolsillo 2 (sin rastro): 100.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: f2m.
+  En una transacción, sin bloqueo: 99.780 sats con 1 moneda (f2m).
+
+$ tgc pockets tests/scenarios/E07.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 300,000 sats in 3 coins. Spending it whole: Strong warning, 8.26 bits.
+  Coins: m1, m2, k2m.
+  In one transaction, without a block: 299,508 sats with 3 coins (k2m, m1, m2).
+  - m1 and m2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 70 to 7.
+Pocket 2 (untraced): 100,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: f2m.
+  In one transaction, without a block: 99,780 sats with 1 coin (f2m).
+
+$ tgc pockets tests/scenarios/E07.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "m1",
+        "m2",
+        "k2m"
+      ],
+      "total": 300000,
+      "bits": 8.261412825993872,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R4",
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "k2m",
+          "m1",
+          "m2"
+        ],
+        "amount": 299508,
+        "gross": 300000,
+        "fee": 492,
+        "verdict": "strong_warning",
+        "rules": [
+          "R4",
+          "R5"
+        ],
+        "bits": 5.541256134583681,
+        "unconfirmed": [],
+        "explanations": [
+          "m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+          "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Reduce tus posibles orígenes de 70 a 7."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "f2m"
+      ],
+      "total": 100000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "f2m"
+        ],
+        "amount": 99780,
+        "gross": 100000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 400.000 sats. Gastable en varias transacciones: 400.000 sats.
+Máximo sin bloqueo: 299.508 sats con k2m, m1, m2 (comisión 492). Veredicto: Aviso fuerte.
+  - m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 70 a 7.
+Máximo sin aviso grave: 199.644 sats con k2m, m1 (comisión 356). Veredicto: Aviso.
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 70 a 18.
+Máximo sin ningún aviso: 99.780 sats con f2m (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 400,000 sats. Spendable in several transactions: 400,000 sats.
+Most without a block: 299,508 sats with k2m, m1, m2 (fee 492). Verdict: Strong warning.
+  - m1 and m2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 70 to 7.
+Most without a serious warning: 199,644 sats with k2m, m1 (fee 356). Verdict: Warning.
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 70 to 18.
+Most without any warning: 99,780 sats with f2m (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "k2m",
+      "m1",
+      "m2"
+    ],
+    "amount": 299508,
+    "gross": 300000,
+    "fee": 492,
+    "verdict": "strong_warning",
+    "rules": [
+      "R4",
+      "R5"
+    ],
+    "bits": 5.541256134583681,
+    "unconfirmed": [],
+    "explanations": [
+      "m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+      "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Reduce tus posibles orígenes de 70 a 7."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "k2m",
+      "m1"
+    ],
+    "amount": 199644,
+    "gross": 200000,
+    "fee": 356,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 2.993856505801355,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Reduce tus posibles orígenes de 70 a 18."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "f2m"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 400000,
+  "spendable": 400000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  f2m-cj1:0  100.000 sats  F2  (R1) f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  cj1:0  100.000 sats  Kraken  (-) m1 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj1:1  100.000 sats  Kraken  (-) m2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  k2m-cj1:0  100.000 sats  Kraken  (-) k2m ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  f2m-cj1:0  100,000 sats  F2  (R1) f2m belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  cj1:0  100,000 sats  Kraken  (-) m1 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+  cj1:1  100,000 sats  Kraken  (-) m2 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+  k2m-cj1:0  100,000 sats  Kraken  (-) k2m is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "k2m"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "m1",
+      "txid": "cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m1 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "m2",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "k2m",
+      "txid": "k2m-cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "k2m ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "f2m",
+      "txid": "f2m-cj1",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "f2m-cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "k2m-cj1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E07.yaml --profile standard --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 300.000 sats en 3 monedas. Gastarlo entero: Aviso fuerte, 8,26 bits.
+  Monedas: m1, m2, k2m.
+  En una transacción, sin bloqueo: 299.508 sats con 3 monedas (k2m, m1, m2).
+  - m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 70 a 7.
+Bolsillo 2 (sin rastro): 100.000 sats en 1 moneda. Gastarlo entero: Permitir, 0,00 bits.
+  Monedas: f2m.
+  En una transacción, sin bloqueo: 99.780 sats con 1 moneda (f2m).
+
+$ tgc pockets tests/scenarios/E07.yaml --profile standard --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 300,000 sats in 3 coins. Spending it whole: Strong warning, 8.26 bits.
+  Coins: m1, m2, k2m.
+  In one transaction, without a block: 299,508 sats with 3 coins (k2m, m1, m2).
+  - m1 and m2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 70 to 7.
+Pocket 2 (untraced): 100,000 sats in 1 coin. Spending it whole: Permit, 0.00 bits.
+  Coins: f2m.
+  In one transaction, without a block: 99,780 sats with 1 coin (f2m).
+
+$ tgc pockets tests/scenarios/E07.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "m1",
+        "m2",
+        "k2m"
+      ],
+      "total": 300000,
+      "bits": 8.261412825993872,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R4",
+        "R5"
+      ],
+      "max": {
+        "coins": [
+          "k2m",
+          "m1",
+          "m2"
+        ],
+        "amount": 299508,
+        "gross": 300000,
+        "fee": 492,
+        "verdict": "strong_warning",
+        "rules": [
+          "R4",
+          "R5"
+        ],
+        "bits": 5.541256134583681,
+        "unconfirmed": [],
+        "explanations": [
+          "m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+          "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Reduce tus posibles orígenes de 70 a 7."
+        ]
+      }
+    },
+    {
+      "coins": [
+        "f2m"
+      ],
+      "total": 100000,
+      "bits": 0,
+      "groups": [
+        "0"
+      ],
+      "verdict": "permit",
+      "rules": [],
+      "max": {
+        "coins": [
+          "f2m"
+        ],
+        "amount": 99780,
+        "gross": 100000,
+        "fee": 220,
+        "verdict": "permit",
+        "rules": [],
+        "bits": 0.0,
+        "unconfirmed": [],
+        "explanations": []
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile standard --lang es
+exit 0
+--- stdout
+Saldo total: 400.000 sats. Gastable en varias transacciones: 400.000 sats.
+Máximo sin bloqueo: 299.508 sats con k2m, m1, m2 (comisión 492). Veredicto: Aviso fuerte.
+  - m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 70 a 7.
+Máximo sin aviso grave: 199.644 sats con k2m, m1 (comisión 356). Veredicto: Aviso.
+  - Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Reduce tus posibles orígenes de 70 a 18.
+Máximo sin ningún aviso: 99.780 sats con f2m (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile standard --lang en
+exit 0
+--- stdout
+Total balance: 400,000 sats. Spendable in several transactions: 400,000 sats.
+Most without a block: 299,508 sats with k2m, m1, m2 (fee 492). Verdict: Strong warning.
+  - m1 and m2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 70 to 7.
+Most without a serious warning: 199,644 sats with k2m, m1 (fee 356). Verdict: Warning.
+  - It links your coins from Kraken (two separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It reduces your possible origins from 70 to 18.
+Most without any warning: 99,780 sats with f2m (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "no_block": {
+    "coins": [
+      "k2m",
+      "m1",
+      "m2"
+    ],
+    "amount": 299508,
+    "gross": 300000,
+    "fee": 492,
+    "verdict": "strong_warning",
+    "rules": [
+      "R4",
+      "R5"
+    ],
+    "bits": 5.541256134583681,
+    "unconfirmed": [],
+    "explanations": [
+      "m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+      "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Reduce tus posibles orígenes de 70 a 7."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "k2m",
+      "m1"
+    ],
+    "amount": 199644,
+    "gross": 200000,
+    "fee": 356,
+    "verdict": "warning",
+    "rules": [
+      "R5"
+    ],
+    "bits": 2.993856505801355,
+    "unconfirmed": [],
+    "explanations": [
+      "Une tus monedas de Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Reduce tus posibles orígenes de 70 a 18."
+    ]
+  },
+  "no_warning": {
+    "coins": [
+      "f2m"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 400000,
+  "spendable": 400000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  f2m-cj1:0  100.000 sats  F2  (R1) f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  cj1:0  100.000 sats  Kraken  (-) m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj1:1  100.000 sats  Kraken  (-) m2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  k2m-cj1:0  100.000 sats  Kraken  (-) k2m ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  f2m-cj1:0  100,000 sats  F2  (R1) f2m belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  cj1:0  100,000 sats  Kraken  (-) m1 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+  cj1:1  100,000 sats  Kraken  (-) m2 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+  k2m-cj1:0  100,000 sats  Kraken  (-) k2m is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "k2m"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "m1",
+      "txid": "cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "m2",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "k2m",
+      "txid": "k2m-cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "k2m ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "f2m",
+      "txid": "f2m-cj1",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "f2m-cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "k2m-cj1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E07.yaml --profile strict --lang es
+exit 0
+--- stdout
+No hay ninguna moneda gastable: no hay bolsillos.
+Aparte: m1 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: m2 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: k2m (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: f2m (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+
+$ tgc pockets tests/scenarios/E07.yaml --profile strict --lang en
+exit 0
+--- stdout
+No coin can be spent: there are no pockets.
+Apart: m1 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: m2 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: k2m (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: f2m (R3), it cannot be spent even alone. It needs 1 round more to mature.
+
+$ tgc pockets tests/scenarios/E07.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [],
+  "apart": [
+    {
+      "coin": "m1",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "m2",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "k2m",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "f2m",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile strict --lang es
+exit 1
+--- stdout
+Saldo total: 400.000 sats. Gastable en varias transacciones: 0 sats.
+No se puede enviar nada sin bloqueo con el perfil Máxima privacidad.
+Con un corte de rastro (fedimint) se podría pagar hasta 297.489 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile strict --lang en
+exit 1
+--- stdout
+Total balance: 400,000 sats. Spendable in several transactions: 0 sats.
+Nothing can be sent without a block under the Maximum privacy profile.
+With a trail cut (fedimint) up to 297,489 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E07.yaml --feerate 2 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "profile": "strict",
+  "no_block": null,
+  "no_serious": null,
+  "no_warning": null,
+  "total": 400000,
+  "spendable": 0,
+  "excluded": {
+    "f2m": [
+      "R3"
+    ],
+    "k2m": [
+      "R3"
+    ],
+    "m1": [
+      "R3"
+    ],
+    "m2": [
+      "R3"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 297489
+}
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  f2m-cj1:0  100.000 sats  F2  (R1) f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Pueden entrar juntas: m1, m2, k2m.
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  f2m-cj1:0  100,000 sats  F2  (R1) f2m belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+These can go in together: m1, m2, k2m.
+
+$ tgc exclusions tests/scenarios/E07.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "k2m"
+  ],
+  "keep_soft": [
+    "m1",
+    "m2",
+    "k2m"
+  ],
+  "excluded": [
+    {
+      "coin": "f2m",
+      "txid": "f2m-cj1",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "f2m-cj1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc exclusions tests/scenarios/E07.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Exclúyelas de la ronda (obligatorio):
+  f2m-cj1:0  100.000 sats  F2  (R1) f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
+Mejor excluirlas también (recomendado):
+  cj1:0  100.000 sats  Kraken  (-) m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj1:1  100.000 sats  Kraken  (-) m2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  k2m-cj1:0  100.000 sats  Kraken  (-) k2m ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). Si tu RPC tiene usuario y contraseña, añade --user usuario a cada curl y curl te pedirá la contraseña (no la escribas en la orden: quedaría en el historial del shell):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["f2m-cj1",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["k2m-cj1",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E07.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Exclude them from the round (required):
+  f2m-cj1:0  100,000 sats  F2  (R1) f2m belongs to the untraced group and this round is for the identified group: joining them would taint every output.
+Better exclude these too (advised):
+  cj1:0  100,000 sats  Kraken  (-) m1 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+  cj1:1  100,000 sats  Kraken  (-) m2 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+  k2m-cj1:0  100,000 sats  Kraken  (-) k2m is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi). If your RPC has a user and password, add --user user to each curl and curl will ask for the password (do not type it in the command: it would stay in the shell history):
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["f2m-cj1",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",0,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj1",1,true]}' http://127.0.0.1:37128/w
+  curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["k2m-cj1",0,true]}' http://127.0.0.1:37128/w
+
+$ tgc exclusions tests/scenarios/E07.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "k2m"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "m1",
+      "txid": "cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m1 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "m2",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m2 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "k2m",
+      "txid": "k2m-cj1",
+      "n": 0,
+      "rule": "mature",
+      "hard": false,
+      "reason": "k2m ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "f2m",
+      "txid": "f2m-cj1",
+      "n": 0,
+      "rule": "R1",
+      "hard": true,
+      "reason": "f2m es del grupo sin rastro y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "f2m-cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "k2m-cj1",
+        0,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E07.yaml --amount 40000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 40.000 sats: hasta 299.508 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 40.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  f2m: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj1: 2 monedas, 200.000 sats (50,0 % de lo que tienes)
+  f2m-cj1: 1 moneda, 100.000 sats (25,0 % de lo que tienes)
+  k2m-cj1: 1 moneda, 100.000 sats (25,0 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E07.yaml --amount 40000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 40,000 sats: up to 299,508 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 40,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  f2m: 100,000 sats; mining 244, service 499; about 99,257 come back
+100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj1: 2 coins, 200,000 sats (50.0 % of what you have)
+  f2m-cj1: 1 coin, 100,000 sats (25.0 % of what you have)
+  k2m-cj1: 1 coin, 100,000 sats (25.0 % of what you have)
+
+$ tgc cut plan tests/scenarios/E07.yaml --amount 40000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 0,
+    "coins": [
+      "f2m"
+    ],
+    "legs": [
+      {
+        "coin": "f2m",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 100000,
+    "cost": 743,
+    "back": 99257,
+    "target": 40282,
+    "verdict": "permit"
+  },
+  "alternatives": [
+    {
+      "kind": "fedimint",
+      "group": 2,
+      "coins": [
+        "m1"
+      ],
+      "legs": [
+        {
+          "coin": "m1",
+          "amount": 100000,
+          "mining": 244,
+          "service": 499,
+          "back": 99257
+        }
+      ],
+      "sent": 100000,
+      "cost": 743,
+      "back": 99257,
+      "target": 40282,
+      "verdict": "permit"
+    }
+  ],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "m1",
+        "m2"
+      ],
+      "value": 200000,
+      "share": 0.5
+    },
+    {
+      "round": "f2m-cj1",
+      "coins": [
+        "f2m"
+      ],
+      "value": 100000,
+      "share": 0.25
+    },
+    {
+      "round": "k2m-cj1",
+      "coins": [
+        "k2m"
+      ],
+      "value": 100000,
+      "share": 0.25
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E07.yaml --amount 200000 --feerate 2 --lang es
+exit 0
+--- stdout
+No hace falta cortar para pagar 200.000 sats: hasta 299.508 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
+Para pagar 200.000 sats sin juntar grupos ni hermanas, corta 3 monedas con fedimint:
+  m1: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+  m2: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+  k2m: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 300.000 sats, el corte cuesta unos 2.229 (0,7 %) y vuelven unos 297.771. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Aviso del plan: m1 y m2: son hermanas o tienen un antepasado común. El servicio del corte las ve juntas aunque la cadena no; mejor en cortes distintos o separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj1: 2 monedas, 200.000 sats (50,0 % de lo que tienes)
+  f2m-cj1: 1 moneda, 100.000 sats (25,0 % de lo que tienes)
+  k2m-cj1: 1 moneda, 100.000 sats (25,0 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E07.yaml --amount 200000 --feerate 2 --lang en
+exit 0
+--- stdout
+No cut is needed to pay 200,000 sats: up to 299,508 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
+To pay 200,000 sats without merging groups or sisters, cut 3 coins with fedimint:
+  m1: 100,000 sats; mining 244, service 499; about 99,257 come back
+  m2: 100,000 sats; mining 244, service 499; about 99,257 come back
+  k2m: 100,000 sats; mining 244, service 499; about 99,257 come back
+300,000 sats go out, the cut costs about 2,229 (0.7 %) and about 297,771 come back. Each coin alone, whole and without change, and apart in time.
+Warning of the plan: m1 and m2: they are sisters or have a common ancestor. The cut's service sees them together even if the chain does not; better in different cuts or apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj1: 2 coins, 200,000 sats (50.0 % of what you have)
+  f2m-cj1: 1 coin, 100,000 sats (25.0 % of what you have)
+  k2m-cj1: 1 coin, 100,000 sats (25.0 % of what you have)
+
+$ tgc cut plan tests/scenarios/E07.yaml --amount 200000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": false,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "m1",
+      "m2",
+      "k2m"
+    ],
+    "legs": [
+      {
+        "coin": "m1",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      },
+      {
+        "coin": "m2",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      },
+      {
+        "coin": "k2m",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 300000,
+    "cost": 2229,
+    "back": 297771,
+    "target": 200282,
+    "verdict": "warning"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "m1",
+        "m2"
+      ],
+      "value": 200000,
+      "share": 0.5
+    },
+    {
+      "round": "f2m-cj1",
+      "coins": [
+        "f2m"
+      ],
+      "value": 100000,
+      "share": 0.25
+    },
+    {
+      "round": "k2m-cj1",
+      "coins": [
+        "k2m"
+      ],
+      "value": 100000,
+      "share": 0.25
+    }
+  ]
+}
+
+$ tgc genome tests/scenarios/E07.yaml m1 --lang es
+exit 0
+--- stdout
+Moneda m1
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 35, destinatario 35
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E07.yaml m1 --lang en
+exit 0
+--- stdout
+Coin m1
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 35, recipient 35
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E07.yaml m1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "m1",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 35.3,
+    "recipient": 35.3
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9991974897479315,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E07.yaml m2 --lang es
+exit 0
+--- stdout
+Moneda m2
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 35, destinatario 35
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E07.yaml m2 --lang en
+exit 0
+--- stdout
+Coin m2
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 35, recipient 35
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E07.yaml m2 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "m2",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 35.3,
+    "recipient": 35.3
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9991974897479315,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E07.yaml k2m --lang es
+exit 0
+--- stdout
+Moneda k2m
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 70, destinatario 70
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E07.yaml k2m --lang en
+exit 0
+--- stdout
+Coin k2m
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 70, recipient 70
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E07.yaml k2m --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "k2m",
+  "founders": [
+    "K2"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 70.3,
+    "recipient": 70.3
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.999797656457086,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E07.yaml f2m --lang es
+exit 0
+--- stdout
+Moneda f2m
+Fundadores: F2 (F2F-anon)
+Grupo: sin rastro
+Posibles orígenes: cadena 70, destinatario 70
+Saltos ciegos: 1
+Madura en el perfil Por defecto.
+
+$ tgc genome tests/scenarios/E07.yaml f2m --lang en
+exit 0
+--- stdout
+Coin f2m
+Founders: F2 (F2F-anon)
+Group: untraced
+Possible origins: chain 70, recipient 70
+Blind hops: 1
+Mature in the Default profile.
+
+$ tgc genome tests/scenarios/E07.yaml f2m --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "f2m",
+  "founders": [
+    "F2"
+  ],
+  "group": "untraced",
+  "anonset": {
+    "chain": 70.3,
+    "recipient": 70.3
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.999797656457086,
+  "rounds_left": 0,
+  "remix_cost": 0,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile economy --coinjoin --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile economy --coinjoin --lang en
+exit 0
+--- stdout
+Verdict: Permit
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile economy --coinjoin --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "m1",
+    "m2"
+  ],
+  "profile": "economy",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile standard --coinjoin --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile standard --coinjoin --lang en
+exit 0
+--- stdout
+Verdict: Permit
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile standard --coinjoin --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "m1",
+    "m2"
+  ],
+  "profile": "standard",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile strict --coinjoin --lang es
+exit 0
+--- stdout
+Veredicto: Permitir
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile strict --coinjoin --lang en
+exit 0
+--- stdout
+Verdict: Permit
+
+$ tgc eval tests/scenarios/E07.yaml --coins m1,m2 --profile strict --coinjoin --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "m1",
+    "m2"
+  ],
+  "profile": "strict",
+  "verdict": "permit",
+  "rules": [],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [],
+  "findings": [],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile economy --coinjoin --lang es
+exit 0
+--- stdout
+Veredicto: Recomendación
+- No registres estas monedas en la misma ronda: son de grupos de trazabilidad distintos (sin rastro y identificado).
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile economy --coinjoin --lang en
+exit 0
+--- stdout
+Verdict: Recommendation
+- Do not register these coins in the same round: they belong to different traceability groups (untraced and identified).
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile economy --coinjoin --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "k2m",
+    "f2m"
+  ],
+  "profile": "economy",
+  "verdict": "recommendation",
+  "rules": [
+    "R1"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [
+    "No registres estas monedas en la misma ronda: son de grupos de trazabilidad distintos (sin rastro y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "recommendation",
+      "data": {
+        "groups": {
+          "2": [
+            "K2"
+          ],
+          "0": [
+            "F2"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile standard --coinjoin --lang es
+exit 0
+--- stdout
+Veredicto: Recomendación
+- No registres estas monedas en la misma ronda: son de grupos de trazabilidad distintos (sin rastro y identificado).
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile standard --coinjoin --lang en
+exit 0
+--- stdout
+Verdict: Recommendation
+- Do not register these coins in the same round: they belong to different traceability groups (untraced and identified).
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile standard --coinjoin --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "k2m",
+    "f2m"
+  ],
+  "profile": "standard",
+  "verdict": "recommendation",
+  "rules": [
+    "R1"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [
+    "No registres estas monedas en la misma ronda: son de grupos de trazabilidad distintos (sin rastro y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "recommendation",
+      "data": {
+        "groups": {
+          "2": [
+            "K2"
+          ],
+          "0": [
+            "F2"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile strict --coinjoin --lang es
+exit 0
+--- stdout
+Veredicto: Recomendación
+- No registres estas monedas en la misma ronda: son de grupos de trazabilidad distintos (sin rastro y identificado).
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile strict --coinjoin --lang en
+exit 0
+--- stdout
+Verdict: Recommendation
+- Do not register these coins in the same round: they belong to different traceability groups (untraced and identified).
+
+$ tgc eval tests/scenarios/E07.yaml --coins k2m,f2m --profile strict --coinjoin --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "k2m",
+    "f2m"
+  ],
+  "profile": "strict",
+  "verdict": "recommendation",
+  "rules": [
+    "R1"
+  ],
+  "bits": 0.0,
+  "bits_per_observer": {},
+  "sats": 0.0,
+  "explanations": [
+    "No registres estas monedas en la misma ronda: son de grupos de trazabilidad distintos (sin rastro y identificado)."
+  ],
+  "findings": [
+    {
+      "rule": "R1",
+      "verdict": "recommendation",
+      "data": {
+        "groups": {
+          "2": [
+            "K2"
+          ],
+          "0": [
+            "F2"
+          ]
+        }
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

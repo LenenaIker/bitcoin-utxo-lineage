@@ -1,0 +1,40 @@
+scenario: E04b
+title: KYC mezclada junto a F2F mezclada, R1 permisivo
+profiles:
+  custom: {base: standard, r1_permissive: true}
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: F1, class: F2F-anon}
+  - {id: K2, class: KYC, provider: Kraken}
+  - {id: F2, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs:
+      - {id: k1d, amount: 120000, founder: K1}
+  - id: d2
+    type: receive
+    outputs: [{id: f1d, amount: 120000, founder: F1}]
+  - id: d3
+    type: receive
+    outputs: [{id: k2d, amount: 120000, founder: K2}]
+  - id: d4
+    type: receive
+    outputs: [{id: f2d, amount: 120000, founder: F2}]
+  - remix: {from: k1d, as: k1m, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: f1d, as: f1m, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: k2d, as: k2m, rounds: 3, k: 100, foreign_inputs: 99, denomination: 100000}
+  - remix: {from: f2d, as: f2m, rounds: 3, k: 100, foreign_inputs: 99, denomination: 100000}
+cases:
+  - name: two-rounds-still-blocked
+    spend: {coins: [k1m, f1m]}
+    expected:
+      custom: {verdict: block, rules: [R1]}
+  - name: three-rounds-allowed
+    spend: {coins: [k2m, f2m]}
+    expected:
+      custom: {verdict: strong_warning, rules: [R1], bits: 1.4}
+  - name: three-rounds-anonset
+    genome: {coin: k2m}
+    expected:
+      custom: {anonset: {chain: 208.9}, blind_hops: 3}

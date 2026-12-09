@@ -1,0 +1,1402 @@
+$ tgc profile tests/scenarios/E36.yaml --lang es
+exit 0
+--- stdout
+Perfil activo: Por defecto.
+Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
+
+$ tgc profile tests/scenarios/E36.yaml --lang en
+exit 0
+--- stdout
+Active profile: Default.
+Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
+
+$ tgc profile tests/scenarios/E36.yaml --lang es --json
+exit 0
+--- stdout
+{
+  "base": "standard",
+  "selected": "standard",
+  "changes": {},
+  "values": {
+    "p_bit": 2000,
+    "sybil_discount": 0.3,
+    "a_min": 20,
+    "min_blind_hops": 1,
+    "cooldown_blocks": 144,
+    "cooldown_severity": "info",
+    "cooldown_bits": 0.0,
+    "max_inputs": 20,
+    "r1_permissive": false,
+    "r1_max_p": 0.01,
+    "r3_enabled": true,
+    "remix_mature": false,
+    "solo_wait_blocks": 1008,
+    "remix_cost_warning_pct": 2.0,
+    "info_below_bits": 1.0,
+    "strong_from_bits": 3.0,
+    "mix_identified": "free",
+    "mix_trail": "free",
+    "mix_untraced": "free",
+    "mix_trail_untraced": "block",
+    "sisters": "warn"
+  }
+}
+
+$ tgc cut list tests/scenarios/E36.yaml --lang es
+exit 0
+--- stdout
+No hay cortes.
+
+$ tgc cut list tests/scenarios/E36.yaml --lang en
+exit 0
+--- stdout
+There are no cuts.
+
+$ tgc cut list tests/scenarios/E36.yaml --lang es --json
+exit 0
+--- stdout
+[]
+
+$ tgc pockets tests/scenarios/E36.yaml --profile economy --lang es
+exit 0
+--- stdout
+Bolsillo 1 (identificado): 400.000 sats en 4 monedas. Gastarlo entero: Aviso fuerte, 16,32 bits.
+  Monedas: m1, m2, m3, m4.
+  En una transacción, sin bloqueo: 399.372 sats con 4 monedas (m1, m2, m3, m4).
+  - m1, m2, m3 y m4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+  - Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.
+  - Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+
+$ tgc pockets tests/scenarios/E36.yaml --profile economy --lang en
+exit 0
+--- stdout
+Pocket 1 (identified): 400,000 sats in 4 coins. Spending it whole: Strong warning, 16.32 bits.
+  Coins: m1, m2, m3, m4.
+  In one transaction, without a block: 399,372 sats with 4 coins (m1, m2, m3, m4).
+  - m1, m2, m3 and m4 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+  - It cancels the mixing of your coin from Kraken: from 18 possible origins to 1.
+  - Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+
+$ tgc pockets tests/scenarios/E36.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "method": "exact",
+  "pockets": [
+    {
+      "coins": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "total": 400000,
+      "bits": 16.319142624496244,
+      "groups": [
+        "2"
+      ],
+      "verdict": "strong_warning",
+      "rules": [
+        "R4"
+      ],
+      "max": {
+        "coins": [
+          "m1",
+          "m2",
+          "m3",
+          "m4"
+        ],
+        "amount": 399372,
+        "gross": 400000,
+        "fee": 628,
+        "verdict": "strong_warning",
+        "rules": [
+          "R4"
+        ],
+        "bits": 4.153805336079035,
+        "unconfirmed": [],
+        "explanations": [
+          "m1, m2, m3 y m4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+          "Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.",
+          "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+        ]
+      }
+    }
+  ],
+  "apart": []
+}
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile economy --lang es
+exit 0
+--- stdout
+Saldo total: 400.000 sats. Gastable en varias transacciones: 400.000 sats.
+Máximo sin bloqueo: 399.372 sats con m1, m2, m3, m4 (comisión 628). Veredicto: Aviso fuerte.
+  - m1, m2, m3 y m4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+  - Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.
+  - Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+Máximo sin aviso grave: 99.780 sats con m1 (comisión 220). Veredicto: Permitir.
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile economy --lang en
+exit 0
+--- stdout
+Total balance: 400,000 sats. Spendable in several transactions: 400,000 sats.
+Most without a block: 399,372 sats with m1, m2, m3, m4 (fee 628). Verdict: Strong warning.
+  - m1, m2, m3 and m4 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+  - It cancels the mixing of your coin from Kraken: from 18 possible origins to 1.
+  - Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+Most without a serious warning: 99,780 sats with m1 (fee 220). Verdict: Permit.
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "no_block": {
+    "coins": [
+      "m1",
+      "m2",
+      "m3",
+      "m4"
+    ],
+    "amount": 399372,
+    "gross": 400000,
+    "fee": 628,
+    "verdict": "strong_warning",
+    "rules": [
+      "R4"
+    ],
+    "bits": 4.153805336079035,
+    "unconfirmed": [],
+    "explanations": [
+      "m1, m2, m3 y m4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+      "Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.",
+      "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+    ]
+  },
+  "no_serious": {
+    "coins": [
+      "m1"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "no_warning": {
+    "coins": [
+      "m1"
+    ],
+    "amount": 99780,
+    "gross": 100000,
+    "fee": 220,
+    "verdict": "permit",
+    "rules": [],
+    "bits": 0.0,
+    "unconfirmed": [],
+    "explanations": []
+  },
+  "total": 400000,
+  "spendable": 400000,
+  "excluded": {},
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": null
+}
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile economy --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+Mejor excluirlas también (recomendado):
+  cj1:0  100.000 sats  Kraken, revelación leak  (-) m1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio).
+  cj1:1  100.000 sats  Kraken  (-) m2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj1:2  100.000 sats  Kraken  (-) m3 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+  cj1:3  100.000 sats  Kraken  (-) m4 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
+No queda ninguna moneda para la ronda.
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile economy --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Better exclude these too (advised):
+  cj1:0  100,000 sats  Kraken, revelación leak  (-) m1 is the only coin of its group that needs the round: it waits until another one comes, to share a round and its leftover (advised, not required).
+  cj1:1  100,000 sats  Kraken  (-) m2 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+  cj1:2  100,000 sats  Kraken  (-) m3 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+  cj1:3  100,000 sats  Kraken  (-) m4 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
+No coin is left for the round.
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "economy",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+  ],
+  "keep_soft": [],
+  "excluded": [
+    {
+      "coin": "m1",
+      "txid": "cj1",
+      "n": 0,
+      "rule": "wait",
+      "hard": false,
+      "reason": "m1 es la única moneda de su grupo que necesita la ronda: espera a que llegue otra para compartir ronda y su sobrante (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "m2",
+      "txid": "cj1",
+      "n": 1,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m2 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "m3",
+      "txid": "cj1",
+      "n": 2,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m3 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    },
+    {
+      "coin": "m4",
+      "txid": "cj1",
+      "n": 3,
+      "rule": "mature",
+      "hard": false,
+      "reason": "m4 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio)."
+    }
+  ],
+  "rpc": [
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        0,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        1,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        2,
+        true
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "excludefromcoinjoin",
+      "params": [
+        "cj1",
+        3,
+        true
+      ]
+    }
+  ]
+}
+
+$ tgc pockets tests/scenarios/E36.yaml --profile standard --lang es
+exit 0
+--- stdout
+No hay ninguna moneda gastable: no hay bolsillos.
+Aparte: m1 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: m2 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: m3 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: m4 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+
+$ tgc pockets tests/scenarios/E36.yaml --profile standard --lang en
+exit 0
+--- stdout
+No coin can be spent: there are no pockets.
+Apart: m1 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: m2 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: m3 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: m4 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+
+$ tgc pockets tests/scenarios/E36.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "method": "exact",
+  "pockets": [],
+  "apart": [
+    {
+      "coin": "m1",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "m2",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "m3",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "m4",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile standard --lang es
+exit 1
+--- stdout
+Saldo total: 400.000 sats. Gastable en varias transacciones: 0 sats.
+No se puede enviar nada sin bloqueo con el perfil Por defecto.
+Con un corte de rastro (fedimint) se podría pagar hasta 396.746 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile standard --lang en
+exit 1
+--- stdout
+Total balance: 400,000 sats. Spendable in several transactions: 0 sats.
+Nothing can be sent without a block under the Default profile.
+With a trail cut (fedimint) up to 396,746 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "profile": "standard",
+  "no_block": null,
+  "no_serious": null,
+  "no_warning": null,
+  "total": 400000,
+  "spendable": 0,
+  "excluded": {
+    "m1": [
+      "R3"
+    ],
+    "m2": [
+      "R3"
+    ],
+    "m3": [
+      "R3"
+    ],
+    "m4": [
+      "R3"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 396746
+}
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile standard --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: m1, m2, m3, m4.
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile standard --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: m1, m2, m3, m4.
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile standard --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+  ],
+  "keep_soft": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc pockets tests/scenarios/E36.yaml --profile strict --lang es
+exit 0
+--- stdout
+No hay ninguna moneda gastable: no hay bolsillos.
+Aparte: m1 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: m2 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: m3 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+Aparte: m4 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
+
+$ tgc pockets tests/scenarios/E36.yaml --profile strict --lang en
+exit 0
+--- stdout
+No coin can be spent: there are no pockets.
+Apart: m1 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: m2 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: m3 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+Apart: m4 (R3), it cannot be spent even alone. It needs 1 round more to mature.
+
+$ tgc pockets tests/scenarios/E36.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "method": "exact",
+  "pockets": [],
+  "apart": [
+    {
+      "coin": "m1",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "m2",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "m3",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    },
+    {
+      "coin": "m4",
+      "rules": [
+        "R3"
+      ],
+      "rounds_left": 1,
+      "waiting": false
+    }
+  ]
+}
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile strict --lang es
+exit 1
+--- stdout
+Saldo total: 400.000 sats. Gastable en varias transacciones: 0 sats.
+No se puede enviar nada sin bloqueo con el perfil Máxima privacidad.
+Con un corte de rastro (fedimint) se podría pagar hasta 396.746 sats sin juntar grupos (tgc cut plan).
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile strict --lang en
+exit 1
+--- stdout
+Total balance: 400,000 sats. Spendable in several transactions: 0 sats.
+Nothing can be sent without a block under the Maximum privacy profile.
+With a trail cut (fedimint) up to 396,746 sats could be paid without merging groups (tgc cut plan).
+
+$ tgc max tests/scenarios/E36.yaml --feerate 2 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "profile": "strict",
+  "no_block": null,
+  "no_serious": null,
+  "no_warning": null,
+  "total": 400000,
+  "spendable": 0,
+  "excluded": {
+    "m1": [
+      "R3"
+    ],
+    "m2": [
+      "R3"
+    ],
+    "m3": [
+      "R3"
+    ],
+    "m4": [
+      "R3"
+    ]
+  },
+  "waiting": [],
+  "method": "bnb",
+  "with_cut": 396746
+}
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile strict --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: m1, m2, m3, m4.
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile strict --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: m1, m2, m3, m4.
+
+$ tgc exclusions tests/scenarios/E36.yaml --profile strict --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "strict",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+  ],
+  "keep_soft": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc exclusions tests/scenarios/E36.yaml --rpc --wasabi-wallet w --lang es
+exit 0
+--- stdout
+Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
+No hace falta excluir nada.
+Pueden entrar juntas: m1, m2, m3, m4.
+
+$ tgc exclusions tests/scenarios/E36.yaml --rpc --wasabi-wallet w --lang en
+exit 0
+--- stdout
+This round is for the identified group: the most sensitive one with something left to mature.
+Nothing needs to be excluded.
+These can go in together: m1, m2, m3, m4.
+
+$ tgc exclusions tests/scenarios/E36.yaml --rpc --wasabi-wallet w --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "group": "identified",
+  "chosen": false,
+  "keep": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+  ],
+  "keep_soft": [
+    "m1",
+    "m2",
+    "m3",
+    "m4"
+  ],
+  "excluded": [],
+  "rpc": []
+}
+
+$ tgc cut plan tests/scenarios/E36.yaml --amount 40000 --feerate 2 --lang es
+exit 0
+--- stdout
+Para pagar 40.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+  m1: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj1: 4 monedas, 400.000 sats (100,0 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E36.yaml --amount 40000 --feerate 2 --lang en
+exit 0
+--- stdout
+To pay 40,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+  m1: 100,000 sats; mining 244, service 499; about 99,257 come back
+100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj1: 4 coins, 400,000 sats (100.0 % of what you have)
+
+$ tgc cut plan tests/scenarios/E36.yaml --amount 40000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": true,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "m1"
+    ],
+    "legs": [
+      {
+        "coin": "m1",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 100000,
+    "cost": 743,
+    "back": 99257,
+    "target": 40282,
+    "verdict": "permit"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "value": 400000,
+      "share": 1.0
+    }
+  ]
+}
+
+$ tgc cut plan tests/scenarios/E36.yaml --amount 200000 --feerate 2 --lang es
+exit 0
+--- stdout
+Para pagar 200.000 sats sin juntar grupos ni hermanas, corta 3 monedas con fedimint:
+  m1: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+  m2: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+  m3: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
+Se envían 300.000 sats, el corte cuesta unos 2.229 (0,7 %) y vuelven unos 297.771. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Aviso del plan: m1 y m2, m1 y m3 y m2 y m3: son hermanas o tienen un antepasado común. El servicio del corte las ve juntas aunque la cadena no; mejor en cortes distintos o separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Familias (rondas detrás de lo que tienes):
+  cj1: 4 monedas, 400.000 sats (100,0 % de lo que tienes)
+
+$ tgc cut plan tests/scenarios/E36.yaml --amount 200000 --feerate 2 --lang en
+exit 0
+--- stdout
+To pay 200,000 sats without merging groups or sisters, cut 3 coins with fedimint:
+  m1: 100,000 sats; mining 244, service 499; about 99,257 come back
+  m2: 100,000 sats; mining 244, service 499; about 99,257 come back
+  m3: 100,000 sats; mining 244, service 499; about 99,257 come back
+300,000 sats go out, the cut costs about 2,229 (0.7 %) and about 297,771 come back. Each coin alone, whole and without change, and apart in time.
+Warning of the plan: m1 and m2, m1 and m3 and m2 and m3: they are sisters or have a common ancestor. The cut's service sees them together even if the chain does not; better in different cuts or apart in time.
+A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+Families (rounds behind what you have):
+  cj1: 4 coins, 400,000 sats (100.0 % of what you have)
+
+$ tgc cut plan tests/scenarios/E36.yaml --amount 200000 --feerate 2 --lang es --json
+exit 0
+--- stdout
+{
+  "needed": true,
+  "plan": {
+    "kind": "fedimint",
+    "group": 2,
+    "coins": [
+      "m1",
+      "m2",
+      "m3"
+    ],
+    "legs": [
+      {
+        "coin": "m1",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      },
+      {
+        "coin": "m2",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      },
+      {
+        "coin": "m3",
+        "amount": 100000,
+        "mining": 244,
+        "service": 499,
+        "back": 99257
+      }
+    ],
+    "sent": 300000,
+    "cost": 2229,
+    "back": 297771,
+    "target": 200282,
+    "verdict": "warning"
+  },
+  "alternatives": [],
+  "families": [
+    {
+      "round": "cj1",
+      "coins": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "value": 400000,
+      "share": 1.0
+    }
+  ]
+}
+
+$ tgc genome tests/scenarios/E36.yaml m1 --lang es
+exit 0
+--- stdout
+Moneda m1
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 18, destinatario 18, filtración 1
+Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Saltos ciegos: 1
+Necesita 1 ronda más para madurar.
+
+$ tgc genome tests/scenarios/E36.yaml m1 --lang en
+exit 0
+--- stdout
+Coin m1
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 18, recipient 18, leak 1
+Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Blind hops: 1
+It needs 1 round more to mature.
+
+$ tgc genome tests/scenarios/E36.yaml m1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "m1",
+  "founders": [
+    "K1",
+    "rev:leak"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 17.799999999999997,
+    "recipient": 17.799999999999997,
+    "leak": 1.0
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9936876656987754,
+  "rounds_left": 1,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E36.yaml m2 --lang es
+exit 0
+--- stdout
+Moneda m2
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 18, destinatario 18, filtración 18
+Saltos ciegos: 1
+Necesita 1 ronda más para madurar.
+
+$ tgc genome tests/scenarios/E36.yaml m2 --lang en
+exit 0
+--- stdout
+Coin m2
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 18, recipient 18, leak 18
+Blind hops: 1
+It needs 1 round more to mature.
+
+$ tgc genome tests/scenarios/E36.yaml m2 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "m2",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 17.799999999999997,
+    "recipient": 17.799999999999997,
+    "leak": 17.799999999999997
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9968438328493877,
+  "rounds_left": 1,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E36.yaml m3 --lang es
+exit 0
+--- stdout
+Moneda m3
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 18, destinatario 18, filtración 18
+Saltos ciegos: 1
+Necesita 1 ronda más para madurar.
+
+$ tgc genome tests/scenarios/E36.yaml m3 --lang en
+exit 0
+--- stdout
+Coin m3
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 18, recipient 18, leak 18
+Blind hops: 1
+It needs 1 round more to mature.
+
+$ tgc genome tests/scenarios/E36.yaml m3 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "m3",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 17.799999999999997,
+    "recipient": 17.799999999999997,
+    "leak": 17.799999999999997
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9968438328493877,
+  "rounds_left": 1,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E36.yaml m4 --lang es
+exit 0
+--- stdout
+Moneda m4
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 18, destinatario 18, filtración 18
+Saltos ciegos: 1
+Necesita 1 ronda más para madurar.
+
+$ tgc genome tests/scenarios/E36.yaml m4 --lang en
+exit 0
+--- stdout
+Coin m4
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 18, recipient 18, leak 18
+Blind hops: 1
+It needs 1 round more to mature.
+
+$ tgc genome tests/scenarios/E36.yaml m4 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "m4",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 17.799999999999997,
+    "recipient": 17.799999999999997,
+    "leak": 17.799999999999997
+  },
+  "blind_hops": 1,
+  "toxic": false,
+  "diversity": 0.9968438328493877,
+  "rounds_left": 1,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc genome tests/scenarios/E36.yaml u1 --lang es
+exit 0
+--- stdout
+Moneda u1
+Fundadores: Kraken (KYC)
+Grupo: identificado
+Posibles orígenes: cadena 1, destinatario 1, filtración 1
+Saltos ciegos: 0
+
+$ tgc genome tests/scenarios/E36.yaml u1 --lang en
+exit 0
+--- stdout
+Coin u1
+Founders: Kraken (KYC)
+Group: identified
+Possible origins: chain 1, recipient 1, leak 1
+Blind hops: 0
+
+$ tgc genome tests/scenarios/E36.yaml u1 --lang es --json
+exit 0
+--- stdout
+{
+  "profile": "standard",
+  "coin": "u1",
+  "founders": [
+    "K1"
+  ],
+  "group": "identified",
+  "anonset": {
+    "chain": 1.0,
+    "recipient": 1.0,
+    "leak": 1.0
+  },
+  "blind_hops": 0,
+  "toxic": false,
+  "diversity": 0.0,
+  "rounds_left": null,
+  "remix_cost": null,
+  "remix_cost_warning": false,
+  "explanations": []
+}
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Aviso fuerte
+Coste: 4,15 bits (2.077 sats). Cadena 1,29, destinatario 1,29, filtración 4,15.
+- m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+- Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.
+- Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Strong warning
+Cost: 4.15 bits (2,077 sats). Chain 1.29, recipient 1.29, leak 4.15.
+- m1 and m2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+- It cancels the mixing of your coin from Kraken: from 18 possible origins to 1.
+- Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "m1",
+    "m2"
+  ],
+  "profile": "economy",
+  "verdict": "strong_warning",
+  "rules": [
+    "R4"
+  ],
+  "bits": 4.153805336079035,
+  "bits_per_observer": {
+    "chain": 1.2859088720863803,
+    "recipient": 1.2859088720863803,
+    "leak": 4.153805336079035
+  },
+  "sats": 2076.9026680395177,
+  "explanations": [
+    "m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+    "Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.",
+    "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+  ],
+  "findings": [
+    {
+      "rule": "R4",
+      "verdict": "strong_warning",
+      "data": {
+        "round": "cj1",
+        "coins": [
+          "m1",
+          "m2"
+        ],
+        "via": []
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 4,15 bits (8.308 sats). Cadena 1,29, destinatario 1,29, filtración 4,15.
+- m1 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
+- m2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
+- m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+- Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.
+- Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 4.15 bits (8,308 sats). Chain 1.29, recipient 1.29, leak 4.15.
+- m1 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
+- m2 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
+- m1 and m2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+- It cancels the mixing of your coin from Kraken: from 18 possible origins to 1.
+- Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "m1",
+    "m2"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R3",
+    "R4"
+  ],
+  "bits": 4.153805336079035,
+  "bits_per_observer": {
+    "chain": 1.2859088720863803,
+    "recipient": 1.2859088720863803,
+    "leak": 4.153805336079035
+  },
+  "sats": 8307.61067215807,
+  "explanations": [
+    "m1 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
+    "m2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
+    "m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+    "Anula la mezcla de tu moneda de Kraken: pasa de 18 posibles orígenes a 1.",
+    "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "m1",
+        "anonset": 17.799999999999997,
+        "a_min": 20,
+        "hops": 1,
+        "min_hops": 1,
+        "rounds_left": 1
+      }
+    },
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "m2",
+        "anonset": 17.799999999999997,
+        "a_min": 20,
+        "hops": 1,
+        "min_hops": 1,
+        "rounds_left": 1
+      }
+    },
+    {
+      "rule": "R4",
+      "verdict": "strong_warning",
+      "data": {
+        "round": "cj1",
+        "coins": [
+          "m1",
+          "m2"
+        ],
+        "via": []
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile strict --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 3,70 bits (74.009 sats). Cadena 1,24, destinatario 1,24, filtración 3,70.
+- m1 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
+- m2 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
+- m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+- Anula la mezcla de tu moneda de Kraken: pasa de 13 posibles orígenes a 1.
+- Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile strict --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 3.70 bits (74,009 sats). Chain 1.24, recipient 1.24, leak 3.70.
+- m1 has not matured yet: it has 13.0 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
+- m2 has not matured yet: it has 13.0 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
+- m1 and m2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+- It cancels the mixing of your coin from Kraken: from 13 possible origins to 1.
+- Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m1,m2 --profile strict --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "m1",
+    "m2"
+  ],
+  "profile": "strict",
+  "verdict": "block",
+  "rules": [
+    "R3",
+    "R4"
+  ],
+  "bits": 3.700439718141092,
+  "bits_per_observer": {
+    "chain": 1.2410080995037949,
+    "recipient": 1.2410080995037949,
+    "leak": 3.700439718141092
+  },
+  "sats": 74008.79436282185,
+  "explanations": [
+    "m1 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.",
+    "m2 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.",
+    "m1 y m2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+    "Anula la mezcla de tu moneda de Kraken: pasa de 13 posibles orígenes a 1.",
+    "Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "m1",
+        "anonset": 13.0,
+        "a_min": 50,
+        "hops": 1,
+        "min_hops": 2,
+        "rounds_left": 1
+      }
+    },
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "m2",
+        "anonset": 13.0,
+        "a_min": 50,
+        "hops": 1,
+        "min_hops": 2,
+        "rounds_left": 1
+      }
+    },
+    {
+      "rule": "R4",
+      "verdict": "block",
+      "data": {
+        "round": "cj1",
+        "coins": [
+          "m1",
+          "m2"
+        ],
+        "via": []
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E36.yaml --coins m2,m3 --profile economy --lang es
+exit 0
+--- stdout
+Veredicto: Aviso fuerte
+Coste: 1,29 bits (643 sats). Cadena 1,29, destinatario 1,29, filtración 1,29.
+- m2 y m3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+- Reduce tus posibles orígenes de 18 a 7.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m2,m3 --profile economy --lang en
+exit 0
+--- stdout
+Verdict: Strong warning
+Cost: 1.29 bits (643 sats). Chain 1.29, recipient 1.29, leak 1.29.
+- m2 and m3 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+- It reduces your possible origins from 18 to 7.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m2,m3 --profile economy --lang es --json
+exit 0
+--- stdout
+{
+  "coins": [
+    "m2",
+    "m3"
+  ],
+  "profile": "economy",
+  "verdict": "strong_warning",
+  "rules": [
+    "R4"
+  ],
+  "bits": 1.2859088720863803,
+  "bits_per_observer": {
+    "chain": 1.2859088720863803,
+    "recipient": 1.2859088720863803,
+    "leak": 1.2859088720863803
+  },
+  "sats": 642.9544360431902,
+  "explanations": [
+    "m2 y m3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+    "Reduce tus posibles orígenes de 18 a 7."
+  ],
+  "findings": [
+    {
+      "rule": "R4",
+      "verdict": "strong_warning",
+      "data": {
+        "round": "cj1",
+        "coins": [
+          "m2",
+          "m3"
+        ],
+        "via": []
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+
+$ tgc eval tests/scenarios/E36.yaml --coins m2,m3 --profile standard --lang es
+exit 1
+--- stdout
+Veredicto: Bloqueo
+Coste: 1,29 bits (2.572 sats). Cadena 1,29, destinatario 1,29, filtración 1,29.
+- m2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
+- m3 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
+- m2 y m3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
+- Reduce tus posibles orígenes de 18 a 7.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m2,m3 --profile standard --lang en
+exit 1
+--- stdout
+Verdict: Block
+Cost: 1.29 bits (2,572 sats). Chain 1.29, recipient 1.29, leak 1.29.
+- m2 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
+- m3 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
+- m2 and m3 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
+- It reduces your possible origins from 18 to 7.
+
+$ tgc eval tests/scenarios/E36.yaml --coins m2,m3 --profile standard --lang es --json
+exit 1
+--- stdout
+{
+  "coins": [
+    "m2",
+    "m3"
+  ],
+  "profile": "standard",
+  "verdict": "block",
+  "rules": [
+    "R3",
+    "R4"
+  ],
+  "bits": 1.2859088720863803,
+  "bits_per_observer": {
+    "chain": 1.2859088720863803,
+    "recipient": 1.2859088720863803,
+    "leak": 1.2859088720863803
+  },
+  "sats": 2571.8177441727607,
+  "explanations": [
+    "m2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
+    "m3 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
+    "m2 y m3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
+    "Reduce tus posibles orígenes de 18 a 7."
+  ],
+  "findings": [
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "m2",
+        "anonset": 17.799999999999997,
+        "a_min": 20,
+        "hops": 1,
+        "min_hops": 1,
+        "rounds_left": 1
+      }
+    },
+    {
+      "rule": "R3",
+      "verdict": "block",
+      "data": {
+        "coin": "m3",
+        "anonset": 17.799999999999997,
+        "a_min": 20,
+        "hops": 1,
+        "min_hops": 1,
+        "rounds_left": 1
+      }
+    },
+    {
+      "rule": "R4",
+      "verdict": "strong_warning",
+      "data": {
+        "round": "cj1",
+        "coins": [
+          "m2",
+          "m3"
+        ],
+        "via": []
+      }
+    }
+  ],
+  "pending_candidates": {},
+  "waiting": []
+}
+

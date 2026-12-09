@@ -1,0 +1,38 @@
+scenario: E05
+title: Ataque de intersección
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 160000, founder: K1}]
+  - id: cjA
+    type: coinjoin
+    k: {100000: 100}
+    foreign_inputs: 99
+    inputs: [u1]
+    outputs:
+      - {id: m1a, amount: 100000}
+      - {id: c1, amount: 59000}
+  - remix: {from: m1a, as: m1, rounds: 1, k: 100, foreign_inputs: 99, denomination: 100000}
+  - id: cjB
+    type: coinjoin
+    k: {50000: 100}
+    foreign_inputs: 99
+    inputs: [c1]
+    outputs:
+      - {id: m2a, amount: 50000}
+  - remix: {from: m2a, as: m2, rounds: 1, k: 100, foreign_inputs: 99, denomination: 50000}
+cases:
+  - name: both-matured
+    genome: {coin: m2}
+    expected:
+      standard: {anonset: {chain: 139.6}, blind_hops: 2}
+      economy: {anonset: {chain: 139.6}, blind_hops: 2}
+      strict: {anonset: {chain: 100}, blind_hops: 2}
+  - name: intersection
+    spend: {coins: [m1, m2]}
+    expected:
+      standard: {verdict: strong_warning, rules: [R8], absent_rules: [R2], bits: 7.13, sats: 14250, explanation: "vienen de la misma moneda de Kraken"}
+      economy: {verdict: strong_warning, rules: [R8], absent_rules: [R2], bits: 7.13, sats: 3563, explanation: "vienen de la misma moneda de Kraken"}
+      strict: {verdict: block, rules: [R8], bits: 6.64, sats: 132900, explanation: "remezclar más no lo arregla"}

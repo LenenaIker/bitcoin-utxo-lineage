@@ -1,0 +1,47 @@
+scenario: E36
+title: Salida de coinjoin revelada
+# m1 is revealed. The round does not tell which input was ours, so u1 is
+# not revealed, nor are the sisters. Spending m1 with a sister costs what
+# m2 hid from the leak, on top of R4.
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 401000, founder: K1}]}
+  - id: cj1
+    type: coinjoin
+    height: 110
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u1]
+    outputs:
+      - {id: m1, amount: 100000}
+      - {id: m2, amount: 100000}
+      - {id: m3, amount: 100000}
+      - {id: m4, amount: 100000}
+revealed:
+  leak: [m1]
+cases:
+  - name: the-revealed-output
+    genome: {coin: m1}
+    expected:
+      standard: {founders: [K1, rev:leak], anonset: {chain: 17.8, recipient: 17.8, leak: 1}, blind_hops: 1}
+  - name: not-back-through-the-round
+    genome: {coin: u1}
+    expected:
+      standard: {founders: [K1]}
+  - name: not-to-the-sisters
+    genome: {coin: m2}
+    expected:
+      standard: {founders: [K1], anonset: {leak: 17.8}}
+  - name: with-a-sister
+    spend: {coins: [m1, m2]}
+    expected:
+      standard: {verdict: block, rules: [R3, R4], bits: 4.15}
+      strict: {verdict: block, rules: [R3, R4], bits: 3.7}
+      economy: {verdict: strong_warning, rules: [R4], bits: 4.15}
+  - name: two-sisters-not-revealed
+    spend: {coins: [m2, m3]}
+    expected:
+      standard: {verdict: block, rules: [R3, R4], bits: 1.29}
+      economy: {verdict: strong_warning, rules: [R4], bits: 1.29}

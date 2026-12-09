@@ -1,0 +1,88 @@
+scenario: E20
+title: Madurez con k realista y cota de la ganancia
+settings:
+  remix_fee_per_round: 300
+founders:
+  - {id: A3, class: F2F-anon}
+  - {id: A4, class: F2F-anon}
+  - {id: A13, class: F2F-anon}
+  - {id: A14, class: F2F-anon}
+  - {id: B1, class: F2F-anon}
+  - {id: C1, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs:
+      - {id: a3d, amount: 120000, founder: A3}
+  - id: d2
+    type: receive
+    outputs: [{id: a4d, amount: 120000, founder: A4}]
+  - id: d3
+    type: receive
+    outputs: [{id: a13d, amount: 120000, founder: A13}]
+  - id: d4
+    type: receive
+    outputs: [{id: a14d, amount: 120000, founder: A14}]
+  - id: d5
+    type: receive
+    outputs: [{id: b1d, amount: 120000, founder: B1}]
+  - id: d6
+    type: receive
+    outputs: [{id: c1d, amount: 60000, founder: C1}]
+  - remix: {from: a3d, as: a3, rounds: 3, k: 8, foreign_inputs: 10, denomination: 100000}
+  - remix: {from: a4d, as: a4, rounds: 4, k: 8, foreign_inputs: 10, denomination: 100000}
+  - remix: {from: a13d, as: a13, rounds: 13, k: 8, foreign_inputs: 10, denomination: 100000}
+  - remix: {from: a14d, as: a14, rounds: 14, k: 8, foreign_inputs: 10, denomination: 100000}
+  # b) 9 foreign equal outputs that all come from a single foreign input.
+  - remix: {from: b1d, as: b1, rounds: 1, k: 10, foreign_inputs: 1, denomination: 100000}
+  # c) a 50,000 sat coin after one round.
+  - remix: {from: c1d, as: c1, rounds: 1, k: 8, foreign_inputs: 10, denomination: 50000}
+cases:
+  - name: a-standard-3-rounds
+    spend: {coins: [a3]}
+    expected:
+      standard: {verdict: block, rules: [R3]}
+      economy: {verdict: permit, absent_rules: [R3]}
+  - name: a-standard-3-rounds-progress
+    genome: {coin: a3}
+    expected:
+      standard: {anonset: {chain: 15.7}, rounds_left: 1}
+      economy: {anonset: {chain: 15.7}, rounds_left: 0}
+  - name: a-standard-4-rounds
+    spend: {coins: [a4]}
+    expected:
+      standard: {verdict: permit}
+      economy: {verdict: permit}
+  - name: a-standard-4-rounds-anonset
+    genome: {coin: a4}
+    expected:
+      standard: {anonset: {chain: 20.6}, rounds_left: 0}
+      economy: {anonset: {chain: 20.6}, rounds_left: 0}
+  - name: a-strict-13-rounds
+    spend: {coins: [a13]}
+    expected:
+      strict: {verdict: block, rules: [R3]}
+  - name: a-strict-13-rounds-progress
+    genome: {coin: a13}
+    expected:
+      strict: {anonset: {chain: 46.5}, rounds_left: 1}
+  - name: a-strict-14-rounds
+    spend: {coins: [a14]}
+    expected:
+      strict: {verdict: permit}
+  - name: a-strict-14-rounds-anonset
+    genome: {coin: a14}
+    expected:
+      strict: {anonset: {chain: 50}, rounds_left: 0}
+  - name: b-gain-capped-by-foreign-inputs
+    genome: {coin: b1}
+    expected:
+      standard: {anonset: {chain: 2}, wasabi_anonset: 2}
+      economy: {anonset: {chain: 2.0}, wasabi_anonset: 2.0}
+      strict: {anonset: {chain: 2}, wasabi_anonset: 2}
+  - name: c-remix-cost-warning
+    genome: {coin: c1}
+    expected:
+      strict: {rounds_left: 13, remix_cost_warning: true, explanation: "bajar de perfil"}
+      standard: {rounds_left: 3, remix_cost_warning: false}
+      economy: {rounds_left: 0, remix_cost_warning: false}

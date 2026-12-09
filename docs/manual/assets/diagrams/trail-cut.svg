@@ -1,0 +1,22 @@
+<svg class="tgc-diagram" viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tc-t">
+  <title id="tc-t">A trail cut: a coin leaves for a service that cannot link what goes in with what comes out, and comes back to a new address as a new founder with no ancestry, keeping the group of what was sent.</title>
+  <defs><marker id="tc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <path class="d-line" d="M20,40 L58,70"/><path class="d-line" d="M20,100 L58,80"/>
+  <text x="6" y="28" class="d-small">its ancestry</text>
+  <circle class="d-coin d-kyc" cx="80" cy="75" r="22"/><text x="80" y="79" text-anchor="middle" class="d-small">KYC</text>
+  <text x="80" y="116" text-anchor="middle" class="d-small">your coin</text>
+  <path class="d-line" d="M102,75 L238,75" marker-end="url(#tc-a)"/>
+  <text x="170" y="65" text-anchor="middle" class="d-small">leaves</text>
+  <rect class="d-tx" x="240" y="30" width="220" height="90" rx="40"/>
+  <text x="350" y="68" text-anchor="middle" class="d-bold">Service that cannot</text>
+  <text x="350" y="86" text-anchor="middle" class="d-bold">link in and out</text>
+  <text x="350" y="146" text-anchor="middle" class="d-small">Fedimint or Cashu ecash,</text>
+  <text x="350" y="160" text-anchor="middle" class="d-small">a Monero or shielded Zcash round trip</text>
+  <path class="d-line" d="M460,75 L588,75" marker-end="url(#tc-a)"/>
+  <text x="525" y="65" text-anchor="middle" class="d-small">comes back</text>
+  <circle class="d-coin d-kyc" cx="612" cy="75" r="22"/><text x="612" y="79" text-anchor="middle" class="d-small">KYC</text>
+  <text x="612" y="116" text-anchor="middle" class="d-small">new founder,</text>
+  <text x="612" y="130" text-anchor="middle" class="d-small">no ancestry,</text>
+  <text x="612" y="144" text-anchor="middle" class="d-small">same group</text>
+  <text x="350" y="196" text-anchor="middle" class="d-warn-text">Weak if it comes back too soon, or with almost the same amount: then the ancestry stays.</text>
+</svg>

@@ -1,0 +1,110 @@
+# Regtest environment for the integration tests.
+# Every service shares the network namespace of bitcoind, because Wasabi in
+# regtest expects Bitcoin Core and the coordinator on localhost.
+#
+# The credentials (tgc:tgc) are fixed test values for this regtest stack,
+# published on 127.0.0.1 only. Never copy them to a node on any other
+# network.
+#
+# Third-party images are pinned by digest, so a re-pushed tag cannot change
+# what runs. The tag is kept for reading only.
+name: tgc-regtest
+
+x-wasabi: &wasabi
+  build: ./wasabi
+  image: tgc-regtest/wasabi:2.8.5
+  network_mode: service:bitcoind
+  restart: unless-stopped
+  environment:
+    WASABI_LOGLEVEL: ${WASABI_LOGLEVEL:-info}
+
+services:
+  bitcoind:
+    image: bitcoin/bitcoin:29.5@sha256:97b2ae3833880760b36481cba435de7b6f32218bc8eb6aaa5ac321d9591b9ae4
+    command:
+      - bitcoind
+      - -regtest
+      - -server
+      - -rest
+      - -txindex
+      - -blockfilterindex
+      - -peerblockfilters
+      - -fallbackfee=0.0001
+      - -rpcuser=tgc
+      - -rpcpassword=tgc
+      - -rpcbind=0.0.0.0
+      - -rpcallowip=0.0.0.0/0
+      - -bind=0.0.0.0
+      - -listenonion=0
+      - -printtoconsole
+    ports:
+      - "127.0.0.1:18443:18443"   # Bitcoin Core RPC
+      - "127.0.0.1:18444:18444"   # Bitcoin Core P2P (compact block filters)
+      - "127.0.0.1:50001:50001"   # electrs
+      - "127.0.0.1:37126:37126"   # Wasabi coordinator
+      - "127.0.0.1:37128:37128"   # Wasabi daemon alice
+      - "127.0.0.1:37129:37129"   # Wasabi daemon bob
+      - "127.0.0.1:37130:37130"   # Wasabi daemon carol
+      - "127.0.0.1:37131:37131"   # Wasabi daemon dave (restores only)
+    volumes:
+      - bitcoind:/home/bitcoin/.bitcoin
+
+  electrs:
+    # electrs 0.12 needs Bitcoin Core PR 33657, which 29.x lacks.
+    image: getumbrel/electrs:v0.11.1@sha256:f1d5d4e431d39e0aaa0697014d2852880183e350ffcad612edb87183f0c11b25
+    network_mode: service:bitcoind
+    depends_on: [bitcoind]
+    restart: unless-stopped
+    command: [--conf, /etc/electrs.toml, --skip-default-conf-files]
+    volumes:
+      - electrs:/data
+      - ./electrs.toml:/etc/electrs.toml:ro
+
+  coordinator:
+    <<: *wasabi
+    command: [coordinator]
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:37126
+    depends_on: [bitcoind]
+    volumes:
+      - coordinator:/data
+
+  alice:
+    <<: *wasabi
+    command: [daemon, "37128"]
+    depends_on: [coordinator]
+    volumes:
+      - alice:/data
+
+  bob:
+    <<: *wasabi
+    command: [daemon, "37129"]
+    depends_on: [coordinator]
+    volumes:
+      - bob:/data
+
+  carol:
+    <<: *wasabi
+    command: [daemon, "37130"]
+    depends_on: [coordinator]
+    volumes:
+      - carol:/data
+
+  # Never hosts a wallet that coinjoins: wallets of one daemon share their
+  # transaction store, so a restore next to another participant of the same
+  # rounds is not a clean restore (WalletWasabi issue #7453).
+  dave:
+    <<: *wasabi
+    command: [daemon, "37131"]
+    depends_on: [coordinator]
+    volumes:
+      - dave:/data
+
+volumes:
+  bitcoind:
+  electrs:
+  coordinator:
+  alice:
+  bob:
+  carol:
+  dave:

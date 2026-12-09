@@ -1,0 +1,29 @@
+<svg class="tgc-diagram" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gr-t">
+  <title id="gr-t">The three traceability groups. Coins of the identified group never meet coins of the other two. The financial trail and untraced groups are kept apart in the Maximum privacy and Default profiles, and may meet in Economy after a warning. Coins of the same group may meet.</title>
+  <rect class="d-coin d-kyc" x="15" y="95" width="215" height="120" rx="10"/>
+  <text x="122" y="122" text-anchor="middle" class="d-title">2 · Identified</text>
+  <text x="122" y="148" text-anchor="middle">KYC · ID · UNK</text>
+  <text x="122" y="172" text-anchor="middle" class="d-small">exchange, salary,</text>
+  <text x="122" y="186" text-anchor="middle" class="d-small">unknown origin</text>
+  <rect class="d-coin d-trail" x="272" y="95" width="215" height="120" rx="10"/>
+  <text x="380" y="122" text-anchor="middle" class="d-title">1 · Financial trail</text>
+  <text x="380" y="148" text-anchor="middle">P2P-trace</text>
+  <text x="380" y="172" text-anchor="middle" class="d-small">peer-to-peer trade paid</text>
+  <text x="380" y="186" text-anchor="middle" class="d-small">by bank, card or app</text>
+  <rect class="d-coin d-cash" x="530" y="95" width="215" height="120" rx="10"/>
+  <text x="637" y="122" text-anchor="middle" class="d-title">0 · Untraced</text>
+  <text x="637" y="148" text-anchor="middle">F2F-known · F2F-anon</text>
+  <text x="637" y="164" text-anchor="middle">MIN</text>
+  <text x="637" y="186" text-anchor="middle" class="d-small">cash in person, your own mining</text>
+  <path class="d-bad" d="M122,95 C122,45 637,45 637,95"/>
+  <path class="d-bad" d="M373,52 L387,66 M387,52 L373,66"/>
+  <text x="380" y="34" text-anchor="middle" class="d-bad-text">Identified never meets another group (R1)</text>
+  <path class="d-bad" d="M230,155 L272,155"/>
+  <path class="d-bad" d="M244,148 L258,162 M258,148 L244,162"/>
+  <path class="d-line d-blind" d="M487,155 L530,155"/>
+  <text x="508" y="146" text-anchor="middle" class="d-warn-text">?</text>
+  <text x="122" y="240" text-anchor="middle" class="d-small">inside a group: allowed,</text>
+  <text x="122" y="254" text-anchor="middle" class="d-small">with a cost in bits</text>
+  <text x="508" y="240" text-anchor="middle" class="d-small">trail with untraced: blocked in Maximum privacy</text>
+  <text x="508" y="254" text-anchor="middle" class="d-small">and Default; allowed in Economy, after a warning</text>
+</svg>

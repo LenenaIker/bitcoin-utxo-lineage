@@ -1,0 +1,33 @@
+scenario: E24
+title: Dos KYC y dos P2P de proveedores distintos
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: K2, class: KYC, provider: Binance}
+  - {id: P1, class: P2P-trace, provider: Bisq}
+  - {id: P2, class: P2P-trace, provider: HodlHodl}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: k1d, amount: 200000, founder: K1}]
+  - id: d2
+    type: receive
+    outputs: [{id: k2d, amount: 200000, founder: K2}]
+  - id: d3
+    type: receive
+    outputs: [{id: p1d, amount: 200000, founder: P1}]
+  - id: d4
+    type: receive
+    outputs: [{id: p2d, amount: 200000, founder: P2}]
+cases:
+  - name: two-kyc
+    spend: {coins: [k1d, k2d]}
+    expected:
+      strict: {verdict: strong_warning, rules: [R5], bits: 3, sats: 60000}
+      standard: {verdict: info, rules: [R5], bits: 0, sats: 0, explanation: "Tu tabla de mezclas lo deja libre"}
+      economy: {verdict: info, rules: [R5], bits: 0, sats: 0}
+  - name: two-p2p
+    spend: {coins: [p1d, p2d]}
+    expected:
+      strict: {verdict: strong_warning, rules: [R5], bits: 5, sats: 100000}
+      standard: {verdict: info, rules: [R5], bits: 0, sats: 0}
+      economy: {verdict: info, rules: [R5], bits: 0, sats: 0}

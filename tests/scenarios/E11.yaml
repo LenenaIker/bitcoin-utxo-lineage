@@ -1,0 +1,19 @@
+scenario: E11
+title: P2P con Bizum junto a F2F
+founders:
+  - {id: P1, class: P2P-trace, method: Bizum}
+  - {id: F1, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: p2p, amount: 300000, founder: P1}]
+  - id: d2
+    type: receive
+    outputs: [{id: f2f, amount: 300000, founder: F1}]
+cases:
+  - name: trail-with-untraced
+    spend: {coins: [p2p, f2f]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      economy: {verdict: info, rules: [R5], absent_rules: [R1], bits: 0, sats: 0, explanation: "a tu rastro bancario para siempre"}
+      strict: {verdict: block, rules: [R1]}

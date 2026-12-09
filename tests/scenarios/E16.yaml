@@ -1,0 +1,23 @@
+scenario: E16
+title: Enfriamiento (R9)
+founders:
+  - {id: F1, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    height: 900
+    outputs: [{id: u1, amount: 120000, founder: F1}]
+  - remix: {from: u1, as: m2, rounds: 2, k: 100, foreign_inputs: 99, denomination: 100000, start_height: 1000}
+cases:
+  - name: spent-10-blocks-after-round
+    spend: {coins: [m2], height: 1011}
+    expected:
+      standard: {verdict: info, rules: [R9], bits: 0, sats: 0}
+      economy: {verdict: info, rules: [R9], bits: 0.0, sats: 0}
+      strict: {verdict: warning, rules: [R9], bits: 1, sats: 20000}
+  - name: spent-after-cooldown
+    spend: {coins: [m2], height: 1200}
+    expected:
+      standard: {verdict: permit, absent_rules: [R9]}
+      economy: {verdict: permit, absent_rules: [R9]}
+      strict: {verdict: permit, absent_rules: [R9], bits: 0}

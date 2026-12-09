@@ -1,0 +1,51 @@
+scenario: E21
+title: Sanciones de remezcla
+founders:
+  - {id: F1, class: F2F-anon}
+  - {id: F2, class: F2F-anon}
+transactions:
+  - id: d1
+    type: receive
+    outputs: [{id: u1, amount: 120000, founder: F1}]
+  - remix: {from: u1, as: m1, rounds: 1, k: 10, foreign_inputs: 9, denomination: 100000}
+  # a) 4 of the 9 foreign inputs are foreign outputs of our previous round.
+  - id: cj2
+    type: coinjoin
+    k: {100000: 10}
+    foreign_inputs: 9
+    foreign_from: {m1-cj1: {100000: 4}}
+    inputs: [m1]
+    outputs: [{id: m2, amount: 100000}]
+  # b) penalties from two levels back.
+  - id: cj3
+    type: coinjoin
+    k: {100000: 10}
+    foreign_inputs: 9
+    foreign_from: {m1-cj1: {100000: 3}, cj2: {100000: 2}}
+    inputs: [m2]
+    outputs: [{id: m3, amount: 100000}]
+  # c) every foreign peer comes back from the previous round.
+  - id: d2
+    type: receive
+    outputs: [{id: v1, amount: 120000, founder: F2}]
+  - remix: {from: v1, as: n1, rounds: 1, k: 10, foreign_inputs: 9, denomination: 100000}
+  - remix: {from: n1, as: n2, rounds: 1, k: 10, foreign_inputs: 9, denomination: 100000, foreign_from: {n1-cj1: {100000: 9}}}
+cases:
+  - name: a-one-level
+    genome: {coin: m2}
+    expected:
+      standard: {anonset: {chain: 9.6}, wasabi_anonset: 15}
+      economy: {anonset: {chain: 9.6}, wasabi_anonset: 15.0}
+      strict: {anonset: {chain: 6.0}, wasabi_anonset: 15}
+  - name: b-two-levels
+    genome: {coin: m3}
+    expected:
+      standard: {anonset: {chain: 10.9}, wasabi_anonset: 19}
+      economy: {anonset: {chain: 10.9}, wasabi_anonset: 19.0}
+      strict: {anonset: {chain: 6.0}, wasabi_anonset: 19}
+  - name: c-same-peers-add-nothing
+    genome: {coin: n2}
+    expected:
+      standard: {anonset: {chain: 7.3}, wasabi_anonset: 10}
+      economy: {anonset: {chain: 7.3}, wasabi_anonset: 10.0}
+      strict: {anonset: {chain: 5.5}, wasabi_anonset: 10}

@@ -1,0 +1,43 @@
+scenario: E32
+title: Consolidación por corte de dos orígenes del mismo grupo
+# A sister of a Kraken round and one of a Bitstamp round go out apart to the
+# same cut and come back as one coin. The chain never saw them together, so
+# spending the return alone links nothing; it keeps both founders.
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+  - {id: K2, class: KYC, provider: Bitstamp}
+transactions:
+  - {id: d1, type: receive, height: 100, outputs: [{id: u1, amount: 200500, founder: K1}]}
+  - id: cj1
+    type: coinjoin
+    height: 110
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u1]
+    outputs: [{id: a1, amount: 100000}, {id: a2, amount: 100000}]
+  - {id: d2, type: receive, height: 120, outputs: [{id: u2, amount: 200500, founder: K2}]}
+  - id: cj2
+    type: coinjoin
+    height: 130
+    k: {100000: 100}
+    k_pair: {100000: 10}
+    foreign_inputs: 95
+    inputs: [u2]
+    outputs: [{id: b1, amount: 100000}, {id: b2, amount: 100000}]
+  - {id: o1, type: normal, height: 200, inputs: [a1], outputs: [{id: s1, amount: 99800, own: false}]}
+  - {id: o2, type: normal, height: 300, inputs: [b1], outputs: [{id: s2, amount: 99800, own: false}]}
+  - {id: back, type: receive, height: 2000, outputs: [{id: r1, amount: 198000}]}
+cuts:
+  - {id: c1, kind: cashu, sent: [a1, b1], returns: [r1]}
+cases:
+  - name: the-consolidated-return-alone
+    spend: {coins: [r1]}
+    expected:
+      standard: {verdict: permit, absent_rules: [R0, R1, R4, R8]}
+      strict: {verdict: permit, absent_rules: [R0, R1, R4, R8]}
+  - name: with-a-sister-left-behind
+    spend: {coins: [r1, a2]}
+    expected:
+      standard: {absent_rules: [R4, R8]}
+      strict: {absent_rules: [R4, R8]}

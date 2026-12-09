@@ -1,0 +1,100 @@
+scenario: E29
+title: Payjoin recibido y enviado
+founders:
+  - {id: F1, class: F2F-anon}
+  - {id: F2, class: F2F-anon}
+  - {id: F3, class: F2F-anon}
+  - {id: F4, class: F2F-anon}
+  - {id: B1, class: KYC, provider: BullBitcoin}
+  - {id: B2, class: KYC, provider: BullBitcoin}
+  # Whom the sent payjoin paid, declared: undeclared, its change would wait
+  # for it (R0).
+  - {id: "spd:payee", class: F2F-anon}
+transactions:
+  # a) Received, the incoming sats not labelled yet.
+  - id: d1
+    type: receive
+    outputs: [{id: d1c, amount: 1000000, founder: F1}]
+  - id: pja
+    type: payjoin
+    inputs: [d1c]
+    incoming: {amount: 499000}
+    outputs: [{id: pja0, amount: 1499000}]
+  # b) Received from a KYC exchange.
+  - id: d2
+    type: receive
+    outputs: [{id: d2c, amount: 1000000, founder: F2}]
+  - id: pjb
+    type: payjoin
+    inputs: [d2c]
+    incoming: {amount: 499000, founder: B1}
+    outputs: [{id: pjb0, amount: 1499000}]
+  - id: d3
+    type: receive
+    outputs: [{id: d3c, amount: 200000, founder: F3}]
+  # c) Received on a mixed coin.
+  - id: d4
+    type: receive
+    outputs: [{id: d4c, amount: 2100000, founder: F4}]
+  - remix: {from: d4c, as: m, rounds: 1, k: 10, foreign_inputs: 9, denomination: 2000000}
+  - id: pjc
+    type: payjoin
+    inputs: [m]
+    incoming: {amount: 499000, founder: B2}
+    outputs: [{id: pjc0, amount: 2499000}]
+  # d) Sent from a mixed coin: the payee adds 300000 and takes 1300000.
+  - id: d5
+    type: receive
+    outputs: [{id: d5c, amount: 2100000, founder: F4}]
+  - remix: {from: d5c, as: m2, rounds: 1, k: 10, foreign_inputs: 9, denomination: 2000000}
+  - id: spd
+    type: payjoin
+    inputs: [m2]
+    outputs:
+      - {id: payee, amount: 1300000, own: false, address: bc1qpayee}
+      - {id: spd1, amount: 999000}
+cases:
+  - name: received-unlabelled
+    spend: {coins: [pja0]}
+    expected:
+      standard: {verdict: block, rules: [R0]}
+      strict: {verdict: block, rules: [R0]}
+      economy: {verdict: block, rules: [R0]}
+  - name: received-kyc-alone
+    spend: {coins: [pjb0]}
+    expected:
+      standard: {verdict: permit, absent_rules: [R0, R1]}
+      strict: {verdict: permit, absent_rules: [R0, R1]}
+      economy: {verdict: permit, absent_rules: [R0, R1]}
+  - name: received-kyc-with-cash
+    spend: {coins: [pjb0, d3c]}
+    expected:
+      standard: {verdict: block, rules: [R1]}
+      strict: {verdict: block, rules: [R1]}
+      economy: {verdict: block, rules: [R1]}
+  - name: received-kyc-genome
+    genome: {coin: pjb0}
+    expected:
+      standard: {anonset: {chain: 1, recipient: 1}, explanation: "juntó tus monedas del grupo 0 con un pago del grupo 2"}
+  - name: received-on-mixed-coin
+    genome: {coin: pjc0}
+    expected:
+      standard: {anonset: {chain: 1, recipient: 1}, wasabi_anonset: 10, explanation: "quien pagó sabe qué moneda aportaste"}
+      strict: {anonset: {chain: 1, recipient: 1}, wasabi_anonset: 10}
+      economy: {anonset: {chain: 1, recipient: 1}, wasabi_anonset: 10}
+  - name: sent-change
+    genome: {coin: spd1}
+    expected:
+      standard: {anonset: {recipient: 1}, wasabi_anonset: 10}
+      strict: {anonset: {recipient: 1}, wasabi_anonset: 10}
+      economy: {anonset: {recipient: 1}, wasabi_anonset: 10}
+  - name: sent-change-no-label
+    spend: {coins: [spd1]}
+    expected:
+      standard: {absent_rules: [R0]}
+  - name: pay-the-payee-again
+    spend: {coins: [spd1], to: bc1qpayee}
+    expected:
+      standard: {rules: [R6]}
+      strict: {rules: [R6]}
+      economy: {verdict: strong_warning, rules: [R6]}

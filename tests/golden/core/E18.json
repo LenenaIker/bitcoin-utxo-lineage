@@ -1,0 +1,488 @@
+[
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 300000,
+   "spendable": 0,
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 30000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 150000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "2.0",
+  "amount": 270000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 300000,
+   "spendable": 0,
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 30000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 150000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "strict",
+  "feerate": "20.0",
+  "amount": 270000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 300000,
+   "spendable": 0,
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 30000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 150000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "2.0",
+  "amount": 270000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 300000,
+   "spendable": 0,
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 30000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 150000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "standard",
+  "feerate": "20.0",
+  "amount": 270000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 300000,
+   "spendable": 0,
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 30000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 150000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "2.0",
+  "amount": 270000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "max": {
+   "_type": "MaxSpend",
+   "no_block": null,
+   "no_serious": null,
+   "no_warning": null,
+   "total": 300000,
+   "spendable": 0,
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "left_out": [],
+   "waiting": [],
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 30000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 150000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ },
+ {
+  "profile": "economy",
+  "feerate": "20.0",
+  "amount": 270000,
+  "selection": {
+   "_type": "Selection",
+   "proposals": [],
+   "excluded": {
+    "u1": [
+     "R0"
+    ]
+   },
+   "rounds_left": {},
+   "left_out": [],
+   "waiting": [],
+   "waiting_could_pay": null,
+   "method": "bnb",
+   "evaluated": 1
+  }
+ }
+]

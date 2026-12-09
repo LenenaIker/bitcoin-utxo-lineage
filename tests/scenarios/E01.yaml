@@ -1,0 +1,17 @@
+scenario: E01
+title: Dos UTXOs de la misma retirada de Kraken
+founders:
+  - {id: K1, class: KYC, provider: Kraken}
+transactions:
+  - id: d1
+    type: receive
+    outputs:
+      - {id: u1, amount: 300000, founder: K1}
+      - {id: u2, amount: 200000, founder: K1}
+cases:
+  - name: same-withdrawal
+    spend: {coins: [u1, u2]}
+    expected:
+      standard: {verdict: permit, bits: 0, sats: 0}
+      economy: {verdict: permit, bits: 0.0, sats: 0}
+      strict: {verdict: permit, bits: 0, sats: 0}

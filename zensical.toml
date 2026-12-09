@@ -1,0 +1,109 @@
+# The public manual. Build it with
+# `make manual`, read it with `make manual-serve`. Nothing here may make a page
+# load anything from another host: no web fonts, emoji CDN, MathJax, repo_url
+# (the theme would query api.github.com) or analytics. `make manual` checks it.
+
+[project]
+site_name = "TheGreyCow"
+site_description = "Read-only Bitcoin wallet that tracks the lineage of each UTXO to prevent harmful coin merges"
+copyright = "TheGreyCow 1.0.0.dev0 &middot; Copyright &copy; The TheGreyCow authors. Apache-2.0."
+docs_dir = "docs/manual"
+site_dir = "site"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Concepts" = [
+    "concepts/index.md",
+    "concepts/lineage.md",
+    "concepts/anonset.md",
+    "concepts/merging.md",
+    "concepts/maturity.md",
+    "concepts/genome.md",
+    "concepts/revealed.md",
+  ] },
+  # BEGIN reference (scripts/manual.py reference)
+  { "API reference" = [
+    "reference/index.md",
+    "reference/domain.md",
+    "reference/assumptions-for-the-simulator.md",
+    "reference/profiles.md",
+    "reference/lineage-and-anonymity-sets.md",
+    "reference/ancestry-tree-and-its-drawing.md",
+    "reference/evaluation.md",
+    "reference/genome.md",
+    "reference/coin-selection-and-fees.md",
+    "reference/most-that-can-be-sent-in-one-transaction.md",
+    "reference/exclusions.md",
+    "reference/pockets.md",
+    "reference/trail-cuts.md",
+    "reference/class-suggestions-for-unlabelled-deposits.md",
+    "reference/chain-conversion-and-coinjoin-detection.md",
+    "reference/explanations-and-formatting.md",
+    "reference/text-shared-by-the-clients.md",
+  ] },
+  # END reference
+  { "Versioning" = "versioning.md" },
+]
+
+extra_css = ["assets/diagrams.css"]
+
+[project.theme]
+font = false
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.snippets.check_paths = true
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+options.show_root_heading = true
+options.show_root_full_path = false
+options.show_symbol_type_heading = true
+options.show_source = false
+options.show_if_no_docstring = true
+options.show_bases = false
+options.members_order = "source"
+options.docstring_style = "google"
+options.separate_signature = true
+options.show_signature_annotations = true
+options.signature_crossrefs = true
