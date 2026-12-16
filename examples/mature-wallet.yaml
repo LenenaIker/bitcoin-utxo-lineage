@@ -1,5 +1,5 @@
 # A mature wallet: about two years of a real user, early mistakes included.
-#   tgc demo examples/cartera-madura.yaml
+#   tgc demo examples/mature-wallet.yaml
 #
 # Heights run from 1 000 to the tip at 106 000 (about two years of blocks).
 # Figures at 2 sat/vB in the Default profile.

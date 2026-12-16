@@ -56,7 +56,7 @@ def test_the_mature_wallet_shows_what_its_header_promises() -> None:
     from thegreycow.genome import genome
     from thegreycow.rules.findings import RuleId
 
-    wallet = load(EXAMPLES / "cartera-madura.yaml").wallet
+    wallet = load(EXAMPLES / "mature-wallet.yaml").wallet
     assert len(wallet.unspent()) >= 30
     assert statuses(wallet)["c1"].quality is CutQuality.STRONG
     assert wallet.waiting_confirmation() == ["k8:0"]

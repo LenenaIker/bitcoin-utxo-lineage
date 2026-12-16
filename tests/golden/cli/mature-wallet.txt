@@ -1,16 +1,16 @@
-$ tgc profile examples/cartera-madura.yaml --lang es
+$ tgc profile examples/mature-wallet.yaml --lang es
 exit 0
 --- stdout
 Perfil activo: Por defecto.
 Tabla de mezclas: identificado libre, rastro financiero libre, sin rastro libre, rastro con sin rastro bloqueo; identificado con otro grupo, siempre R1. Hermanas de coinjoin (R4 y R8): aviso fuerte.
 
-$ tgc profile examples/cartera-madura.yaml --lang en
+$ tgc profile examples/mature-wallet.yaml --lang en
 exit 0
 --- stdout
 Active profile: Default.
 Mixing table: identified free, financial trail free, untraced free, trail with untraced block; identified with another group, always R1. Coinjoin sisters (R4 and R8): strong warning.
 
-$ tgc profile examples/cartera-madura.yaml --lang es --json
+$ tgc profile examples/mature-wallet.yaml --lang es --json
 exit 0
 --- stdout
 {
@@ -42,7 +42,7 @@ exit 0
   }
 }
 
-$ tgc cut list examples/cartera-madura.yaml --lang es
+$ tgc cut list examples/mature-wallet.yaml --lang es
 exit 0
 --- stdout
 Corte c1 (fedimint): vuelto.
@@ -51,7 +51,7 @@ Corte c1 (fedimint): vuelto.
   volvió r1:0: 395.000 sats en r1 (bloque 76000)
   El corte c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
 
-$ tgc cut list examples/cartera-madura.yaml --lang en
+$ tgc cut list examples/mature-wallet.yaml --lang en
 exit 0
 --- stdout
 Cut c1 (fedimint): returned.
@@ -60,7 +60,7 @@ Cut c1 (fedimint): returned.
   came back r1:0: 395,000 sats in r1 (block 76000)
   Cut c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
 
-$ tgc cut list examples/cartera-madura.yaml --lang es --json
+$ tgc cut list examples/mature-wallet.yaml --lang es --json
 exit 0
 --- stdout
 [
@@ -100,7 +100,7 @@ exit 0
   }
 ]
 
-$ tgc pockets examples/cartera-madura.yaml --profile economy --lang es
+$ tgc pockets examples/mature-wallet.yaml --profile economy --lang es
 exit 0
 --- stdout
 Bolsillo 1 (identificado): 1.409.400 sats en 7 monedas. Gastarlo entero: Aviso fuerte, 143,85 bits.
@@ -144,7 +144,7 @@ Bolsillo 6 (sin rastro, rastro financiero): 240.000 sats en 5 monedas. Gastarlo 
 Aparte: p2:1 (R0, R7), no se puede gastar ni sola.
 Aparte: k8:0 (sin confirmar), hasta su primera confirmación.
 
-$ tgc pockets examples/cartera-madura.yaml --profile economy --lang en
+$ tgc pockets examples/mature-wallet.yaml --profile economy --lang en
 exit 0
 --- stdout
 Pocket 1 (identified): 1,409,400 sats in 7 coins. Spending it whole: Strong warning, 143.85 bits.
@@ -188,7 +188,7 @@ Pocket 6 (untraced, financial trail): 240,000 sats in 5 coins. Spending it whole
 Apart: p2:1 (R0, R7), it cannot be spent even alone.
 Apart: k8:0 (unconfirmed), until its first confirmation.
 
-$ tgc pockets examples/cartera-madura.yaml --profile economy --lang es --json
+$ tgc pockets examples/mature-wallet.yaml --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -484,7 +484,7 @@ exit 0
   ]
 }
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile economy --lang es
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile economy --lang es
 exit 0
 --- stdout
 Saldo total: 5.289.500 sats. Gastable en varias transacciones: 4.749.800 sats.
@@ -499,7 +499,7 @@ Máximo sin aviso grave: 1.142.472 sats con cj1:3, f1:0, r1:0, s1:1 (comisión 6
   - Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
 Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile economy --lang en
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile economy --lang en
 exit 0
 --- stdout
 Total balance: 5,289,500 sats. Spendable in several transactions: 4,749,800 sats.
@@ -514,7 +514,7 @@ Most without a serious warning: 1,142,472 sats with cj1:3, f1:0, r1:0, s1:1 (fee
   - It links your coins from 4 origins: cliente and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
 With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile economy --lang es --json
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -607,7 +607,7 @@ exit 0
   "with_cut": 3139620
 }
 
-$ tgc exclusions examples/cartera-madura.yaml --profile economy --lang es
+$ tgc exclusions examples/mature-wallet.yaml --profile economy --lang es
 exit 0
 --- stdout
 Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
@@ -643,7 +643,7 @@ Mejor excluirlas también (recomendado):
   cj7:3  200.000 sats  Kraken  (-) cj7:3 ya está madura en el perfil Ahorro: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
 Pueden entrar juntas: s1:1, w1:1, cj2:2, r1:0, m1:0, f1:0, p3:1, k8:0.
 
-$ tgc exclusions examples/cartera-madura.yaml --profile economy --lang en
+$ tgc exclusions examples/mature-wallet.yaml --profile economy --lang en
 exit 0
 --- stdout
 This round is for the identified group: the most sensitive one with something left to mature.
@@ -679,7 +679,7 @@ Better exclude these too (advised):
   cj7:3  200,000 sats  Kraken  (-) cj7:3 is already mature under the Economy profile: remixing it costs a fee it does not need (advised, not required).
 These can go in together: s1:1, w1:1, cj2:2, r1:0, m1:0, f1:0, p3:1, k8:0.
 
-$ tgc exclusions examples/cartera-madura.yaml --profile economy --lang es --json
+$ tgc exclusions examples/mature-wallet.yaml --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -1220,7 +1220,7 @@ exit 0
   ]
 }
 
-$ tgc pockets examples/cartera-madura.yaml --profile standard --lang es
+$ tgc pockets examples/mature-wallet.yaml --profile standard --lang es
 exit 0
 --- stdout
 Bolsillo 1 (identificado): 1.409.400 sats en 7 monedas. Gastarlo entero: Aviso fuerte, 143,85 bits.
@@ -1272,7 +1272,7 @@ Bolsillo 8 (rastro financiero): 48.800 sats en 1 moneda. Gastarlo entero: Permit
 Aparte: p2:1 (R0, R7), no se puede gastar ni sola.
 Aparte: k8:0 (sin confirmar), hasta su primera confirmación.
 
-$ tgc pockets examples/cartera-madura.yaml --profile standard --lang en
+$ tgc pockets examples/mature-wallet.yaml --profile standard --lang en
 exit 0
 --- stdout
 Pocket 1 (identified): 1,409,400 sats in 7 coins. Spending it whole: Strong warning, 143.85 bits.
@@ -1324,7 +1324,7 @@ Pocket 8 (financial trail): 48,800 sats in 1 coin. Spending it whole: Permit, 0.
 Apart: p2:1 (R0, R7), it cannot be spent even alone.
 Apart: k8:0 (unconfirmed), until its first confirmation.
 
-$ tgc pockets examples/cartera-madura.yaml --profile standard --lang es --json
+$ tgc pockets examples/mature-wallet.yaml --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -1670,7 +1670,7 @@ exit 0
   ]
 }
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile standard --lang es
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile standard --lang es
 exit 0
 --- stdout
 Saldo total: 5.289.500 sats. Gastable en varias transacciones: 4.749.800 sats.
@@ -1685,7 +1685,7 @@ Máximo sin aviso grave: 1.142.472 sats con cj1:3, f1:0, r1:0, s1:1 (comisión 6
   - Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
 Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile standard --lang en
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile standard --lang en
 exit 0
 --- stdout
 Total balance: 5,289,500 sats. Spendable in several transactions: 4,749,800 sats.
@@ -1700,7 +1700,7 @@ Most without a serious warning: 1,142,472 sats with cj1:3, f1:0, r1:0, s1:1 (fee
   - It links your coins from 4 origins: cliente and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
 With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile standard --lang es --json
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -1793,7 +1793,7 @@ exit 0
   "with_cut": 3139620
 }
 
-$ tgc exclusions examples/cartera-madura.yaml --profile standard --lang es
+$ tgc exclusions examples/mature-wallet.yaml --profile standard --lang es
 exit 0
 --- stdout
 Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
@@ -1829,7 +1829,7 @@ Mejor excluirlas también (recomendado):
   cj7:3  200.000 sats  Kraken  (-) cj7:3 ya está madura en el perfil Por defecto: remezclarla cuesta comisión sin hacerle falta (recomendado, no obligatorio).
 Pueden entrar juntas: s1:1, w1:1, cj2:2, r1:0, m1:0, f1:0, p3:1, k8:0.
 
-$ tgc exclusions examples/cartera-madura.yaml --profile standard --lang en
+$ tgc exclusions examples/mature-wallet.yaml --profile standard --lang en
 exit 0
 --- stdout
 This round is for the identified group: the most sensitive one with something left to mature.
@@ -1865,7 +1865,7 @@ Better exclude these too (advised):
   cj7:3  200,000 sats  Kraken  (-) cj7:3 is already mature under the Default profile: remixing it costs a fee it does not need (advised, not required).
 These can go in together: s1:1, w1:1, cj2:2, r1:0, m1:0, f1:0, p3:1, k8:0.
 
-$ tgc exclusions examples/cartera-madura.yaml --profile standard --lang es --json
+$ tgc exclusions examples/mature-wallet.yaml --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -2406,7 +2406,7 @@ exit 0
   ]
 }
 
-$ tgc pockets examples/cartera-madura.yaml --profile strict --lang es
+$ tgc pockets examples/mature-wallet.yaml --profile strict --lang es
 exit 0
 --- stdout
 Bolsillo 1 (identificado): 1.143.100 sats en 4 monedas. Gastarlo entero: Aviso fuerte, 11,00 bits.
@@ -2470,7 +2470,7 @@ Aparte: cj8:0 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madur
 Aparte: cj8:1 (R3), no se puede gastar ni sola. Necesita 1 ronda más para madurar.
 Aparte: k8:0 (sin confirmar), hasta su primera confirmación.
 
-$ tgc pockets examples/cartera-madura.yaml --profile strict --lang en
+$ tgc pockets examples/mature-wallet.yaml --profile strict --lang en
 exit 0
 --- stdout
 Pocket 1 (identified): 1,143,100 sats in 4 coins. Spending it whole: Strong warning, 11.00 bits.
@@ -2534,7 +2534,7 @@ Apart: cj8:0 (R3), it cannot be spent even alone. It needs 1 round more to matur
 Apart: cj8:1 (R3), it cannot be spent even alone. It needs 1 round more to mature.
 Apart: k8:0 (unconfirmed), until its first confirmation.
 
-$ tgc pockets examples/cartera-madura.yaml --profile strict --lang es --json
+$ tgc pockets examples/mature-wallet.yaml --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -2998,7 +2998,7 @@ exit 0
   ]
 }
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile strict --lang es
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile strict --lang es
 exit 0
 --- stdout
 Saldo total: 5.289.500 sats. Gastable en varias transacciones: 2.130.900 sats.
@@ -3008,7 +3008,7 @@ Máximo sin bloqueo: 1.124.108 sats con f1:0, r1:0, s1:1 (comisión 492). Veredi
 Máximo sin aviso grave: 994.644 sats con f1:0, r1:0 (comisión 356). Veredicto: Permitir.
 Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile strict --lang en
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile strict --lang en
 exit 0
 --- stdout
 Total balance: 5,289,500 sats. Spendable in several transactions: 2,130,900 sats.
@@ -3018,7 +3018,7 @@ Most without a block: 1,124,108 sats with f1:0, r1:0, s1:1 (fee 492). Verdict: S
 Most without a serious warning: 994,644 sats with f1:0, r1:0 (fee 356). Verdict: Permit.
 With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
 
-$ tgc max examples/cartera-madura.yaml --feerate 2 --profile strict --lang es --json
+$ tgc max examples/mature-wallet.yaml --feerate 2 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -3133,7 +3133,7 @@ exit 0
   "with_cut": 3139620
 }
 
-$ tgc exclusions examples/cartera-madura.yaml --profile strict --lang es
+$ tgc exclusions examples/mature-wallet.yaml --profile strict --lang es
 exit 0
 --- stdout
 Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
@@ -3161,7 +3161,7 @@ Exclúyelas de la ronda (obligatorio):
   cj8:2  48.800 sats  Bisq  (R1) cj8:2 es del grupo rastro financiero y esta ronda es para el grupo identificado: juntarlos contaminaría todas las salidas.
 Pueden entrar juntas: s1:1, w1:1, cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7:1, cj7:2, cj7:3, r1:0, m1:0, f1:0, p3:1, k8:0.
 
-$ tgc exclusions examples/cartera-madura.yaml --profile strict --lang en
+$ tgc exclusions examples/mature-wallet.yaml --profile strict --lang en
 exit 0
 --- stdout
 This round is for the identified group: the most sensitive one with something left to mature.
@@ -3189,7 +3189,7 @@ Exclude them from the round (required):
   cj8:2  48,800 sats  Bisq  (R1) cj8:2 belongs to the financial trail group and this round is for the identified group: joining them would taint every output.
 These can go in together: s1:1, w1:1, cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7:1, cj7:2, cj7:3, r1:0, m1:0, f1:0, p3:1, k8:0.
 
-$ tgc exclusions examples/cartera-madura.yaml --profile strict --lang es --json
+$ tgc exclusions examples/mature-wallet.yaml --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -3614,7 +3614,7 @@ exit 0
   ]
 }
 
-$ tgc exclusions examples/cartera-madura.yaml --rpc --wasabi-wallet w --lang es
+$ tgc exclusions examples/mature-wallet.yaml --rpc --wasabi-wallet w --lang es
 exit 0
 --- stdout
 Esta ronda es para el grupo identificado: es el más sensible de los que tienen algo sin madurar.
@@ -3679,7 +3679,7 @@ Llamadas al RPC de Wasabi (ejecútalas tú; TheGreyCow no se conecta a Wasabi). 
   curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj7",2,true]}' http://127.0.0.1:37128/w
   curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj7",3,true]}' http://127.0.0.1:37128/w
 
-$ tgc exclusions examples/cartera-madura.yaml --rpc --wasabi-wallet w --lang en
+$ tgc exclusions examples/mature-wallet.yaml --rpc --wasabi-wallet w --lang en
 exit 0
 --- stdout
 This round is for the identified group: the most sensitive one with something left to mature.
@@ -3744,7 +3744,7 @@ Calls to Wasabi's RPC (run them yourself; TheGreyCow does not connect to Wasabi)
   curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj7",2,true]}' http://127.0.0.1:37128/w
   curl -s --data-binary '{"jsonrpc":"2.0","id":"1","method":"excludefromcoinjoin","params":["cj7",3,true]}' http://127.0.0.1:37128/w
 
-$ tgc exclusions examples/cartera-madura.yaml --rpc --wasabi-wallet w --lang es --json
+$ tgc exclusions examples/mature-wallet.yaml --rpc --wasabi-wallet w --lang es --json
 exit 0
 --- stdout
 {
@@ -4285,7 +4285,7 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/cartera-madura.yaml --amount 528950 --feerate 2 --lang es
+$ tgc cut plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang es
 exit 0
 --- stdout
 No hace falta cortar para pagar 528.950 sats: hasta 3.022.384 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
@@ -4305,7 +4305,7 @@ Familias (rondas detrás de lo que tienes):
   cj3: 7 monedas, 389.200 sats (7,4 % de lo que tienes)
   cj8: 2 monedas, 300.000 sats (5,7 % de lo que tienes)
 
-$ tgc cut plan examples/cartera-madura.yaml --amount 528950 --feerate 2 --lang en
+$ tgc cut plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang en
 exit 0
 --- stdout
 No cut is needed to pay 528,950 sats: up to 3,022,384 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
@@ -4325,7 +4325,7 @@ Families (rounds behind what you have):
   cj3: 7 coins, 389,200 sats (7.4 % of what you have)
   cj8: 2 coins, 300,000 sats (5.7 % of what you have)
 
-$ tgc cut plan examples/cartera-madura.yaml --amount 528950 --feerate 2 --lang es --json
+$ tgc cut plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -4514,7 +4514,7 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/cartera-madura.yaml --amount 2644750 --feerate 2 --lang es
+$ tgc cut plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang es
 exit 0
 --- stdout
 No hace falta cortar para pagar 2.644.750 sats: hasta 3.022.384 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
@@ -4538,7 +4538,7 @@ Familias (rondas detrás de lo que tienes):
   cj3: 7 monedas, 389.200 sats (7,4 % de lo que tienes)
   cj8: 2 monedas, 300.000 sats (5,7 % de lo que tienes)
 
-$ tgc cut plan examples/cartera-madura.yaml --amount 2644750 --feerate 2 --lang en
+$ tgc cut plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang en
 exit 0
 --- stdout
 No cut is needed to pay 2,644,750 sats: up to 3,022,384 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
@@ -4562,7 +4562,7 @@ Families (rounds behind what you have):
   cj3: 7 coins, 389,200 sats (7.4 % of what you have)
   cj8: 2 coins, 300,000 sats (5.7 % of what you have)
 
-$ tgc cut plan examples/cartera-madura.yaml --amount 2644750 --feerate 2 --lang es --json
+$ tgc cut plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -4745,7 +4745,7 @@ exit 0
   ]
 }
 
-$ tgc genome examples/cartera-madura.yaml s1:1 --lang es
+$ tgc genome examples/mature-wallet.yaml s1:1 --lang es
 exit 0
 --- stdout
 Moneda s1:1
@@ -4754,7 +4754,7 @@ Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 
-$ tgc genome examples/cartera-madura.yaml s1:1 --lang en
+$ tgc genome examples/mature-wallet.yaml s1:1 --lang en
 exit 0
 --- stdout
 Coin s1:1
@@ -4763,7 +4763,7 @@ Group: identified
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 
-$ tgc genome examples/cartera-madura.yaml s1:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml s1:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -4788,7 +4788,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml w1:1 --lang es
+$ tgc genome examples/mature-wallet.yaml w1:1 --lang es
 exit 0
 --- stdout
 Moneda w1:1
@@ -4797,7 +4797,7 @@ Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 
-$ tgc genome examples/cartera-madura.yaml w1:1 --lang en
+$ tgc genome examples/mature-wallet.yaml w1:1 --lang en
 exit 0
 --- stdout
 Coin w1:1
@@ -4806,7 +4806,7 @@ Group: identified
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 
-$ tgc genome examples/cartera-madura.yaml w1:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml w1:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -4832,7 +4832,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj1:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj1:1 --lang es
 exit 0
 --- stdout
 Moneda cj1:1
@@ -4842,7 +4842,7 @@ Posibles orígenes: cadena 21, destinatario 21, filtración 21
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj1:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj1:1 --lang en
 exit 0
 --- stdout
 Coin cj1:1
@@ -4852,7 +4852,7 @@ Possible origins: chain 21, recipient 21, leak 21
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj1:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj1:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -4877,7 +4877,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj1:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj1:2 --lang es
 exit 0
 --- stdout
 Moneda cj1:2
@@ -4887,7 +4887,7 @@ Posibles orígenes: cadena 63, destinatario 63, filtración 63
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj1:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj1:2 --lang en
 exit 0
 --- stdout
 Coin cj1:2
@@ -4897,7 +4897,7 @@ Possible origins: chain 63, recipient 63, leak 63
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj1:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj1:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -4922,7 +4922,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj1:3 --lang es
+$ tgc genome examples/mature-wallet.yaml cj1:3 --lang es
 exit 0
 --- stdout
 Moneda cj1:3
@@ -4932,7 +4932,7 @@ Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
 
-$ tgc genome examples/cartera-madura.yaml cj1:3 --lang en
+$ tgc genome examples/mature-wallet.yaml cj1:3 --lang en
 exit 0
 --- stdout
 Coin cj1:3
@@ -4942,7 +4942,7 @@ Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 Toxic coinjoin change: do not merge it with what came out of that round.
 
-$ tgc genome examples/cartera-madura.yaml cj1:3 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj1:3 --lang es --json
 exit 0
 --- stdout
 {
@@ -4967,7 +4967,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj2:0 --lang es
+$ tgc genome examples/mature-wallet.yaml cj2:0 --lang es
 exit 0
 --- stdout
 Moneda cj2:0
@@ -4977,7 +4977,7 @@ Posibles orígenes: cadena 21, destinatario 21, filtración 21
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj2:0 --lang en
+$ tgc genome examples/mature-wallet.yaml cj2:0 --lang en
 exit 0
 --- stdout
 Coin cj2:0
@@ -4987,7 +4987,7 @@ Possible origins: chain 21, recipient 21, leak 21
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj2:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj2:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -5013,7 +5013,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj2:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj2:1 --lang es
 exit 0
 --- stdout
 Moneda cj2:1
@@ -5023,7 +5023,7 @@ Posibles orígenes: cadena 42, destinatario 42, filtración 42
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj2:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj2:1 --lang en
 exit 0
 --- stdout
 Coin cj2:1
@@ -5033,7 +5033,7 @@ Possible origins: chain 42, recipient 42, leak 42
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj2:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj2:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -5059,7 +5059,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj2:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj2:2 --lang es
 exit 0
 --- stdout
 Moneda cj2:2
@@ -5069,7 +5069,7 @@ Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
 
-$ tgc genome examples/cartera-madura.yaml cj2:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj2:2 --lang en
 exit 0
 --- stdout
 Coin cj2:2
@@ -5079,7 +5079,7 @@ Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 Toxic coinjoin change: do not merge it with what came out of that round.
 
-$ tgc genome examples/cartera-madura.yaml cj2:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj2:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -5105,7 +5105,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj3:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj3:1 --lang es
 exit 0
 --- stdout
 Moneda cj3:1
@@ -5115,7 +5115,7 @@ Posibles orígenes: cadena 21, destinatario 21, filtración 21
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj3:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj3:1 --lang en
 exit 0
 --- stdout
 Coin cj3:1
@@ -5125,7 +5125,7 @@ Possible origins: chain 21, recipient 21, leak 21
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj3:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj3:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -5151,7 +5151,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj3:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj3:2 --lang es
 exit 0
 --- stdout
 Moneda cj3:2
@@ -5161,7 +5161,7 @@ Posibles orígenes: cadena 71, destinatario 71, filtración 71
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj3:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj3:2 --lang en
 exit 0
 --- stdout
 Coin cj3:2
@@ -5171,7 +5171,7 @@ Possible origins: chain 71, recipient 71, leak 71
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj3:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj3:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -5197,7 +5197,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj3:3 --lang es
+$ tgc genome examples/mature-wallet.yaml cj3:3 --lang es
 exit 0
 --- stdout
 Moneda cj3:3
@@ -5207,7 +5207,7 @@ Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
 
-$ tgc genome examples/cartera-madura.yaml cj3:3 --lang en
+$ tgc genome examples/mature-wallet.yaml cj3:3 --lang en
 exit 0
 --- stdout
 Coin cj3:3
@@ -5217,7 +5217,7 @@ Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 Toxic coinjoin change: do not merge it with what came out of that round.
 
-$ tgc genome examples/cartera-madura.yaml cj3:3 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj3:3 --lang es --json
 exit 0
 --- stdout
 {
@@ -5243,7 +5243,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj4:0 --lang es
+$ tgc genome examples/mature-wallet.yaml cj4:0 --lang es
 exit 0
 --- stdout
 Moneda cj4:0
@@ -5253,7 +5253,7 @@ Posibles orígenes: cadena 42, destinatario 42, filtración 42
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj4:0 --lang en
+$ tgc genome examples/mature-wallet.yaml cj4:0 --lang en
 exit 0
 --- stdout
 Coin cj4:0
@@ -5263,7 +5263,7 @@ Possible origins: chain 42, recipient 42, leak 42
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj4:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj4:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -5287,7 +5287,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj4:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj4:1 --lang es
 exit 0
 --- stdout
 Moneda cj4:1
@@ -5297,7 +5297,7 @@ Posibles orígenes: cadena 71, destinatario 71, filtración 71
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj4:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj4:1 --lang en
 exit 0
 --- stdout
 Coin cj4:1
@@ -5307,7 +5307,7 @@ Possible origins: chain 71, recipient 71, leak 71
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj4:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj4:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -5331,7 +5331,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj4:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj4:2 --lang es
 exit 0
 --- stdout
 Moneda cj4:2
@@ -5341,7 +5341,7 @@ Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
 
-$ tgc genome examples/cartera-madura.yaml cj4:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj4:2 --lang en
 exit 0
 --- stdout
 Coin cj4:2
@@ -5351,7 +5351,7 @@ Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 Toxic coinjoin change: do not merge it with what came out of that round.
 
-$ tgc genome examples/cartera-madura.yaml cj4:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj4:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -5375,7 +5375,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj5:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj5:1 --lang es
 exit 0
 --- stdout
 Moneda cj5:1
@@ -5385,7 +5385,7 @@ Posibles orígenes: cadena 105, destinatario 105, filtración 105
 Saltos ciegos: 2
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj5:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj5:1 --lang en
 exit 0
 --- stdout
 Coin cj5:1
@@ -5395,7 +5395,7 @@ Possible origins: chain 105, recipient 105, leak 105
 Blind hops: 2
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj5:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj5:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -5420,7 +5420,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj5:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj5:2 --lang es
 exit 0
 --- stdout
 Moneda cj5:2
@@ -5430,7 +5430,7 @@ Posibles orígenes: cadena 91, destinatario 91, filtración 91
 Saltos ciegos: 2
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj5:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj5:2 --lang en
 exit 0
 --- stdout
 Coin cj5:2
@@ -5440,7 +5440,7 @@ Possible origins: chain 91, recipient 91, leak 91
 Blind hops: 2
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj5:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj5:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -5465,7 +5465,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj5:3 --lang es
+$ tgc genome examples/mature-wallet.yaml cj5:3 --lang es
 exit 0
 --- stdout
 Moneda cj5:3
@@ -5475,7 +5475,7 @@ Posibles orígenes: cadena 91, destinatario 91, filtración 91
 Saltos ciegos: 2
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj5:3 --lang en
+$ tgc genome examples/mature-wallet.yaml cj5:3 --lang en
 exit 0
 --- stdout
 Coin cj5:3
@@ -5485,7 +5485,7 @@ Possible origins: chain 91, recipient 91, leak 91
 Blind hops: 2
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj5:3 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj5:3 --lang es --json
 exit 0
 --- stdout
 {
@@ -5510,7 +5510,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj5:4 --lang es
+$ tgc genome examples/mature-wallet.yaml cj5:4 --lang es
 exit 0
 --- stdout
 Moneda cj5:4
@@ -5521,7 +5521,7 @@ Saltos ciegos: 1
 Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj5:4 --lang en
+$ tgc genome examples/mature-wallet.yaml cj5:4 --lang en
 exit 0
 --- stdout
 Coin cj5:4
@@ -5532,7 +5532,7 @@ Blind hops: 1
 Toxic coinjoin change: do not merge it with what came out of that round.
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj5:4 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj5:4 --lang es --json
 exit 0
 --- stdout
 {
@@ -5557,7 +5557,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj6:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj6:1 --lang es
 exit 0
 --- stdout
 Moneda cj6:1
@@ -5567,7 +5567,7 @@ Posibles orígenes: cadena 105, destinatario 105, filtración 105
 Saltos ciegos: 2
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj6:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj6:1 --lang en
 exit 0
 --- stdout
 Coin cj6:1
@@ -5577,7 +5577,7 @@ Possible origins: chain 105, recipient 105, leak 105
 Blind hops: 2
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj6:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj6:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -5603,7 +5603,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj6:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj6:2 --lang es
 exit 0
 --- stdout
 Moneda cj6:2
@@ -5613,7 +5613,7 @@ Posibles orígenes: cadena 91, destinatario 91, filtración 91
 Saltos ciegos: 2
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj6:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj6:2 --lang en
 exit 0
 --- stdout
 Coin cj6:2
@@ -5623,7 +5623,7 @@ Possible origins: chain 91, recipient 91, leak 91
 Blind hops: 2
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj6:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj6:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -5649,7 +5649,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj6:3 --lang es
+$ tgc genome examples/mature-wallet.yaml cj6:3 --lang es
 exit 0
 --- stdout
 Moneda cj6:3
@@ -5659,7 +5659,7 @@ Posibles orígenes: cadena 91, destinatario 91, filtración 91
 Saltos ciegos: 2
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj6:3 --lang en
+$ tgc genome examples/mature-wallet.yaml cj6:3 --lang en
 exit 0
 --- stdout
 Coin cj6:3
@@ -5669,7 +5669,7 @@ Possible origins: chain 91, recipient 91, leak 91
 Blind hops: 2
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj6:3 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj6:3 --lang es --json
 exit 0
 --- stdout
 {
@@ -5695,7 +5695,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj6:4 --lang es
+$ tgc genome examples/mature-wallet.yaml cj6:4 --lang es
 exit 0
 --- stdout
 Moneda cj6:4
@@ -5706,7 +5706,7 @@ Saltos ciegos: 1
 Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj6:4 --lang en
+$ tgc genome examples/mature-wallet.yaml cj6:4 --lang en
 exit 0
 --- stdout
 Coin cj6:4
@@ -5717,7 +5717,7 @@ Blind hops: 1
 Toxic coinjoin change: do not merge it with what came out of that round.
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj6:4 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj6:4 --lang es --json
 exit 0
 --- stdout
 {
@@ -5743,7 +5743,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj7:0 --lang es
+$ tgc genome examples/mature-wallet.yaml cj7:0 --lang es
 exit 0
 --- stdout
 Moneda cj7:0
@@ -5753,7 +5753,7 @@ Posibles orígenes: cadena 35, destinatario 35, filtración 35
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj7:0 --lang en
+$ tgc genome examples/mature-wallet.yaml cj7:0 --lang en
 exit 0
 --- stdout
 Coin cj7:0
@@ -5763,7 +5763,7 @@ Possible origins: chain 35, recipient 35, leak 35
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj7:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj7:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -5787,7 +5787,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj7:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj7:1 --lang es
 exit 0
 --- stdout
 Moneda cj7:1
@@ -5797,7 +5797,7 @@ Posibles orígenes: cadena 35, destinatario 35, filtración 35
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj7:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj7:1 --lang en
 exit 0
 --- stdout
 Coin cj7:1
@@ -5807,7 +5807,7 @@ Possible origins: chain 35, recipient 35, leak 35
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj7:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj7:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -5831,7 +5831,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj7:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj7:2 --lang es
 exit 0
 --- stdout
 Moneda cj7:2
@@ -5841,7 +5841,7 @@ Posibles orígenes: cadena 35, destinatario 35, filtración 35
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj7:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj7:2 --lang en
 exit 0
 --- stdout
 Coin cj7:2
@@ -5851,7 +5851,7 @@ Possible origins: chain 35, recipient 35, leak 35
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj7:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj7:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -5875,7 +5875,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj7:3 --lang es
+$ tgc genome examples/mature-wallet.yaml cj7:3 --lang es
 exit 0
 --- stdout
 Moneda cj7:3
@@ -5885,7 +5885,7 @@ Posibles orígenes: cadena 35, destinatario 35, filtración 35
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj7:3 --lang en
+$ tgc genome examples/mature-wallet.yaml cj7:3 --lang en
 exit 0
 --- stdout
 Coin cj7:3
@@ -5895,7 +5895,7 @@ Possible origins: chain 35, recipient 35, leak 35
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj7:3 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj7:3 --lang es --json
 exit 0
 --- stdout
 {
@@ -5919,7 +5919,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml r1:0 --lang es
+$ tgc genome examples/mature-wallet.yaml r1:0 --lang es
 exit 0
 --- stdout
 Moneda r1:0
@@ -5928,7 +5928,7 @@ Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 
-$ tgc genome examples/cartera-madura.yaml r1:0 --lang en
+$ tgc genome examples/mature-wallet.yaml r1:0 --lang en
 exit 0
 --- stdout
 Coin r1:0
@@ -5937,7 +5937,7 @@ Group: identified
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 
-$ tgc genome examples/cartera-madura.yaml r1:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml r1:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -5961,7 +5961,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml pj1:0 --lang es
+$ tgc genome examples/mature-wallet.yaml pj1:0 --lang es
 exit 0
 --- stdout
 Moneda pj1:0
@@ -5970,7 +5970,7 @@ Grupo: sin rastro
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 
-$ tgc genome examples/cartera-madura.yaml pj1:0 --lang en
+$ tgc genome examples/mature-wallet.yaml pj1:0 --lang en
 exit 0
 --- stdout
 Coin pj1:0
@@ -5979,7 +5979,7 @@ Group: untraced
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 
-$ tgc genome examples/cartera-madura.yaml pj1:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml pj1:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -6004,7 +6004,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml m1:0 --lang es
+$ tgc genome examples/mature-wallet.yaml m1:0 --lang es
 exit 0
 --- stdout
 Moneda m1:0
@@ -6014,7 +6014,7 @@ Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Revelada (pool-publica): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
 Saltos ciegos: 0
 
-$ tgc genome examples/cartera-madura.yaml m1:0 --lang en
+$ tgc genome examples/mature-wallet.yaml m1:0 --lang en
 exit 0
 --- stdout
 Coin m1:0
@@ -6024,7 +6024,7 @@ Possible origins: chain 1, recipient 1, leak 1
 Revealed (pool-publica): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
 Blind hops: 0
 
-$ tgc genome examples/cartera-madura.yaml m1:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml m1:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -6049,7 +6049,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml f1:0 --lang es
+$ tgc genome examples/mature-wallet.yaml f1:0 --lang es
 exit 0
 --- stdout
 Moneda f1:0
@@ -6058,7 +6058,7 @@ Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 
-$ tgc genome examples/cartera-madura.yaml f1:0 --lang en
+$ tgc genome examples/mature-wallet.yaml f1:0 --lang en
 exit 0
 --- stdout
 Coin f1:0
@@ -6067,7 +6067,7 @@ Group: identified
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 
-$ tgc genome examples/cartera-madura.yaml f1:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml f1:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -6091,7 +6091,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml p3:1 --lang es
+$ tgc genome examples/mature-wallet.yaml p3:1 --lang es
 exit 0
 --- stdout
 Moneda p3:1
@@ -6100,7 +6100,7 @@ Grupo: identificado
 Posibles orígenes: cadena 84, destinatario 1, filtración 84
 Saltos ciegos: 2
 
-$ tgc genome examples/cartera-madura.yaml p3:1 --lang en
+$ tgc genome examples/mature-wallet.yaml p3:1 --lang en
 exit 0
 --- stdout
 Coin p3:1
@@ -6109,7 +6109,7 @@ Group: identified
 Possible origins: chain 84, recipient 1, leak 84
 Blind hops: 2
 
-$ tgc genome examples/cartera-madura.yaml p3:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml p3:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -6135,7 +6135,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml p2:1 --lang es
+$ tgc genome examples/mature-wallet.yaml p2:1 --lang es
 exit 0
 --- stdout
 Moneda p2:1
@@ -6144,7 +6144,7 @@ Fundadores: sin etiquetar
 Posibles orígenes: cadena 84, destinatario 1, filtración 84
 Saltos ciegos: 2
 
-$ tgc genome examples/cartera-madura.yaml p2:1 --lang en
+$ tgc genome examples/mature-wallet.yaml p2:1 --lang en
 exit 0
 --- stdout
 Coin p2:1
@@ -6153,7 +6153,7 @@ Founders: unlabelled
 Possible origins: chain 84, recipient 1, leak 84
 Blind hops: 2
 
-$ tgc genome examples/cartera-madura.yaml p2:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml p2:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -6179,7 +6179,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj8:0 --lang es
+$ tgc genome examples/mature-wallet.yaml cj8:0 --lang es
 exit 0
 --- stdout
 Moneda cj8:0
@@ -6189,7 +6189,7 @@ Posibles orígenes: cadena 42, destinatario 42, filtración 42
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj8:0 --lang en
+$ tgc genome examples/mature-wallet.yaml cj8:0 --lang en
 exit 0
 --- stdout
 Coin cj8:0
@@ -6199,7 +6199,7 @@ Possible origins: chain 42, recipient 42, leak 42
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj8:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj8:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -6223,7 +6223,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj8:1 --lang es
+$ tgc genome examples/mature-wallet.yaml cj8:1 --lang es
 exit 0
 --- stdout
 Moneda cj8:1
@@ -6233,7 +6233,7 @@ Posibles orígenes: cadena 63, destinatario 63, filtración 63
 Saltos ciegos: 1
 Madura en el perfil Por defecto.
 
-$ tgc genome examples/cartera-madura.yaml cj8:1 --lang en
+$ tgc genome examples/mature-wallet.yaml cj8:1 --lang en
 exit 0
 --- stdout
 Coin cj8:1
@@ -6243,7 +6243,7 @@ Possible origins: chain 63, recipient 63, leak 63
 Blind hops: 1
 Mature in the Default profile.
 
-$ tgc genome examples/cartera-madura.yaml cj8:1 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj8:1 --lang es --json
 exit 0
 --- stdout
 {
@@ -6267,7 +6267,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml cj8:2 --lang es
+$ tgc genome examples/mature-wallet.yaml cj8:2 --lang es
 exit 0
 --- stdout
 Moneda cj8:2
@@ -6277,7 +6277,7 @@ Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 Cambio tóxico de coinjoin: no la juntes con lo que salió de esa ronda.
 
-$ tgc genome examples/cartera-madura.yaml cj8:2 --lang en
+$ tgc genome examples/mature-wallet.yaml cj8:2 --lang en
 exit 0
 --- stdout
 Coin cj8:2
@@ -6287,7 +6287,7 @@ Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 Toxic coinjoin change: do not merge it with what came out of that round.
 
-$ tgc genome examples/cartera-madura.yaml cj8:2 --lang es --json
+$ tgc genome examples/mature-wallet.yaml cj8:2 --lang es --json
 exit 0
 --- stdout
 {
@@ -6311,7 +6311,7 @@ exit 0
   "explanations": []
 }
 
-$ tgc genome examples/cartera-madura.yaml k8:0 --lang es
+$ tgc genome examples/mature-wallet.yaml k8:0 --lang es
 exit 0
 --- stdout
 Moneda k8:0
@@ -6320,7 +6320,7 @@ Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
 
-$ tgc genome examples/cartera-madura.yaml k8:0 --lang en
+$ tgc genome examples/mature-wallet.yaml k8:0 --lang en
 exit 0
 --- stdout
 Coin k8:0
@@ -6329,7 +6329,7 @@ Group: identified
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
 
-$ tgc genome examples/cartera-madura.yaml k8:0 --lang es --json
+$ tgc genome examples/mature-wallet.yaml k8:0 --lang es --json
 exit 0
 --- stdout
 {
@@ -6353,19 +6353,19 @@ exit 0
   "explanations": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -6388,19 +6388,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -6423,19 +6423,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins s1:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins s1:1 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -6458,19 +6458,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -6493,19 +6493,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -6528,19 +6528,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins w1:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins w1:1 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -6563,19 +6563,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -6598,19 +6598,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -6633,21 +6633,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj1:1 aún no ha madurado: tiene 15,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj1:1 has not matured yet: it has 15.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:1 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -6687,19 +6687,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -6722,19 +6722,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -6757,21 +6757,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj1:2 aún no ha madurado: tiene 45,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj1:2 has not matured yet: it has 45.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:2 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -6811,19 +6811,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -6846,19 +6846,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -6881,19 +6881,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj1:3 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj1:3 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -6916,19 +6916,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -6951,19 +6951,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -6986,21 +6986,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj2:0 aún no ha madurado: tiene 15,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le faltan unas 3 rondas.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj2:0 has not matured yet: it has 15.5 possible origins (minimum 50) and 1 round (minimum 2). It needs about 3 more rounds.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:0 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -7040,19 +7040,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7075,19 +7075,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7110,21 +7110,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj2:1 aún no ha madurado: tiene 30,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj2:1 has not matured yet: it has 30.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:1 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -7164,19 +7164,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7199,19 +7199,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7234,19 +7234,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj2:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj2:2 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -7269,19 +7269,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7304,19 +7304,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7339,21 +7339,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj3:1 aún no ha madurado: tiene 15,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj3:1 has not matured yet: it has 15.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:1 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -7393,19 +7393,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7428,19 +7428,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7463,21 +7463,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj3:2 aún no ha madurado: lleva 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj3:2 has not matured yet: it has 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:2 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -7517,19 +7517,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7552,19 +7552,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7587,19 +7587,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj3:3 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj3:3 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -7622,19 +7622,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7657,19 +7657,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7692,21 +7692,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj4:0 aún no ha madurado: tiene 30,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj4:0 has not matured yet: it has 30.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:0 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -7746,19 +7746,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7781,19 +7781,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7816,21 +7816,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj4:1 aún no ha madurado: lleva 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj4:1 has not matured yet: it has 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:1 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -7870,19 +7870,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -7905,19 +7905,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -7940,19 +7940,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj4:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj4:2 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -7975,19 +7975,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8010,19 +8010,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8045,19 +8045,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:1 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -8080,19 +8080,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8115,19 +8115,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8150,19 +8150,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:2 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -8185,19 +8185,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8220,19 +8220,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8255,19 +8255,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:3 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:3 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -8290,19 +8290,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8325,19 +8325,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8360,21 +8360,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj5:4 aún no ha madurado: tiene 15,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2).
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj5:4 has not matured yet: it has 15.5 possible origins (minimum 50) and 1 round (minimum 2).
 
-$ tgc eval examples/cartera-madura.yaml --coins cj5:4 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj5:4 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -8414,19 +8414,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8449,19 +8449,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8484,19 +8484,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:1 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -8519,19 +8519,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8554,19 +8554,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8589,19 +8589,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:2 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -8624,19 +8624,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8659,19 +8659,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8694,19 +8694,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:3 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:3 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -8729,19 +8729,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8764,19 +8764,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8799,21 +8799,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj6:4 aún no ha madurado: tiene 15,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2).
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj6:4 has not matured yet: it has 15.5 possible origins (minimum 50) and 1 round (minimum 2).
 
-$ tgc eval examples/cartera-madura.yaml --coins cj6:4 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj6:4 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -8853,19 +8853,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -8888,19 +8888,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -8923,21 +8923,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj7:0 aún no ha madurado: tiene 25,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj7:0 has not matured yet: it has 25.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:0 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -8977,19 +8977,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9012,19 +9012,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9047,21 +9047,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj7:1 aún no ha madurado: tiene 25,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj7:1 has not matured yet: it has 25.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:1 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -9101,19 +9101,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9136,19 +9136,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9171,21 +9171,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj7:2 aún no ha madurado: tiene 25,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj7:2 has not matured yet: it has 25.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:2 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -9225,19 +9225,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9260,19 +9260,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9295,21 +9295,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj7:3 aún no ha madurado: tiene 25,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj7:3 has not matured yet: it has 25.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj7:3 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj7:3 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -9349,19 +9349,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9384,19 +9384,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9419,19 +9419,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins r1:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins r1:0 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -9454,19 +9454,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9489,19 +9489,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9524,19 +9524,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins pj1:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins pj1:0 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -9559,19 +9559,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9594,19 +9594,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9629,19 +9629,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins m1:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins m1:0 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -9664,19 +9664,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9699,19 +9699,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9734,19 +9734,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins f1:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins f1:0 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -9769,21 +9769,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Informativo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - p3:1 es el cambio de un pago: el comercio al que pagaste ya sabe que es tuya.
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Info
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - p3:1 is the change of a payment: the merchant you paid already knows it is yours.
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -9819,21 +9819,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Informativo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - p3:1 es el cambio de un pago: el comercio al que pagaste ya sabe que es tuya.
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Info
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - p3:1 is the change of a payment: the merchant you paid already knows it is yours.
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -9869,21 +9869,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Informativo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - p3:1 es el cambio de un pago: el comercio al que pagaste ya sabe que es tuya.
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Info
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - p3:1 is the change of a payment: the merchant you paid already knows it is yours.
 
-$ tgc eval examples/cartera-madura.yaml --coins p3:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins p3:1 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -9919,7 +9919,7 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile economy --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
@@ -9927,7 +9927,7 @@ Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - p2:1 es el cambio de un pago sin declarar (p2): di a quién pagaste antes de gastarla.
 - p2:1 es el cambio de un pago: el comercio al que pagaste ya sabe que es tuya.
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile economy --lang en
 exit 1
 --- stdout
 Verdict: Block
@@ -9935,7 +9935,7 @@ Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - p2:1 is the change of an undeclared payment (p2): say whom you paid before spending it.
 - p2:1 is the change of a payment: the merchant you paid already knows it is yours.
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile economy --lang es --json
 exit 1
 --- stdout
 {
@@ -9983,7 +9983,7 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile standard --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
@@ -9991,7 +9991,7 @@ Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - p2:1 es el cambio de un pago sin declarar (p2): di a quién pagaste antes de gastarla.
 - p2:1 es el cambio de un pago: el comercio al que pagaste ya sabe que es tuya.
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile standard --lang en
 exit 1
 --- stdout
 Verdict: Block
@@ -9999,7 +9999,7 @@ Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - p2:1 is the change of an undeclared payment (p2): say whom you paid before spending it.
 - p2:1 is the change of a payment: the merchant you paid already knows it is yours.
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile standard --lang es --json
 exit 1
 --- stdout
 {
@@ -10047,7 +10047,7 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
@@ -10055,7 +10055,7 @@ Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - p2:1 es el cambio de un pago sin declarar (p2): di a quién pagaste antes de gastarla.
 - p2:1 es el cambio de un pago: el comercio al que pagaste ya sabe que es tuya.
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
@@ -10063,7 +10063,7 @@ Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - p2:1 is the change of an undeclared payment (p2): say whom you paid before spending it.
 - p2:1 is the change of a payment: the merchant you paid already knows it is yours.
 
-$ tgc eval examples/cartera-madura.yaml --coins p2:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins p2:1 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -10111,19 +10111,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -10146,19 +10146,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -10181,21 +10181,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj8:0 aún no ha madurado: tiene 30,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj8:0 has not matured yet: it has 30.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:0 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -10235,19 +10235,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -10270,19 +10270,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -10305,21 +10305,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile strict --lang es
 exit 1
 --- stdout
 Veredicto: Bloqueo
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 - cj8:1 aún no ha madurado: tiene 45,5 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile strict --lang en
 exit 1
 --- stdout
 Verdict: Block
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 - cj8:1 has not matured yet: it has 45.5 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:1 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:1 --profile strict --lang es --json
 exit 1
 --- stdout
 {
@@ -10359,19 +10359,19 @@ exit 1
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -10394,19 +10394,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -10429,19 +10429,19 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 
-$ tgc eval examples/cartera-madura.yaml --coins cj8:2 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins cj8:2 --profile strict --lang es --json
 exit 0
 --- stdout
 {
@@ -10464,21 +10464,21 @@ exit 0
   "waiting": []
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile economy --lang es
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile economy --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 Sin confirmar: el Selector no usa k8:0 hasta que se confirme.
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile economy --lang en
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile economy --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 Unconfirmed: the Selector does not use k8:0 until it confirms.
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile economy --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile economy --lang es --json
 exit 0
 --- stdout
 {
@@ -10503,21 +10503,21 @@ exit 0
   ]
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile standard --lang es
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile standard --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 Sin confirmar: el Selector no usa k8:0 hasta que se confirme.
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile standard --lang en
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile standard --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 Unconfirmed: the Selector does not use k8:0 until it confirms.
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile standard --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile standard --lang es --json
 exit 0
 --- stdout
 {
@@ -10542,21 +10542,21 @@ exit 0
   ]
 }
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile strict --lang es
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile strict --lang es
 exit 0
 --- stdout
 Veredicto: Permitir
 Coste: 0,00 bits (0 sats). Cadena 0,00, destinatario 0,00, filtración 0,00.
 Sin confirmar: el Selector no usa k8:0 hasta que se confirme.
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile strict --lang en
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile strict --lang en
 exit 0
 --- stdout
 Verdict: Permit
 Cost: 0.00 bits (0 sats). Chain 0.00, recipient 0.00, leak 0.00.
 Unconfirmed: the Selector does not use k8:0 until it confirms.
 
-$ tgc eval examples/cartera-madura.yaml --coins k8:0 --profile strict --lang es --json
+$ tgc eval examples/mature-wallet.yaml --coins k8:0 --profile strict --lang es --json
 exit 0
 --- stdout
 {

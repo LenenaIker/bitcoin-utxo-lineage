@@ -15,7 +15,7 @@ Nothing has been released yet. The first public release will be 1.0.0.
 
 ### Added
 
-- A third example wallet, `examples/cartera-madura.yaml`: about two years
+- A third example wallet, `examples/mature-wallet.yaml`: about two years
   of a real user, with early mistakes (a consolidation across groups, a
   payment that joined cash and Kraken), several rounds and remixes, sisters,
   a trail cut, a payjoin, a revealed pool payout, an undeclared payment and

@@ -90,6 +90,16 @@ coinjoin rounds and payments, which can be undone or exported to a new YAML
 file. `tgc demo wallet.yaml` opens your own wallet file, or a directory of
 them.
 
+The best one to play with is the wallet in the screenshots. It is made up:
+about two years of buying, spending and mixing, early mistakes included.
+
+```sh
+uv run tgc demo examples/mature-wallet.yaml --lang en
+```
+
+Pick `cj2:0` and `cj2:2` in the list and open the Spend bench to see a blocked
+spend, or search for a payment in the Selector.
+
 The examples below write `tgc` for `uv run tgc`. **Output is in Spanish by
 default**; every command accepts `--lang en`, and `--json` for scripts.
 
