@@ -286,26 +286,40 @@ gets the verdict back. This is the example at the top of this page:
 
 ```python
 from thegreycow.core import (
-    BUILTIN_PROFILES, Founder, FounderClass, Output, RoundInfo, Tx, TxType,
-    Wallet, evaluate_spend,
+    BUILTIN_PROFILES,
+    Founder,
+    FounderClass,
+    Output,
+    RoundInfo,
+    Tx,
+    TxType,
+    Wallet,
+    evaluate_spend,
 )
 
 wallet = Wallet(
     founders={"K1": Founder("K1", FounderClass.KYC, provider="Kraken")},
     transactions=(
         # A withdrawal from the exchange...
-        Tx("d1", TxType.RECEIVE, inputs=(),
-           outputs=(Output("u1", 150_000, own=True, founder="K1"),)),
+        Tx(
+            "d1",
+            TxType.RECEIVE,
+            inputs=(),
+            outputs=(Output("u1", 150_000, own=True, founder="K1"),),
+        ),
         # ...that goes through a coinjoin with 100 equal outputs.
-        Tx("cj1", TxType.COINJOIN, inputs=("u1",),
-           outputs=(Output("m1", 100_000, own=True),
-                    Output("c1", 49_000, own=True)),
-           round=RoundInfo(k={100_000: 100}, foreign_inputs=99)),
+        Tx(
+            "cj1",
+            TxType.COINJOIN,
+            inputs=("u1",),
+            outputs=(Output("m1", 100_000, own=True), Output("c1", 49_000, own=True)),
+            round=RoundInfo(k={100_000: 100}, foreign_inputs=99),
+        ),
     ),
 )
 
 report = evaluate_spend(wallet, ["m1", "c1"], BUILTIN_PROFILES["standard"], lang="en")
-print(report.verdict.name)        # BLOCK
+print(report.verdict.name)  # BLOCK
 for line in report.explanations:
     print(line)
 ```
