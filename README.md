@@ -22,6 +22,8 @@ Cost: 6.14 bits (12,271 sats). Chain 6.14, recipient 6.14.
 - It cancels the mixing of your coin from Kraken: from 70 possible origins to 1.
 ```
 
+![Family tree of three coins in the desktop app: two Kraken withdrawals and a Bisq purchase are merged, then go through a coinjoin round that leaves two mixed coins and a toxic change](docs/images/lineage-tree.png)
+
 The Python package is `thegreycow` and the command is `tgc`.
 
 ## Status: unmaintained
@@ -222,6 +224,16 @@ create the directory if it is new. From there you can sync, label deposits,
 import and export labels, confirm coinjoins, see what to exclude from a
 round, change the profile and settings, and write the unsigned PSBT of the
 chosen combination. Anything that writes data asks first.
+
+The Spend bench checks the coins you pick. These two came out of the same
+coinjoin, and one is its change, so spending them together is blocked:
+
+![Spend bench tab with two coins selected and the verdict Block: one is the change of the input that produced the other, so merging them reveals which of the 30 outputs is yours](docs/images/blocked-spend.png)
+
+The Selector proposes coins for a payment, with the cost and the warnings of
+each option:
+
+![Selector tab with three options for a payment of 1,100,000 sats: two marked Info and one marked Strong warning, each with its coins, cost and explanation](docs/images/payment-options.png)
 
 ### Network privacy
 
