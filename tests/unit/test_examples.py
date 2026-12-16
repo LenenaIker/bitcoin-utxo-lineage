@@ -60,7 +60,7 @@ def test_the_mature_wallet_shows_what_its_header_promises() -> None:
     assert len(wallet.unspent()) >= 30
     assert statuses(wallet)["c1"].quality is CutQuality.STRONG
     assert wallet.waiting_confirmation() == ["k8:0"]
-    assert set(wallet.revealed["pool-publica"]) == {"m1:0"}
+    assert set(wallet.revealed["public-pool"]) == {"m1:0"}
 
     def rules(*coins: str) -> set[RuleId]:
         return set(evaluate_spend(wallet, coins, STANDARD).rules)

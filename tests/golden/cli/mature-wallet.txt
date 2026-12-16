@@ -114,9 +114,9 @@ Bolsillo 1 (identificado): 1.409.400 sats en 7 monedas. Gastarlo entero: Aviso f
 Bolsillo 2 (identificado): 1.375.400 sats en 7 monedas. Gastarlo entero: Aviso fuerte, 270,00 bits.
   Monedas: s1:1, w1:1, cj1:3, cj2:2, r1:0, m1:0, f1:0.
   En una transacción, sin bloqueo: 1.374.364 sats con 7 monedas (cj1:3, cj2:2, f1:0, m1:0, r1:0, s1:1, w1:1).
-  - Une por primera vez tus monedas de 8 orígenes: cliente, revelación pool-publica y Kraken (6 depósitos distintos).
-  - Une tus monedas de 10 orígenes: F2F-anon-1, pool, Bisq, cliente y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero m1:0 (85.000 sats) y w1:1 (99.500 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.
-  - Quien tenga los datos de la revelación pool-publica sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+  - Une por primera vez tus monedas de 8 orígenes: client, revelación public-pool y Kraken (6 depósitos distintos).
+  - Une tus monedas de 10 orígenes: F2F-anon-1, pool, Bisq, client y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero m1:0 (85.000 sats) y w1:1 (99.500 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.
+  - Quien tenga los datos de la revelación public-pool sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
 Bolsillo 3 (sin rastro, rastro financiero): 659.500 sats en 5 monedas. Gastarlo entero: Aviso fuerte, 27,77 bits.
   Monedas: cj3:1, cj3:2, cj4:0, cj6:4, cj8:0.
   En una transacción, sin bloqueo: 658.736 sats con 5 monedas (cj3:1, cj3:2, cj4:0, cj6:4, cj8:0).
@@ -158,9 +158,9 @@ Pocket 1 (identified): 1,409,400 sats in 7 coins. Spending it whole: Strong warn
 Pocket 2 (identified): 1,375,400 sats in 7 coins. Spending it whole: Strong warning, 270.00 bits.
   Coins: s1:1, w1:1, cj1:3, cj2:2, r1:0, m1:0, f1:0.
   In one transaction, without a block: 1,374,364 sats with 7 coins (cj1:3, cj2:2, f1:0, m1:0, r1:0, s1:1, w1:1).
-  - It links your coins from 8 origins: cliente, revelation pool-publica and Kraken (6 separate deposits) for the first time.
-  - It links your coins from 10 origins: F2F-anon-1, pool, Bisq, cliente and Kraken (6 separate deposits). Your mixing table makes it free, but m1:0 (85,000 sats) and w1:1 (99,500 sats) stay tied to your bank trail for good, and so does the change, if there is one.
-  - Whoever holds the data of revelation pool-publica knows part of these coins is yours: joining them tells them the rest is yours too.
+  - It links your coins from 8 origins: client, revelation public-pool and Kraken (6 separate deposits) for the first time.
+  - It links your coins from 10 origins: F2F-anon-1, pool, Bisq, client and Kraken (6 separate deposits). Your mixing table makes it free, but m1:0 (85,000 sats) and w1:1 (99,500 sats) stay tied to your bank trail for good, and so does the change, if there is one.
+  - Whoever holds the data of revelation public-pool knows part of these coins is yours: joining them tells them the rest is yours too.
 Pocket 3 (untraced, financial trail): 659,500 sats in 5 coins. Spending it whole: Strong warning, 27.77 bits.
   Coins: cj3:1, cj3:2, cj4:0, cj6:4, cj8:0.
   In one transaction, without a block: 658,736 sats with 5 coins (cj3:1, cj3:2, cj4:0, cj6:4, cj8:0).
@@ -283,9 +283,9 @@ exit 0
         "bits": 270.0,
         "unconfirmed": [],
         "explanations": [
-          "Une por primera vez tus monedas de 8 orígenes: cliente, revelación pool-publica y Kraken (6 depósitos distintos).",
-          "Une tus monedas de 10 orígenes: F2F-anon-1, pool, Bisq, cliente y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero m1:0 (85.000 sats) y w1:1 (99.500 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.",
-          "Quien tenga los datos de la revelación pool-publica sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+          "Une por primera vez tus monedas de 8 orígenes: client, revelación public-pool y Kraken (6 depósitos distintos).",
+          "Une tus monedas de 10 orígenes: F2F-anon-1, pool, Bisq, client y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero m1:0 (85.000 sats) y w1:1 (99.500 sats) quedan atadas a tu rastro bancario para siempre, y también el cambio, si lo hay.",
+          "Quien tenga los datos de la revelación public-pool sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
         ]
       }
     },
@@ -493,10 +493,10 @@ Máximo sin bloqueo: 3.022.384 sats con cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7:1
   - cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
   - cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
   - cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
-  - Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.
+  - Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.
   - Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1.
 Máximo sin aviso grave: 1.142.472 sats con cj1:3, f1:0, r1:0, s1:1 (comisión 628). Veredicto: Informativo.
-  - Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
 Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile economy --lang en
@@ -508,10 +508,10 @@ Most without a block: 3,022,384 sats with cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7
   - cj1:1 and cj1:2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
   - cj2:0 and cj2:1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
   - cj7:0, cj7:1, cj7:2 and cj7:3 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
-  - It links your coins from 10 origins: F2F-anon-1, Bisq, cliente and Kraken (7 separate deposits). Your mixing table makes it free, but w1:1 (99,500 sats) stays tied to your bank trail for good, and so does the change, if there is one.
+  - It links your coins from 10 origins: F2F-anon-1, Bisq, client and Kraken (7 separate deposits). Your mixing table makes it free, but w1:1 (99,500 sats) stays tied to your bank trail for good, and so does the change, if there is one.
   - It cancels the mixing of your coin from Kraken: from 63 possible origins to 1.
 Most without a serious warning: 1,142,472 sats with cj1:3, f1:0, r1:0, s1:1 (fee 628). Verdict: Info.
-  - It links your coins from 4 origins: cliente and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It links your coins from 4 origins: client and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
 With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile economy --lang es --json
@@ -548,7 +548,7 @@ exit 0
       "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-      "Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.",
+      "Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.",
       "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
     ]
   },
@@ -569,7 +569,7 @@ exit 0
     "bits": 0.0,
     "unconfirmed": [],
     "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
     ]
   },
   "no_warning": {
@@ -589,7 +589,7 @@ exit 0
     "bits": 0.0,
     "unconfirmed": [],
     "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
     ]
   },
   "total": 5289500,
@@ -1234,9 +1234,9 @@ Bolsillo 1 (identificado): 1.409.400 sats en 7 monedas. Gastarlo entero: Aviso f
 Bolsillo 2 (identificado): 1.375.400 sats en 7 monedas. Gastarlo entero: Aviso fuerte, 290,00 bits.
   Monedas: s1:1, w1:1, cj1:3, cj2:2, r1:0, m1:0, f1:0.
   En una transacción, sin bloqueo: 1.374.364 sats con 7 monedas (cj1:3, cj2:2, f1:0, m1:0, r1:0, s1:1, w1:1).
-  - Une por primera vez tus monedas de 8 orígenes: cliente, revelación pool-publica y Kraken (6 depósitos distintos).
-  - Une tus monedas de 9 orígenes: F2F-anon-1, pool, cliente y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
-  - Quien tenga los datos de la revelación pool-publica sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+  - Une por primera vez tus monedas de 8 orígenes: client, revelación public-pool y Kraken (6 depósitos distintos).
+  - Une tus monedas de 9 orígenes: F2F-anon-1, pool, client y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Quien tenga los datos de la revelación public-pool sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
 Bolsillo 3 (identificado): 519.600 sats en 6 monedas. Gastarlo entero: Aviso fuerte, 104,05 bits.
   Monedas: cj5:1, cj5:2, cj5:3, cj7:1, cj7:3, p3:1.
   En una transacción, sin bloqueo: 518.700 sats con 6 monedas (cj5:1, cj5:2, cj5:3, cj7:1, cj7:3, p3:1).
@@ -1286,9 +1286,9 @@ Pocket 1 (identified): 1,409,400 sats in 7 coins. Spending it whole: Strong warn
 Pocket 2 (identified): 1,375,400 sats in 7 coins. Spending it whole: Strong warning, 290.00 bits.
   Coins: s1:1, w1:1, cj1:3, cj2:2, r1:0, m1:0, f1:0.
   In one transaction, without a block: 1,374,364 sats with 7 coins (cj1:3, cj2:2, f1:0, m1:0, r1:0, s1:1, w1:1).
-  - It links your coins from 8 origins: cliente, revelation pool-publica and Kraken (6 separate deposits) for the first time.
-  - It links your coins from 9 origins: F2F-anon-1, pool, cliente and Kraken (6 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
-  - Whoever holds the data of revelation pool-publica knows part of these coins is yours: joining them tells them the rest is yours too.
+  - It links your coins from 8 origins: client, revelation public-pool and Kraken (6 separate deposits) for the first time.
+  - It links your coins from 9 origins: F2F-anon-1, pool, client and Kraken (6 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - Whoever holds the data of revelation public-pool knows part of these coins is yours: joining them tells them the rest is yours too.
 Pocket 3 (identified): 519,600 sats in 6 coins. Spending it whole: Strong warning, 104.05 bits.
   Coins: cj5:1, cj5:2, cj5:3, cj7:1, cj7:3, p3:1.
   In one transaction, without a block: 518,700 sats with 6 coins (cj5:1, cj5:2, cj5:3, cj7:1, cj7:3, p3:1).
@@ -1419,9 +1419,9 @@ exit 0
         "bits": 290.0,
         "unconfirmed": [],
         "explanations": [
-          "Une por primera vez tus monedas de 8 orígenes: cliente, revelación pool-publica y Kraken (6 depósitos distintos).",
-          "Une tus monedas de 9 orígenes: F2F-anon-1, pool, cliente y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
-          "Quien tenga los datos de la revelación pool-publica sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+          "Une por primera vez tus monedas de 8 orígenes: client, revelación public-pool y Kraken (6 depósitos distintos).",
+          "Une tus monedas de 9 orígenes: F2F-anon-1, pool, client y Kraken (6 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+          "Quien tenga los datos de la revelación public-pool sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
         ]
       }
     },
@@ -1679,10 +1679,10 @@ Máximo sin bloqueo: 3.022.384 sats con cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7:1
   - cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
   - cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
   - cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.
-  - Une tus monedas de 8 orígenes: cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Une tus monedas de 8 orígenes: client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
   - Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1.
 Máximo sin aviso grave: 1.142.472 sats con cj1:3, f1:0, r1:0, s1:1 (comisión 628). Veredicto: Informativo.
-  - Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
+  - Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
 Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile standard --lang en
@@ -1694,10 +1694,10 @@ Most without a block: 3,022,384 sats with cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7
   - cj1:1 and cj1:2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
   - cj2:0 and cj2:1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
   - cj7:0, cj7:1, cj7:2 and cj7:3 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments.
-  - It links your coins from 8 origins: cliente and Kraken (7 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It links your coins from 8 origins: client and Kraken (7 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
   - It cancels the mixing of your coin from Kraken: from 63 possible origins to 1.
 Most without a serious warning: 1,142,472 sats with cj1:3, f1:0, r1:0, s1:1 (fee 628). Verdict: Info.
-  - It links your coins from 4 origins: cliente and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
+  - It links your coins from 4 origins: client and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
 With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile standard --lang es --json
@@ -1734,7 +1734,7 @@ exit 0
       "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-      "Une tus monedas de 8 orígenes: cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Une tus monedas de 8 orígenes: client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
       "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
     ]
   },
@@ -1755,7 +1755,7 @@ exit 0
     "bits": 0.0,
     "unconfirmed": [],
     "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
     ]
   },
   "no_warning": {
@@ -1775,7 +1775,7 @@ exit 0
     "bits": 0.0,
     "unconfirmed": [],
     "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
     ]
   },
   "total": 5289500,
@@ -2412,7 +2412,7 @@ exit 0
 Bolsillo 1 (identificado): 1.143.100 sats en 4 monedas. Gastarlo entero: Aviso fuerte, 11,00 bits.
   Monedas: s1:1, cj1:3, r1:0, f1:0.
   En una transacción, sin bloqueo: 1.124.108 sats con 3 monedas (f1:0, r1:0, s1:1).
-  - Une por primera vez tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos).
+  - Une por primera vez tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos).
 Bolsillo 2 (sin rastro): 419.500 sats en 2 monedas. Gastarlo entero: Aviso fuerte, 41,42 bits.
   Monedas: cj6:2, pj1:0.
   En una transacción, sin bloqueo: 419.144 sats con 2 monedas (cj6:2, pj1:0).
@@ -2426,10 +2426,10 @@ Bolsillo 3 (identificado): 119.500 sats en 2 monedas. Gastarlo entero: Aviso fue
 Bolsillo 4 (identificado): 114.600 sats en 2 monedas. Gastarlo entero: Aviso fuerte, 51,81 bits.
   Monedas: m1:0, p3:1.
   En una transacción, sin bloqueo: 114.244 sats con 2 monedas (m1:0, p3:1).
-  - Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y revelación pool-publica.
+  - Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y revelación public-pool.
   - p3:1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.
   - Anula la mezcla de tu moneda de Kraken: pasa de 60 posibles orígenes a 1.
-  - Quien tenga los datos de la revelación pool-publica sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
+  - Quien tenga los datos de la revelación public-pool sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
 Bolsillo 5 (sin rastro): 97.600 sats en 2 monedas. Gastarlo entero: Aviso fuerte, 21,00 bits.
   Monedas: cj3:3, cj4:2.
   En una transacción, sin bloqueo: 97.244 sats con 2 monedas (cj3:3, cj4:2).
@@ -2476,7 +2476,7 @@ exit 0
 Pocket 1 (identified): 1,143,100 sats in 4 coins. Spending it whole: Strong warning, 11.00 bits.
   Coins: s1:1, cj1:3, r1:0, f1:0.
   In one transaction, without a block: 1,124,108 sats with 3 coins (f1:0, r1:0, s1:1).
-  - It links your coins from 4 origins: cliente and Kraken (3 separate deposits) for the first time.
+  - It links your coins from 4 origins: client and Kraken (3 separate deposits) for the first time.
 Pocket 2 (untraced): 419,500 sats in 2 coins. Spending it whole: Strong warning, 41.42 bits.
   Coins: cj6:2, pj1:0.
   In one transaction, without a block: 419,144 sats with 2 coins (cj6:2, pj1:0).
@@ -2490,10 +2490,10 @@ Pocket 3 (identified): 119,500 sats in 2 coins. Spending it whole: Strong warnin
 Pocket 4 (identified): 114,600 sats in 2 coins. Spending it whole: Strong warning, 51.81 bits.
   Coins: m1:0, p3:1.
   In one transaction, without a block: 114,244 sats with 2 coins (m1:0, p3:1).
-  - It links your coins from 3 origins: Kraken (two separate deposits) and revelation pool-publica for the first time.
+  - It links your coins from 3 origins: Kraken (two separate deposits) and revelation public-pool for the first time.
   - p3:1 is the change of a payment: the merchant you paid will know that the other coin is yours too.
   - It cancels the mixing of your coin from Kraken: from 60 possible origins to 1.
-  - Whoever holds the data of revelation pool-publica knows part of these coins is yours: joining them tells them the rest is yours too.
+  - Whoever holds the data of revelation public-pool knows part of these coins is yours: joining them tells them the rest is yours too.
 Pocket 5 (untraced): 97,600 sats in 2 coins. Spending it whole: Strong warning, 21.00 bits.
   Coins: cj3:3, cj4:2.
   In one transaction, without a block: 97,244 sats with 2 coins (cj3:3, cj4:2).
@@ -2573,7 +2573,7 @@ exit 0
         "bits": 3.0,
         "unconfirmed": [],
         "explanations": [
-          "Une por primera vez tus monedas de cliente y Kraken."
+          "Une por primera vez tus monedas de client y Kraken."
         ]
       }
     },
@@ -2676,10 +2676,10 @@ exit 0
         "bits": 51.81378119121704,
         "unconfirmed": [],
         "explanations": [
-          "Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y revelación pool-publica.",
+          "Une por primera vez tus monedas de 3 orígenes: Kraken (dos depósitos distintos) y revelación public-pool.",
           "p3:1 es el cambio de un pago: el comercio al que pagaste sabrá que esta otra moneda también es tuya.",
           "Anula la mezcla de tu moneda de Kraken: pasa de 60 posibles orígenes a 1.",
-          "Quien tenga los datos de la revelación pool-publica sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
+          "Quien tenga los datos de la revelación public-pool sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo."
         ]
       }
     },
@@ -3004,7 +3004,7 @@ exit 0
 Saldo total: 5.289.500 sats. Gastable en varias transacciones: 2.130.900 sats.
 Sin usar hasta que se confirmen: k8:0 (recibidas de otros o de una transacción con entradas ajenas).
 Máximo sin bloqueo: 1.124.108 sats con f1:0, r1:0, s1:1 (comisión 492). Veredicto: Aviso fuerte.
-  - Une por primera vez tus monedas de cliente y Kraken.
+  - Une por primera vez tus monedas de client y Kraken.
 Máximo sin aviso grave: 994.644 sats con f1:0, r1:0 (comisión 356). Veredicto: Permitir.
 Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
 
@@ -3014,7 +3014,7 @@ exit 0
 Total balance: 5,289,500 sats. Spendable in several transactions: 2,130,900 sats.
 Not used until they confirm: k8:0 (received from others or from a transaction with foreign inputs).
 Most without a block: 1,124,108 sats with f1:0, r1:0, s1:1 (fee 492). Verdict: Strong warning.
-  - It links your coins from cliente and Kraken for the first time.
+  - It links your coins from client and Kraken for the first time.
 Most without a serious warning: 994,644 sats with f1:0, r1:0 (fee 356). Verdict: Permit.
 With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
 
@@ -3039,7 +3039,7 @@ exit 0
     "bits": 3.0,
     "unconfirmed": [],
     "explanations": [
-      "Une por primera vez tus monedas de cliente y Kraken."
+      "Une por primera vez tus monedas de client y Kraken."
     ]
   },
   "no_serious": {
@@ -4749,7 +4749,7 @@ $ tgc genome examples/mature-wallet.yaml s1:1 --lang es
 exit 0
 --- stdout
 Moneda s1:1
-Fundadores: Kraken (KYC), tienda online (ID)
+Fundadores: Kraken (KYC), online shop (ID)
 Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
@@ -4758,7 +4758,7 @@ $ tgc genome examples/mature-wallet.yaml s1:1 --lang en
 exit 0
 --- stdout
 Coin s1:1
-Founders: Kraken (KYC), tienda online (ID)
+Founders: Kraken (KYC), online shop (ID)
 Group: identified
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
@@ -6011,7 +6011,7 @@ Moneda m1:0
 Fundadores: pool (MIN)
 Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
-Revelada (pool-publica): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Revelada (public-pool): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
 Saltos ciegos: 0
 
 $ tgc genome examples/mature-wallet.yaml m1:0 --lang en
@@ -6021,7 +6021,7 @@ Coin m1:0
 Founders: pool (MIN)
 Group: identified
 Possible origins: chain 1, recipient 1, leak 1
-Revealed (pool-publica): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Revealed (public-pool): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
 Blind hops: 0
 
 $ tgc genome examples/mature-wallet.yaml m1:0 --lang es --json
@@ -6032,7 +6032,7 @@ exit 0
   "coin": "m1:0",
   "founders": [
     "MIN-1",
-    "rev:pool-publica"
+    "rev:public-pool"
   ],
   "group": "identified",
   "anonset": {
@@ -6053,7 +6053,7 @@ $ tgc genome examples/mature-wallet.yaml f1:0 --lang es
 exit 0
 --- stdout
 Moneda f1:0
-Fundadores: cliente (ID)
+Fundadores: client (ID)
 Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
 Saltos ciegos: 0
@@ -6062,7 +6062,7 @@ $ tgc genome examples/mature-wallet.yaml f1:0 --lang en
 exit 0
 --- stdout
 Coin f1:0
-Founders: cliente (ID)
+Founders: client (ID)
 Group: identified
 Possible origins: chain 1, recipient 1, leak 1
 Blind hops: 0
@@ -6095,7 +6095,7 @@ $ tgc genome examples/mature-wallet.yaml p3:1 --lang es
 exit 0
 --- stdout
 Moneda p3:1
-Fundadores: Kraken (KYC), Kraken (KYC), comercio (ID)
+Fundadores: Kraken (KYC), Kraken (KYC), merchant (ID)
 Grupo: identificado
 Posibles orígenes: cadena 84, destinatario 1, filtración 84
 Saltos ciegos: 2
@@ -6104,7 +6104,7 @@ $ tgc genome examples/mature-wallet.yaml p3:1 --lang en
 exit 0
 --- stdout
 Coin p3:1
-Founders: Kraken (KYC), Kraken (KYC), comercio (ID)
+Founders: Kraken (KYC), Kraken (KYC), merchant (ID)
 Group: identified
 Possible origins: chain 84, recipient 1, leak 84
 Blind hops: 2

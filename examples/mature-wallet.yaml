@@ -18,13 +18,13 @@
 # Year 2, coinjoin with one group per round:
 # - Rounds of Kraken (cj1), of the consolidation (cj2), of cash (cj3), of
 #   Ana's coin (cj4), and remixes of a Kraken and a cash output (cj5, cj6).
-#   Each leaves sisters and a toxic change: the Bolsillos tab warns about
-#   them, and Exclusiones lists what to leave out of the next round.
+#   Each leaves sisters and a toxic change: the Pockets tab warns about
+#   them, and Exclusions lists what to leave out of the next round.
 # - A large Kraken withdrawal split into six sisters of 200 000 (cj7). Two
 #   were cut through fedimint (c1, strong) and came back as r1:0.
 # - A payjoin from Luis on top of a cash coin (pj1:0).
 # - A pool payout (m1:0) whose address the pool publishes: revealed as
-#   "pool-publica". Joining it with anything tells the reader of that list
+#   "public-pool". Joining it with anything tells the reader of that list
 #   that the rest is yours too.
 # - An invoice paid by a client who knows who you are (f1:0, ID).
 # - Recent payments: one to a declared shop (p3), and one whose recipient is
@@ -67,7 +67,7 @@ founders:
   provider: Ana
 - id: s1:payee
   class: ID
-  provider: tienda online
+  provider: online shop
 - id: w1:payee
   class: F2F-known
   provider: Luis
@@ -84,10 +84,10 @@ founders:
   provider: pool
 - id: ID-1
   class: ID
-  provider: cliente
+  provider: client
 - id: p3:payee
   class: ID
-  provider: comercio
+  provider: merchant
 - id: P2P-trace-2
   class: P2P-trace
   provider: Bisq
@@ -542,5 +542,5 @@ cuts:
   returns:
   - r1:0
 revealed:
-  pool-publica:
+  public-pool:
   - m1:0

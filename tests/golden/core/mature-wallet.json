@@ -28,7 +28,7 @@
      },
      "sats": "60000.0",
      "explanations": [
-      "Une por primera vez tus monedas de cliente y Kraken."
+      "Une por primera vez tus monedas de client y Kraken."
      ],
      "findings": [
       {
@@ -1085,7 +1085,7 @@
      },
      "sats": "60000.0",
      "explanations": [
-      "Une por primera vez tus monedas de cliente y Kraken."
+      "Une por primera vez tus monedas de client y Kraken."
      ],
      "findings": [
       {
@@ -2155,7 +2155,7 @@
       "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-      "Une tus monedas de 8 orígenes: cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Une tus monedas de 8 orígenes: client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
       "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
      ],
      "findings": [
@@ -3687,7 +3687,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -4025,7 +4025,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -4465,7 +4465,7 @@
       },
       "sats": "0.0",
       "explanations": [
-       "Une tus monedas de 3 orígenes: cliente y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+       "Une tus monedas de 3 orígenes: client y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
       ],
       "findings": [
        {
@@ -4812,7 +4812,7 @@
       "explanations": [
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -5645,7 +5645,7 @@
        "cj1:1 y cj5:4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -6493,7 +6493,7 @@
        "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
       ],
       "findings": [
@@ -7391,7 +7391,7 @@
       "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-      "Une tus monedas de 8 orígenes: cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+      "Une tus monedas de 8 orígenes: client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
       "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
      ],
      "findings": [
@@ -8923,7 +8923,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -9261,7 +9261,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -9701,7 +9701,7 @@
       },
       "sats": "0.0",
       "explanations": [
-       "Une tus monedas de 3 orígenes: cliente y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+       "Une tus monedas de 3 orígenes: client y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
       ],
       "findings": [
        {
@@ -10048,7 +10048,7 @@
       "explanations": [
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -10881,7 +10881,7 @@
        "cj1:1 y cj5:4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -11729,7 +11729,7 @@
        "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
       ],
       "findings": [
@@ -12627,7 +12627,7 @@
       "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-      "Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.",
+      "Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.",
       "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
      ],
      "findings": [
@@ -14168,7 +14168,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -14506,7 +14506,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -14946,7 +14946,7 @@
       },
       "sats": "0.0",
       "explanations": [
-       "Une tus monedas de 3 orígenes: cliente y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+       "Une tus monedas de 3 orígenes: client y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
       ],
       "findings": [
        {
@@ -15293,7 +15293,7 @@
       "explanations": [
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -16126,7 +16126,7 @@
        "cj1:1 y cj5:4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -16974,7 +16974,7 @@
        "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
       ],
       "findings": [
@@ -17872,7 +17872,7 @@
       "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
       "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-      "Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, cliente y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.",
+      "Une tus monedas de 10 orígenes: F2F-anon-1, Bisq, client y Kraken (7 depósitos distintos). Tu tabla de mezclas lo deja libre, pero w1:1 (99.500 sats) queda atada a tu rastro bancario para siempre, y también el cambio, si lo hay.",
       "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
      ],
      "findings": [
@@ -19413,7 +19413,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -19751,7 +19751,7 @@
      },
      "sats": "0.0",
      "explanations": [
-      "Une tus monedas de 4 orígenes: cliente y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+      "Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
      ],
      "findings": [
       {
@@ -20191,7 +20191,7 @@
       },
       "sats": "0.0",
       "explanations": [
-       "Une tus monedas de 3 orígenes: cliente y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
+       "Une tus monedas de 3 orígenes: client y Kraken (dos depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas."
       ],
       "findings": [
        {
@@ -20538,7 +20538,7 @@
       "explanations": [
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -21371,7 +21371,7 @@
        "cj1:1 y cj5:4 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 42 posibles orígenes a 1."
       ],
       "findings": [
@@ -22219,7 +22219,7 @@
        "cj1:1 y cj1:2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj2:0 y cj2:1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
        "cj7:0, cj7:1, cj7:2 y cj7:3 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos.",
-       "Une tus monedas de 6 orígenes: cliente y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
+       "Une tus monedas de 6 orígenes: client y Kraken (5 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
        "Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1."
       ],
       "findings": [
