@@ -259,6 +259,53 @@ password, and every command on the directory asks for it again.
 - `tgc encrypt ~/old` migrates a directory made before encryption existed. It
   deletes the plain files only after checking the copy and asking you.
 
+## Use only the core
+
+Another program can use the engine without the command line, the desktop app
+or any dependency. Install the package with `--no-deps` and import
+`thegreycow.core`:
+
+```sh
+pip install --no-deps "git+https://github.com/LenenaIker/bitcoin-utxo-lineage.git"
+```
+
+The core reads no files and no chain: your program describes the wallet and
+gets the verdict back. This is the example at the top of this page:
+
+```python
+from thegreycow.core import (
+    BUILTIN_PROFILES, Founder, FounderClass, Output, RoundInfo, Tx, TxType,
+    Wallet, evaluate_spend,
+)
+
+wallet = Wallet(
+    founders={"K1": Founder("K1", FounderClass.KYC, provider="Kraken")},
+    transactions=(
+        # A withdrawal from the exchange...
+        Tx("d1", TxType.RECEIVE, inputs=(),
+           outputs=(Output("u1", 150_000, own=True, founder="K1"),)),
+        # ...that goes through a coinjoin with 100 equal outputs.
+        Tx("cj1", TxType.COINJOIN, inputs=("u1",),
+           outputs=(Output("m1", 100_000, own=True),
+                    Output("c1", 49_000, own=True)),
+           round=RoundInfo(k={100_000: 100}, foreign_inputs=99)),
+    ),
+)
+
+report = evaluate_spend(wallet, ["m1", "c1"], BUILTIN_PROFILES["standard"], lang="en")
+print(report.verdict.name)        # BLOCK
+for line in report.explanations:
+    print(line)
+```
+
+Other entry points are `select_coins`, `max_spend`, `pockets`, `exclusions`
+and `genome`. `convert` builds the transactions from chain data and detects
+coinjoins. Import only from `thegreycow.core`: the other modules are internal
+and may change. The [API reference](docs/manual/reference/index.md) covers
+every public name. It reads best built, with `make manual-serve`.
+
+The `tgc` command does not work in an install without dependencies.
+
 ## How it works
 
 The core (`thegreycow.core`) is pure Python with no network, database or Qt
@@ -273,13 +320,13 @@ app, which use the core only through that module.
 
 ## Ideas for a fork
 
-None of this is built. The order is a judgement of how much each idea would
+None of these ideas is built. The order is a judgement of how much each idea would
 matter to Bitcoin users in general, most relevant first.
 
 1. **Lineage-aware coin selection in existing wallets.** Every wallet chooses
-   coins, and few know that two of them should not meet. Publishing the core
-   as its own package would let other wallets use the rules and the cost
-   model without this app.
+   coins, and few know that two of them should not meet. The core can already
+   be [used on its own](#use-only-the-core); what is missing is a package of
+   its own and the integration in a wallet.
 2. **Provenance proofs for exchanges and banks.** Let the owner of a coin show
    where it came from, even after a coinjoin or a trail cut, without revealing
    the rest of the wallet. [How it would work](#how-a-provenance-proof-would-work).
