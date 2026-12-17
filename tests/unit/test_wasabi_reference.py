@@ -22,7 +22,17 @@ from typing import Any
 
 import pytest
 
-from thegreycow.anonset import (
+from thegreycow.core.model.domain import (
+    Founder,
+    FounderClass,
+    Output,
+    RoundInfo,
+    Tx,
+    TxType,
+)
+from thegreycow.core.model.domain import Wallet as DomainWallet
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import (
     AnonsetEngine,
     _Composition,
     _Frozen,
@@ -30,10 +40,7 @@ from thegreycow.anonset import (
     _weighted_average,
     intersect,
 )
-from thegreycow.domain import Founder, FounderClass, Output, RoundInfo, Tx, TxType
-from thegreycow.domain import Wallet as DomainWallet
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import BUILTIN_PROFILES
+from thegreycow.core.privacy.params import BUILTIN_PROFILES
 from thegreycow.wallet_file import load
 
 ROOT = Path(__file__).parent.parent.parent

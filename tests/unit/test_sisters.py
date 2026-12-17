@@ -5,9 +5,10 @@ from __future__ import annotations
 import pytest
 from scenario_loader import load_all
 
-from thegreycow.domain import Wallet
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.params import (
+from thegreycow.core.model.domain import Wallet
+from thegreycow.core.presentation.text import profile_lines
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import (
     ECONOMY,
     STANDARD,
     STRICT,
@@ -15,9 +16,8 @@ from thegreycow.params import (
     adjust,
     sisters_block,
 )
+from thegreycow.core.privacy.verdict import Verdict
 from thegreycow.store import Store
-from thegreycow.text import profile_lines
-from thegreycow.verdict import Verdict
 from thegreycow.wallet_file import active_data, parse_active
 
 WARN, BLOCK = SisterTreatment.WARN, SisterTreatment.BLOCK

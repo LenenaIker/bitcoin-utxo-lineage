@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from thegreycow.detect import (
+from thegreycow.core.model.detect import (
     ChainInput,
     ChainOutput,
     ChainTx,
@@ -16,9 +16,9 @@ from thegreycow.detect import (
     order,
     pending_ancestry,
 )
-from thegreycow.domain import Founder, FounderClass, Incoming, TxType
-from thegreycow.genome import genome
-from thegreycow.params import STANDARD
+from thegreycow.core.model.domain import Founder, FounderClass, Incoming, TxType
+from thegreycow.core.model.genome import genome
+from thegreycow.core.privacy.params import STANDARD
 from thegreycow.wallet_file import validate
 
 DEN = 5_000_000

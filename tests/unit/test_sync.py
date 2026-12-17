@@ -7,8 +7,8 @@ from pathlib import Path
 import bdkpython as bdk
 import pytest
 
-from thegreycow.detect import ChainInput, ChainOutput, ChainTx
-from thegreycow.domain import TxType
+from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
+from thegreycow.core.model.domain import TxType
 from thegreycow.store import CoinjoinStatus, Store
 from thegreycow.sync import (
     ChainConfig,

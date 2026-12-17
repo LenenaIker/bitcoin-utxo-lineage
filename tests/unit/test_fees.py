@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from thegreycow.fees import (
+from thegreycow.core.select.fees import (
     FeeError,
     ScriptType,
     change_type,

@@ -6,10 +6,10 @@ from typing import Any
 import pytest
 from scenario_loader import SCENARIO_DIR, load_scenario
 
-from thegreycow.anonset import AnonsetEngine, Observer
-from thegreycow.graph import AncestryGraph
-from thegreycow.merge import OverrideKind, analyze
-from thegreycow.params import STANDARD, STRICT, Profile
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.model.merge import OverrideKind, analyze
+from thegreycow.core.privacy.anonset import AnonsetEngine, Observer
+from thegreycow.core.privacy.params import STANDARD, STRICT, Profile
 from thegreycow.wallet_file import parse
 
 

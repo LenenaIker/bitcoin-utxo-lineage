@@ -6,10 +6,10 @@ from typing import Any
 import pytest
 from scenario_loader import load_all
 
-from thegreycow.anonset import AnonsetEngine, Observer, intersect
-from thegreycow.explain import fmt_number
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import STANDARD, STRICT, Profile
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.presentation.explain import fmt_number
+from thegreycow.core.privacy.anonset import AnonsetEngine, Observer, intersect
+from thegreycow.core.privacy.params import STANDARD, STRICT, Profile
 from thegreycow.wallet_file import parse
 
 

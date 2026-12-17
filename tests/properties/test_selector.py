@@ -9,11 +9,11 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from properties.strategies import wallets
-from thegreycow.domain import Output, Tx, TxType
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.params import STANDARD, STRICT, Profile
-from thegreycow.select import Evaluator, Proposal, SpendRequest, select_coins
-from thegreycow.verdict import Verdict
+from thegreycow.core.model.domain import Output, Tx, TxType
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import STANDARD, STRICT, Profile
+from thegreycow.core.privacy.verdict import Verdict
+from thegreycow.core.select import Evaluator, Proposal, SpendRequest, select_coins
 from thegreycow.wallet_file import WalletFile, parse
 
 SETTINGS = settings(
@@ -165,7 +165,7 @@ def test_a_spent_budget_falls_back_to_the_genetic_search(
     """With almost no budget the branch and bound stops early and the
     genetic search runs too; the result never blocks and never beats the
     exhaustive one (Session 17)."""
-    import thegreycow.select as sel
+    import thegreycow.core.select as sel
 
     want = exhaustive(wf, profile, request)[:3]
     old = sel.BNB_BUDGET

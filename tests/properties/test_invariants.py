@@ -8,11 +8,11 @@ from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
 from properties.strategies import wallets
-from thegreycow.anonset import OBSERVERS, AnonsetEngine
-from thegreycow.cost import privacy_cost
-from thegreycow.evaluate import evaluate_coinjoin, evaluate_spend
-from thegreycow.graph import AncestryGraph
-from thegreycow.verdict import Verdict
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import OBSERVERS, AnonsetEngine
+from thegreycow.core.privacy.cost import privacy_cost
+from thegreycow.core.privacy.evaluate import evaluate_coinjoin, evaluate_spend
+from thegreycow.core.privacy.verdict import Verdict
 from thegreycow.wallet_file import WalletFile, parse
 
 EPS = 1e-9

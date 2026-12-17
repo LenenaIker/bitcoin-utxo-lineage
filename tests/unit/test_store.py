@@ -11,8 +11,8 @@ from properties.strategies import wallets
 from scenario_loader import load_all
 
 from thegreycow.bip329 import parse_jsonl
-from thegreycow.domain import FounderClass, Group, Settings, Wallet
-from thegreycow.params import STANDARD, STRICT
+from thegreycow.core.model.domain import FounderClass, Group, Settings, Wallet
+from thegreycow.core.privacy.params import STANDARD, STRICT
 from thegreycow.store import SCHEMA_VERSION, CoinjoinStatus, Store, StoreError
 from thegreycow.wallet_file import WalletFile, load, parse
 

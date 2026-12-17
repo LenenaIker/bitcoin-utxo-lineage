@@ -8,10 +8,10 @@ import pytest
 from chains import Chain
 from harness import BitcoinCore, WasabiWallet, wait_until
 
-from thegreycow.fees import ScriptType, descriptor_type
-from thegreycow.params import STANDARD
+from thegreycow.core.privacy.params import STANDARD
+from thegreycow.core.select import SpendRequest, select_coins
+from thegreycow.core.select.fees import ScriptType, descriptor_type
 from thegreycow.psbt import build
-from thegreycow.select import SpendRequest, select_coins
 from thegreycow.store import Store
 from thegreycow.sync import ChainSource, save_config, sync
 

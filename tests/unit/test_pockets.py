@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from thegreycow.domain import FounderClass, Wallet
-from thegreycow.edit import add_deposit, add_round
-from thegreycow.maxspend import max_spend
-from thegreycow.params import STANDARD, STRICT
-from thegreycow.pockets import components, partition, pockets
-from thegreycow.verdict import Verdict
+from thegreycow.core.model.domain import FounderClass, Wallet
+from thegreycow.core.model.edit import add_deposit, add_round
+from thegreycow.core.privacy.params import STANDARD, STRICT
+from thegreycow.core.privacy.pockets import components, partition, pockets
+from thegreycow.core.privacy.verdict import Verdict
+from thegreycow.core.select.maxspend import max_spend
 from thegreycow.wallet_file import load
 
 ROOT = Path(__file__).resolve().parents[2]

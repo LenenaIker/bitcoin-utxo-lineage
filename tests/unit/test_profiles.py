@@ -8,8 +8,8 @@ import pytest
 import yaml
 from scenario_loader import SCENARIO_DIR, load_scenario
 
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.params import (
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import (
     BUILTIN_PROFILES,
     ECONOMY,
     PREFERENCES,
@@ -21,7 +21,7 @@ from thegreycow.params import (
     profile_changes,
     reset,
 )
-from thegreycow.verdict import Verdict, severity_from_bits
+from thegreycow.core.privacy.verdict import Verdict, severity_from_bits
 from thegreycow.wallet_file import dumps, parse
 
 

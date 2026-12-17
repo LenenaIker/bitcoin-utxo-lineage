@@ -9,11 +9,11 @@ from pathlib import Path
 
 import pytest
 
-from thegreycow.domain import FounderClass, Group, Wallet
-from thegreycow.edit import add_deposit, add_round
-from thegreycow.evaluate import evaluate_coinjoin
-from thegreycow.exclusions import WAIT, exclusions, outpoint
-from thegreycow.params import ECONOMY, STANDARD, STRICT, custom_profile
+from thegreycow.core.model.domain import FounderClass, Group, Wallet
+from thegreycow.core.model.edit import add_deposit, add_round
+from thegreycow.core.privacy.evaluate import evaluate_coinjoin
+from thegreycow.core.privacy.exclusions import WAIT, exclusions, outpoint
+from thegreycow.core.privacy.params import ECONOMY, STANDARD, STRICT, custom_profile
 from thegreycow.wallet_file import load
 from thegreycow.wasabi_rpc import curl_lines, exclude_payload
 
@@ -234,8 +234,8 @@ def test_the_wait_limit_is_a_setting() -> None:
 def test_the_origin_column_shows_the_class_instead_of_a_txid() -> None:
     """A synced deposit's founder is its txid: the column shows the class it
     was labelled with. Names and a scenario's short ids stay as they are."""
-    from thegreycow.domain import Founder
-    from thegreycow.text import _column_name
+    from thegreycow.core.model.domain import Founder
+    from thegreycow.core.presentation.text import _column_name
 
     txid = "6e" * 32
     assert _column_name(Founder(txid, FounderClass.F2F_ANON)) == "F2F-anon"

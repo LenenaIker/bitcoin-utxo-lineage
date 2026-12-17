@@ -7,7 +7,7 @@ from typing import Any
 from hypothesis import given
 from hypothesis import strategies as st
 
-from thegreycow.params import (
+from thegreycow.core.privacy.params import (
     BUILTIN_PROFILES,
     CUSTOM_RANGES,
     adjust,

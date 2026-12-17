@@ -14,7 +14,7 @@ from thegreycow.bip329 import (
     read_rev_tags,
     read_tag,
 )
-from thegreycow.domain import (
+from thegreycow.core.model.domain import (
     Founder,
     FounderClass,
     Group,
@@ -23,8 +23,8 @@ from thegreycow.domain import (
     TxType,
     Wallet,
 )
-from thegreycow.genome import genome
-from thegreycow.params import STANDARD
+from thegreycow.core.model.genome import genome
+from thegreycow.core.privacy.params import STANDARD
 
 LEAKED = "bc1qleakedaddress0000000000000000000000"
 

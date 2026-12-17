@@ -37,16 +37,16 @@ from typing import Any
 from compare import as_json, compare_coins, ownership, round_stats
 from harness import ELECTRUM_URL, BitcoinCore, WasabiWallet, wait_until
 
-from thegreycow.anonset import intersect
-from thegreycow.domain import Wallet
-from thegreycow.fees import descriptor_type
-from thegreycow.genome import genome
-from thegreycow.params import STANDARD, STRICT
+from thegreycow.core.model.domain import Wallet
+from thegreycow.core.model.genome import genome
+from thegreycow.core.privacy.anonset import intersect
+from thegreycow.core.privacy.params import STANDARD, STRICT
+from thegreycow.core.privacy.verdict import Verdict
+from thegreycow.core.select import SpendRequest, select_coins
+from thegreycow.core.select.fees import descriptor_type
 from thegreycow.psbt import build
-from thegreycow.select import SpendRequest, select_coins
 from thegreycow.store import CoinjoinStatus, Store
 from thegreycow.sync import ChainConfig, ChainSource, save_config, sync
-from thegreycow.verdict import Verdict
 
 OBSERVED_DEPOSITS = [
     (12_000_000, "KYC:Kraken"),

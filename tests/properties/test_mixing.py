@@ -7,11 +7,11 @@ import math
 import pytest
 from scenario_loader import CaseKind, load_all
 
-from thegreycow.anonset import AnonsetEngine
-from thegreycow.cost import privacy_cost
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import (
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import AnonsetEngine
+from thegreycow.core.privacy.cost import privacy_cost
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import (
     BUILTIN_PROFILES,
     MIX_FIELDS,
     MixTreatment,

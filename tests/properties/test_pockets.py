@@ -10,12 +10,12 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from properties.strategies import wallets
-from thegreycow.domain import Founder, FounderClass, Output, Tx, TxType
-from thegreycow.graph import AncestryGraph
-from thegreycow.maxspend import max_spend
-from thegreycow.params import STANDARD, STRICT, group_of
-from thegreycow.pockets import internal_cost, partition, pockets
-from thegreycow.verdict import Verdict
+from thegreycow.core.model.domain import Founder, FounderClass, Output, Tx, TxType
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.params import STANDARD, STRICT, group_of
+from thegreycow.core.privacy.pockets import internal_cost, partition, pockets
+from thegreycow.core.privacy.verdict import Verdict
+from thegreycow.core.select.maxspend import max_spend
 from thegreycow.wallet_file import WalletFile
 
 SETTINGS = settings(

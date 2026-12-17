@@ -11,7 +11,7 @@ import pytest
 
 from thegreycow import cli, datadir
 from thegreycow.cli import EXIT_BLOCKED, EXIT_ERROR, EXIT_OK, main
-from thegreycow.detect import ChainInput, ChainOutput, ChainTx
+from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
 from thegreycow.store import Store
 from thegreycow.sync import ChainSource, apply_chain
 

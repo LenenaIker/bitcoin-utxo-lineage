@@ -23,10 +23,10 @@ from typing import Any
 
 from harness import ELECTRUM_URL, BitcoinCore, WasabiWallet, wait_until
 
-from thegreycow.fees import descriptor_type
-from thegreycow.params import STANDARD
+from thegreycow.core.privacy.params import STANDARD
+from thegreycow.core.select import SpendRequest, select_coins
+from thegreycow.core.select.fees import descriptor_type
 from thegreycow.psbt import build
-from thegreycow.select import SpendRequest, select_coins
 from thegreycow.store import Store
 from thegreycow.sync import ChainConfig, ChainSource, save_config, sync
 

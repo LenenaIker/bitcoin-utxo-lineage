@@ -8,10 +8,8 @@ from typing import Any
 
 import pytest
 
-from thegreycow.anonset import AnonsetEngine, Observer
 from thegreycow.bip329 import WarningKind, apply_labels, parse_jsonl
-from thegreycow.datadir import deposits, unlabelled
-from thegreycow.domain import (
+from thegreycow.core.model.domain import (
     FounderClass,
     Group,
     Incoming,
@@ -19,9 +17,11 @@ from thegreycow.domain import (
     Wallet,
     payee_founder,
 )
-from thegreycow.genome import genome, payjoin_merge
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import STANDARD
+from thegreycow.core.model.genome import genome, payjoin_merge
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import AnonsetEngine, Observer
+from thegreycow.core.privacy.params import STANDARD
+from thegreycow.datadir import deposits, unlabelled
 from thegreycow.store import Store
 from thegreycow.wallet_file import WalletFileError, dump_data, parse
 

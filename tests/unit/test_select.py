@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from thegreycow.domain import Wallet
-from thegreycow.fees import ScriptType
-from thegreycow.params import STANDARD, STRICT
-from thegreycow.select import SelectionError, SpendRequest, select_coins
+from thegreycow.core.model.domain import Wallet
+from thegreycow.core.privacy.params import STANDARD, STRICT
+from thegreycow.core.select import SelectionError, SpendRequest, select_coins
+from thegreycow.core.select.fees import ScriptType
 from thegreycow.wallet_file import load, parse
 
 

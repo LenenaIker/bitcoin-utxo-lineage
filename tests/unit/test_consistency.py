@@ -7,11 +7,11 @@ from typing import Any
 
 import pytest
 
-from thegreycow.consistency import WalletError, check_wallet
-from thegreycow.domain import FounderClass, Output, Tx, TxType, Wallet
-from thegreycow.edit import EditError, add_consolidation, add_deposit
-from thegreycow.genome import genome
-from thegreycow.params import STANDARD
+from thegreycow.core.model.consistency import WalletError, check_wallet
+from thegreycow.core.model.domain import FounderClass, Output, Tx, TxType, Wallet
+from thegreycow.core.model.edit import EditError, add_consolidation, add_deposit
+from thegreycow.core.model.genome import genome
+from thegreycow.core.privacy.params import STANDARD
 from thegreycow.store import Store, StoreError
 from thegreycow.wallet_file import WalletFileError, parse
 
@@ -85,7 +85,7 @@ def _file_with_a_repeated_output() -> dict[str, Any]:
 
 
 def test_a_coinjoin_and_only_a_coinjoin_has_round_data() -> None:
-    from thegreycow.domain import RoundInfo
+    from thegreycow.core.model.domain import RoundInfo
 
     w = two_deposits()
     rnd = RoundInfo(k={50_000: 10}, foreign_inputs=9)

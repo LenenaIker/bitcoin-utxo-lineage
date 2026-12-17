@@ -24,9 +24,9 @@ from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 
-from thegreycow.maxspend import MaxResult, max_spend
-from thegreycow.params import ECONOMY, STANDARD, STRICT
-from thegreycow.select import SpendRequest, select_coins
+from thegreycow.core.privacy.params import ECONOMY, STANDARD, STRICT
+from thegreycow.core.select import SpendRequest, select_coins
+from thegreycow.core.select.maxspend import MaxResult, max_spend
 
 TIMEOUT = 120
 SHARES = (0.05, 0.15, 0.30)

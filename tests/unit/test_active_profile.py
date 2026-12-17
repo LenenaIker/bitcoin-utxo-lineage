@@ -12,7 +12,7 @@ from test_cli import scenario_wallet
 from test_cli_data_dir import data_dir  # noqa: F401  (fixture)
 
 from thegreycow.cli import EXIT_BLOCKED, EXIT_ERROR, EXIT_OK, main
-from thegreycow.params import (
+from thegreycow.core.privacy.params import (
     ECONOMY,
     STANDARD,
     STRICT,
@@ -195,7 +195,7 @@ def test_eval_exit_status_still_blocks(e15: Path) -> None:
     ],
 )
 def test_messages_name_the_profile_as_shown(base: str, es: str, en: str) -> None:
-    from thegreycow.explain import message, profile_label
+    from thegreycow.core.presentation.explain import message, profile_label
 
     assert profile_label(base, "es") == es
     assert profile_label(base, "en") == en

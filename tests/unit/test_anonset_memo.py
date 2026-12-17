@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from thegreycow.anonset import AnonsetEngine, Observer
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import STANDARD
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import AnonsetEngine, Observer
+from thegreycow.core.privacy.params import STANDARD
 from thegreycow.wallet_file import parse
 
 

@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
-from thegreycow.domain import Founder, FounderClass, Output, Tx, TxType, Wallet
-from thegreycow.suggest import PROVIDERS, providers_in, suggest
+from thegreycow.core.model.domain import (
+    Founder,
+    FounderClass,
+    Output,
+    Tx,
+    TxType,
+    Wallet,
+)
+from thegreycow.core.privacy.suggest import PROVIDERS, providers_in, suggest
 
 
 def deposit(tx_id: str, *founders: str | None) -> Tx:

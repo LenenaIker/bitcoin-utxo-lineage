@@ -7,9 +7,9 @@ from typing import Any
 
 import pytest
 
-from thegreycow.domain import Founder, FounderClass, Group, Settings
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.params import (
+from thegreycow.core.model.domain import Founder, FounderClass, Group, Settings
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import (
     ECONOMY,
     MIX_FIELDS,
     STANDARD,
@@ -99,7 +99,7 @@ def test_the_table_never_frees_a_revelation() -> None:
 
 
 def _group(f: Founder) -> int:
-    from thegreycow.params import DEFAULT_GROUPS
+    from thegreycow.core.privacy.params import DEFAULT_GROUPS
 
     return int(DEFAULT_GROUPS[f.cls])
 
@@ -227,7 +227,7 @@ def test_a_free_cross_pair_names_the_coins_it_ties() -> None:
 
 
 def test_several_pairs_list_each_origin_once() -> None:
-    from thegreycow.explain import pair_names
+    from thegreycow.core.presentation.explain import pair_names
 
     data = {
         "founders": [
@@ -250,7 +250,7 @@ def test_a_same_group_block_is_explained_for_a_coinjoin() -> None:
     """With the identified pair blocked by the table, registering two KYC
     coins together is R1 "same group"; its sentence used to read a "groups"
     key that this finding does not have."""
-    from thegreycow.evaluate import evaluate_coinjoin
+    from thegreycow.core.privacy.evaluate import evaluate_coinjoin
 
     data = {
         "founders": [

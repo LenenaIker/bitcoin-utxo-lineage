@@ -12,8 +12,8 @@ from typing import Any
 import pytest
 from scenario_loader import Case, CaseKind, Scenario, load_all
 
-from thegreycow.evaluate import Report, evaluate_coinjoin, evaluate_spend
-from thegreycow.genome import Genome, genome
+from thegreycow.core.model.genome import Genome, genome
+from thegreycow.core.privacy.evaluate import Report, evaluate_coinjoin, evaluate_spend
 
 REL_TOL = 0.01
 ABS_TOL = 0.01  # for values expected to be zero

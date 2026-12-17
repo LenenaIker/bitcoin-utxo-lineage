@@ -13,7 +13,7 @@ from scenario_loader import load_scenario
 
 from thegreycow import datadir
 from thegreycow.cli import EXIT_ERROR, EXIT_OK, main
-from thegreycow.detect import ChainInput, ChainOutput, ChainTx
+from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
 from thegreycow.store import Store
 from thegreycow.sync import apply_chain, load_config
 
@@ -161,7 +161,7 @@ def test_send_says_how_many_rounds_an_r3_coin_needs(
     data_dir: Path, capsys: Capture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from thegreycow import cli
-    from thegreycow.select import Selection
+    from thegreycow.core.select import Selection
 
     excluded = {"aa:0": frozenset({"R3"}), "bb:1": frozenset({"R1"})}
     selection = Selection((), excluded=excluded, rounds_left={"aa:0": 2})
@@ -207,7 +207,7 @@ def test_eval_and_send_note_an_unconfirmed_candidate(
     pending_dir: Path, capsys: Capture, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from thegreycow import cli
-    from thegreycow.select import Selection
+    from thegreycow.core.select import Selection
 
     # No proposal, so send builds no PSBT (there is no chain behind this test).
     excluded = {"cj:0": frozenset({"R3"}), "cj:3": frozenset({"R2"})}

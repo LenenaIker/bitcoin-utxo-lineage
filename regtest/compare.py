@@ -21,10 +21,10 @@ from typing import Any
 
 from harness import BitcoinCore, WasabiWallet
 
-from thegreycow.anonset import OBSERVERS
-from thegreycow.domain import Wallet
-from thegreycow.genome import genome
-from thegreycow.params import Profile
+from thegreycow.core.model.domain import Wallet
+from thegreycow.core.model.genome import genome
+from thegreycow.core.privacy.anonset import OBSERVERS
+from thegreycow.core.privacy.params import Profile
 
 TOLERANCE = 0.01
 """Same relative tolerance as the scenario fixtures."""

@@ -351,6 +351,8 @@ app, which use the core only through that module.
 
 - [Concepts](docs/manual/concepts/index.md): the model, step by step.
 - [Design document](docs/design.md): rules, formulas and profiles.
+- [Reading the core](docs/reading-the-core.md): a guide for auditors, with what
+  each folder answers and in what order to read them.
 - [Usage simulator](sim/README.md) and [regtest stack](regtest/README.md).
 - `make manual-serve` builds the whole manual, with the API reference.
 

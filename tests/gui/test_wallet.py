@@ -16,9 +16,10 @@ from pytestqt.qtbot import QtBot
 from thegreycow import datadir
 from thegreycow.cbf import ChainError, Progress, ProgressFn
 from thegreycow.cli import EXIT_ERROR, main
+from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
+from thegreycow.core.model.domain import FounderClass
+from thegreycow.core.privacy.suggest import Suggestion
 from thegreycow.datadir import CandidateRow
-from thegreycow.detect import ChainInput, ChainOutput, ChainTx
-from thegreycow.domain import FounderClass
 from thegreycow.gui import privacy
 from thegreycow.gui.common import short_ids
 from thegreycow.gui.dialogs import (
@@ -34,7 +35,6 @@ from thegreycow.gui.session import origin_text
 from thegreycow.gui.wallet import WalletWindow
 from thegreycow.net import Route
 from thegreycow.store import CoinjoinStatus, Store
-from thegreycow.suggest import Suggestion
 from thegreycow.sync import (
     ChainConfig,
     ChainSource,
@@ -545,7 +545,7 @@ def test_a_long_origin_does_not_widen_the_list(qtbot: QtBot, data_dir: Path) -> 
 
 
 def test_origin_text_counts_what_does_not_fit() -> None:
-    from thegreycow.domain import Founder, Wallet
+    from thegreycow.core.model.domain import Founder, Wallet
 
     founders = {
         "a": Founder("a", FounderClass.KYC, "Kraken"),

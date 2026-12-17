@@ -6,10 +6,10 @@ from typing import Any
 import pytest
 from scenario_loader import SCENARIO_DIR, load_scenario
 
-from thegreycow.evaluate import Report, evaluate_coinjoin, evaluate_spend
-from thegreycow.params import STANDARD, STRICT
-from thegreycow.rules.findings import Immature
-from thegreycow.verdict import Verdict, severity_from_bits
+from thegreycow.core.privacy.evaluate import Report, evaluate_coinjoin, evaluate_spend
+from thegreycow.core.privacy.params import STANDARD, STRICT
+from thegreycow.core.privacy.verdict import Verdict, severity_from_bits
+from thegreycow.core.rules.findings import Immature
 from thegreycow.wallet_file import WalletFile, parse
 
 
@@ -165,8 +165,8 @@ def test_findings_are_sorted_by_severity() -> None:
 def test_a_given_engine_must_match_the_wallet_and_profile() -> None:
     """The rules read ``profile`` and the anonsets read the engine's, so a
     mismatch is an error, not a mix."""
-    from thegreycow.anonset import AnonsetEngine
-    from thegreycow.genome import genome
+    from thegreycow.core.model.genome import genome
+    from thegreycow.core.privacy.anonset import AnonsetEngine
 
     w = wf("E02").wallet
     engine = AnonsetEngine.for_wallet(w, STANDARD)

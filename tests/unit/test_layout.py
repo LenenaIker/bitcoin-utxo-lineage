@@ -8,9 +8,9 @@ from itertools import pairwise
 import pytest
 from scenario_loader import SCENARIO_DIR, load_scenario
 
-from thegreycow.graph import EdgeKind
-from thegreycow.layout import Dummy, layered
-from thegreycow.lineage import NodeKind, drawing_graph, lineage_tree, tx_key
+from thegreycow.core.model.graph import EdgeKind
+from thegreycow.core.model.lineage import NodeKind, drawing_graph, lineage_tree, tx_key
+from thegreycow.core.presentation.layout import Dummy, layered
 
 
 def test_layers_follow_the_longest_path() -> None:

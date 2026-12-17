@@ -10,7 +10,7 @@ from typing import Any
 
 from hypothesis import strategies as st
 
-from thegreycow.domain import ORIGIN_CLASSES, FounderClass
+from thegreycow.core.model.domain import ORIGIN_CLASSES, FounderClass
 from thegreycow.wallet_file import WalletFile, parse
 
 DEN = 100_000

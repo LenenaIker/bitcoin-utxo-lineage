@@ -7,9 +7,8 @@ from typing import Any
 
 import pytest
 
-from thegreycow.anonset import AnonsetEngine, Observer
 from thegreycow.bip329 import WarningKind, apply_labels, parse_jsonl
-from thegreycow.cuts import (
+from thegreycow.core.cuts.cuts import (
     CutQuality,
     CutState,
     WeakReason,
@@ -17,10 +16,11 @@ from thegreycow.cuts import (
     service_fee,
     status,
 )
-from thegreycow.domain import Cut, CutFee, CutKind, Settings, Wallet
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import STANDARD
+from thegreycow.core.model.domain import Cut, CutFee, CutKind, Settings, Wallet
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import AnonsetEngine, Observer
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import STANDARD
 from thegreycow.store import Store
 from thegreycow.wallet_file import WalletFileError, dump_data, parse
 
@@ -235,7 +235,7 @@ def test_the_wallet_file_round_trips() -> None:
 
 
 def dump_data_of(w: Wallet) -> dict[str, Any]:
-    from thegreycow.params import BUILTIN_PROFILES
+    from thegreycow.core.privacy.params import BUILTIN_PROFILES
     from thegreycow.wallet_file import WalletFile
 
     return dump_data(WalletFile(wallet=w, profiles=dict(BUILTIN_PROFILES)))

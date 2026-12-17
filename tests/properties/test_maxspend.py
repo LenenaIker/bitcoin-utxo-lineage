@@ -8,10 +8,17 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from properties.strategies import wallets
-from thegreycow.domain import ORIGIN_CLASSES, Founder, FounderClass, Output, Tx, TxType
-from thegreycow.maxspend import MaxResult, exhaustive, max_spend
-from thegreycow.params import STANDARD, STRICT
-from thegreycow.verdict import Verdict
+from thegreycow.core.model.domain import (
+    ORIGIN_CLASSES,
+    Founder,
+    FounderClass,
+    Output,
+    Tx,
+    TxType,
+)
+from thegreycow.core.privacy.params import STANDARD, STRICT
+from thegreycow.core.privacy.verdict import Verdict
+from thegreycow.core.select.maxspend import MaxResult, exhaustive, max_spend
 from thegreycow.wallet_file import WalletFile
 
 SETTINGS = settings(
@@ -100,7 +107,7 @@ def test_a_spent_budget_falls_back_to_the_genetic_search(
     """With almost no budget the branch and bound stops early; the genetic
     search finishes the job and keeps what the first found (Session 17: the
     usage simulator ran out of memory without a budget)."""
-    import thegreycow.select as sel
+    import thegreycow.core.select as sel
 
     ref = exhaustive(wf.wallet, profile, 5.0)  # type: ignore[arg-type]
     old = sel.BNB_BUDGET

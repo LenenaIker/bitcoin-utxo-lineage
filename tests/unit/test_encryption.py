@@ -19,7 +19,7 @@ from test_cli_data_dir import descriptors
 from thegreycow import cli, datadir, store
 from thegreycow.bdkstate import StorePersistence, dumps, loads
 from thegreycow.cli import EXIT_ERROR, EXIT_OK, main
-from thegreycow.detect import ChainInput, ChainOutput, ChainTx
+from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
 from thegreycow.store import Store, StoreError
 from thegreycow.sync import ChainConfig, ChainSource, apply_chain, save_config
 

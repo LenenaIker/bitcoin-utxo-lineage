@@ -6,11 +6,11 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from properties.strategies import wallets
-from thegreycow.domain import Group
-from thegreycow.evaluate import evaluate_coinjoin
-from thegreycow.exclusions import exclusions
-from thegreycow.genome import genome
-from thegreycow.params import STANDARD, STRICT
+from thegreycow.core.model.domain import Group
+from thegreycow.core.model.genome import genome
+from thegreycow.core.privacy.evaluate import evaluate_coinjoin
+from thegreycow.core.privacy.exclusions import exclusions
+from thegreycow.core.privacy.params import STANDARD, STRICT
 from thegreycow.wallet_file import WalletFile
 
 SETTINGS = settings(

@@ -8,7 +8,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from thegreycow import datadir
-from thegreycow.detect import ChainInput, ChainOutput, ChainTx
+from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
 from thegreycow.gui.dialogs import RevealDialog, RevelationsDialog
 from thegreycow.gui.real import RealWallet
 from thegreycow.gui.wallet import WalletWindow

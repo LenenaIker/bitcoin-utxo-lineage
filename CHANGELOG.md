@@ -34,6 +34,9 @@ Nothing has been released yet. The first public release will be 1.0.0.
 
 ### Changed
 
+- The core is now the folder `thegreycow/core`, with its modules grouped by
+  topic. `thegreycow.core` exports the same names; the internal modules have
+  moved. `docs/reading-the-core.md` is a guide to read it.
 - `tgc` help follows `--lang`, Spanish by default like the rest of the
   output: the help texts and argparse's own headings and errors.
 - `tgc profile` names the mixing table values in words ("libre", "con

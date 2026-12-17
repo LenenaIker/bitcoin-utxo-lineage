@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 from scenario_loader import SCENARIO_DIR, load_scenario
 
-from thegreycow.graph import AncestryGraph, EdgeKind
+from thegreycow.core.model.graph import AncestryGraph, EdgeKind
 from thegreycow.wallet_file import parse
 
 

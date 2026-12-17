@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Any
 
-from thegreycow.cutplan import (
+from thegreycow.core.cuts.cutplan import (
     families,
     max_with_cut,
     max_without_cut,
@@ -13,10 +13,10 @@ from thegreycow.cutplan import (
     plan_cut,
     plan_cuts,
 )
-from thegreycow.domain import Cut, CutKind
-from thegreycow.evaluate import evaluate_cut
-from thegreycow.params import STANDARD
-from thegreycow.verdict import Verdict
+from thegreycow.core.model.domain import Cut, CutKind
+from thegreycow.core.privacy.evaluate import evaluate_cut
+from thegreycow.core.privacy.params import STANDARD
+from thegreycow.core.privacy.verdict import Verdict
 from thegreycow.wallet_file import parse
 
 

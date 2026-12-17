@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from thegreycow.maxspend import max_spend
-from thegreycow.params import STANDARD, STRICT
+from thegreycow.core.privacy.params import STANDARD, STRICT
+from thegreycow.core.select.maxspend import max_spend
 from thegreycow.wallet_file import load
 
 EXAMPLES = Path(__file__).parents[2] / "examples"
@@ -21,10 +21,10 @@ def test_the_varied_wallet_differs_between_profiles() -> None:
 
 
 def test_the_full_wallet_shows_what_its_header_promises() -> None:
-    from thegreycow.cutplan import max_without_cut, plan_cuts
-    from thegreycow.cuts import CutQuality, CutState, statuses
-    from thegreycow.evaluate import evaluate_spend
-    from thegreycow.rules.findings import RuleId
+    from thegreycow.core.cuts.cutplan import max_without_cut, plan_cuts
+    from thegreycow.core.cuts.cuts import CutQuality, CutState, statuses
+    from thegreycow.core.privacy.evaluate import evaluate_spend
+    from thegreycow.core.rules.findings import RuleId
 
     wallet = load(EXAMPLES / "cartera-completa.yaml").wallet
     cuts = statuses(wallet)
@@ -50,11 +50,11 @@ def test_the_full_wallet_shows_what_its_header_promises() -> None:
 
 
 def test_the_mature_wallet_shows_what_its_header_promises() -> None:
-    from thegreycow.cuts import CutQuality, statuses
-    from thegreycow.domain import Group
-    from thegreycow.evaluate import evaluate_spend
-    from thegreycow.genome import genome
-    from thegreycow.rules.findings import RuleId
+    from thegreycow.core.cuts.cuts import CutQuality, statuses
+    from thegreycow.core.model.domain import Group
+    from thegreycow.core.model.genome import genome
+    from thegreycow.core.privacy.evaluate import evaluate_spend
+    from thegreycow.core.rules.findings import RuleId
 
     wallet = load(EXAMPLES / "mature-wallet.yaml").wallet
     assert len(wallet.unspent()) >= 30

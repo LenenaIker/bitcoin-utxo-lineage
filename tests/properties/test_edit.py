@@ -6,8 +6,8 @@ import yaml
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from thegreycow.domain import FounderClass, Wallet
-from thegreycow.edit import (
+from thegreycow.core.model.domain import FounderClass, Wallet
+from thegreycow.core.model.edit import (
     EditError,
     add_consolidation,
     add_deposit,

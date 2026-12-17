@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from thegreycow.core import BUILTIN_PROFILES, FounderClass, Group, Settings
+from thegreycow.core.privacy.params import PREFERENCES, STANDARD, STRICT
 from thegreycow.gui.preferences import (
     ADVANCED,
     MIX_TAB_FIELDS,
@@ -21,7 +22,6 @@ from thegreycow.gui.preferences import (
     relaxes_r1,
 )
 from thegreycow.gui.session import draft, open_file, with_draft
-from thegreycow.params import PREFERENCES, STANDARD, STRICT
 from thegreycow.store import Store
 from thegreycow.wallet_file import AppSettings, load, parse, save
 

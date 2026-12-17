@@ -22,7 +22,7 @@ from characterization import check, run_main
 
 from thegreycow import datadir
 from thegreycow.cli import main
-from thegreycow.detect import ChainInput, ChainOutput, ChainTx
+from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
 from thegreycow.store import Store
 from thegreycow.sync import ChainSource
 

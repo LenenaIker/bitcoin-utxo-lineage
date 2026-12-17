@@ -7,7 +7,7 @@ from pathlib import Path
 from chains import Chain
 from harness import BitcoinCore, WasabiWallet, wait_until
 
-from thegreycow.domain import TxType
+from thegreycow.core.model.domain import TxType
 from thegreycow.store import Store
 from thegreycow.sync import save_config, sync
 

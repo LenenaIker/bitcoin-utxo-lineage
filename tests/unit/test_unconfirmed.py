@@ -7,12 +7,12 @@ from typing import Any
 
 import pytest
 
-from thegreycow.domain import Wallet
-from thegreycow.maxspend import max_spend
-from thegreycow.params import BUILTIN_PROFILES, Profile
-from thegreycow.pockets import pockets
-from thegreycow.select import SpendRequest, select_coins
-from thegreycow.text import eval_waiting_line, waiting_lines
+from thegreycow.core.model.domain import Wallet
+from thegreycow.core.presentation.text import eval_waiting_line, waiting_lines
+from thegreycow.core.privacy.params import BUILTIN_PROFILES, Profile
+from thegreycow.core.privacy.pockets import pockets
+from thegreycow.core.select import SpendRequest, select_coins
+from thegreycow.core.select.maxspend import max_spend
 from thegreycow.wallet_file import parse
 
 PROFILES = ["standard", "strict", "economy"]

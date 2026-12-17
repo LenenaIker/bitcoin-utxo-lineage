@@ -13,7 +13,7 @@ from dataclasses import replace
 import bdkpython as bdk
 import pytest
 
-from thegreycow.fees import ScriptType, plan
+from thegreycow.core.select.fees import ScriptType, plan
 from thegreycow.psbt import (
     SEQUENCE,
     PsbtError,

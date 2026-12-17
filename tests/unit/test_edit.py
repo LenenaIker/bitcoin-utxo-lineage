@@ -8,16 +8,16 @@ from pathlib import Path
 import pytest
 
 from thegreycow.cli import main
-from thegreycow.domain import FounderClass, TxType, Wallet
-from thegreycow.edit import (
+from thegreycow.core.model.domain import FounderClass, TxType, Wallet
+from thegreycow.core.model.edit import (
     EditError,
     add_consolidation,
     add_deposit,
     add_payment,
     add_round,
 )
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.params import BUILTIN_PROFILES
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import BUILTIN_PROFILES
 from thegreycow.wallet_file import WalletFile, load, parse_profiles, save, validate
 
 EMPTY = Wallet(founders={}, transactions=())

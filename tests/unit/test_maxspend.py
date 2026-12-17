@@ -6,10 +6,10 @@ from dataclasses import replace
 
 from scenario_loader import SCENARIO_DIR, load_scenario
 
-from thegreycow.domain import FounderClass, Wallet
-from thegreycow.edit import add_deposit, add_round
-from thegreycow.maxspend import max_spend
-from thegreycow.params import STANDARD, STRICT
+from thegreycow.core.model.domain import FounderClass, Wallet
+from thegreycow.core.model.edit import add_deposit, add_round
+from thegreycow.core.privacy.params import STANDARD, STRICT
+from thegreycow.core.select.maxspend import max_spend
 
 
 def test_groups_split_the_wallet() -> None:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from thegreycow.layout import Layout, layered
+from thegreycow.core.presentation.layout import Layout, layered
 
 Graph = tuple[list[str], list[tuple[str, str]]]
 

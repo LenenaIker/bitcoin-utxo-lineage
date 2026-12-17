@@ -7,12 +7,19 @@ from dataclasses import replace
 import pytest
 from scenario_loader import load_all
 
-from thegreycow.anonset import AnonsetEngine
-from thegreycow.cuts import CutQuality, status
-from thegreycow.domain import Cut, Output, Tx, TxType, Wallet, is_revelation_founder
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import BUILTIN_PROFILES
+from thegreycow.core.cuts.cuts import CutQuality, status
+from thegreycow.core.model.domain import (
+    Cut,
+    Output,
+    Tx,
+    TxType,
+    Wallet,
+    is_revelation_founder,
+)
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import AnonsetEngine
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import BUILTIN_PROFILES
 
 COINS = [
     pytest.param(s.wallet_file.wallet, coin, id=f"{s.id}-{coin}")

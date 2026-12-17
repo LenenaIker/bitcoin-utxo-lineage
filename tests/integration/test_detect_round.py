@@ -7,7 +7,7 @@ from pathlib import Path
 
 from harness import ELECTRUM_URL, BitcoinCore, WasabiWallet, run_round, wait_until
 
-from thegreycow.domain import TxType
+from thegreycow.core.model.domain import TxType
 from thegreycow.store import CoinjoinStatus, Store
 from thegreycow.sync import ChainConfig, save_config, sync
 

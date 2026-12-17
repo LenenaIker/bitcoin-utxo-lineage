@@ -6,11 +6,11 @@ from typing import Any
 import pytest
 from scenario_loader import SCENARIO_DIR, load_scenario
 
-from thegreycow.anonset import AnonsetEngine, Observer
-from thegreycow.cost import privacy_cost
-from thegreycow.domain import Founder, FounderClass, Group, Settings
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import (
+from thegreycow.core.model.domain import Founder, FounderClass, Group, Settings
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.anonset import AnonsetEngine, Observer
+from thegreycow.core.privacy.cost import privacy_cost
+from thegreycow.core.privacy.params import (
     MIX_FIELDS,
     STANDARD,
     MixTreatment,

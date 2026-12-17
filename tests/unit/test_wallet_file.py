@@ -7,8 +7,8 @@ import pytest
 import yaml
 from scenario_loader import load_all
 
-from thegreycow.domain import FounderClass, Group, TxType
-from thegreycow.params import STANDARD
+from thegreycow.core.model.domain import FounderClass, Group, TxType
+from thegreycow.core.privacy.params import STANDARD
 from thegreycow.wallet_file import WalletFileError, parse
 
 EXPECTED_SCENARIOS = {f"E{i:02d}" for i in (*range(1, 30), *range(31, 41))} | {

@@ -7,9 +7,9 @@ import math
 import pytest
 from scenario_loader import CaseKind, load_all
 
-from thegreycow.evaluate import evaluate_spend
-from thegreycow.params import BUILTIN_PROFILES, SisterTreatment, adjust
-from thegreycow.verdict import Verdict
+from thegreycow.core.privacy.evaluate import evaluate_spend
+from thegreycow.core.privacy.params import BUILTIN_PROFILES, SisterTreatment, adjust
+from thegreycow.core.privacy.verdict import Verdict
 
 SPENDS = [
     pytest.param(s, c, id=f"{s.id}-{c.name}")

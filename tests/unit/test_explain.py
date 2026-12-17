@@ -3,16 +3,22 @@ from __future__ import annotations
 import pytest
 from scenario_loader import load_all
 
-from thegreycow.domain import Founder, FounderClass, Wallet
-from thegreycow.evaluate import evaluate_coinjoin, evaluate_spend
-from thegreycow.explain import LANGS, describe, fmt_anonset, join, rounds_text
-from thegreycow.explain_messages import MESSAGES
-from thegreycow.rules.findings import Finding, FirstLink
-from thegreycow.verdict import Verdict
+from thegreycow.core.model.domain import Founder, FounderClass, Wallet
+from thegreycow.core.presentation.explain import (
+    LANGS,
+    describe,
+    fmt_anonset,
+    join,
+    rounds_text,
+)
+from thegreycow.core.presentation.explain_messages import MESSAGES
+from thegreycow.core.privacy.evaluate import evaluate_coinjoin, evaluate_spend
+from thegreycow.core.privacy.verdict import Verdict
+from thegreycow.core.rules.findings import Finding, FirstLink
 
 
 def test_a_repeated_message_key_fails() -> None:
-    from thegreycow import explain_messages
+    from thegreycow.core.presentation import explain_messages
 
     with pytest.raises(RuntimeError, match="repeated message keys: R0"):
         explain_messages._merged(MESSAGES, {"R0": {"es": "x", "en": "x"}})
@@ -94,8 +100,8 @@ def test_r5_names_a_repeated_provider_once() -> None:
 
 
 def test_an_origin_without_a_name_is_shown_short() -> None:
-    from thegreycow.domain import Founder, FounderClass
-    from thegreycow.explain import founder_name
+    from thegreycow.core.model.domain import Founder, FounderClass
+    from thegreycow.core.presentation.explain import founder_name
 
     txid = "6e7084642b1647c3db657a472cf7fa2cb213f28f1675a1f7a5a3d76a7e2c6b9b"
     unnamed = Founder(txid, FounderClass.P2P_TRACE)

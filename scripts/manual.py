@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import ClassVar
 
 ROOT = Path(__file__).resolve().parent.parent
-CORE = ROOT / "src" / "thegreycow" / "core.py"
+CORE = ROOT / "src" / "thegreycow" / "core" / "__init__.py"
 REFERENCE = ROOT / "docs" / "manual" / "reference"
 SITE = ROOT / "site"
 CONFIG = ROOT / "zensical.toml"

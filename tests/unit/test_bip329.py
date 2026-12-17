@@ -21,8 +21,8 @@ from thegreycow.bip329 import (
     read_tag,
     strip_summary,
 )
-from thegreycow.domain import FounderClass, Group
-from thegreycow.params import STANDARD
+from thegreycow.core.model.domain import FounderClass, Group
+from thegreycow.core.privacy.params import STANDARD
 from thegreycow.wallet_file import WalletFileError, load, parse
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
@@ -311,7 +311,7 @@ def test_explicit_vout_is_the_reference() -> None:
 def test_label_texts_keep_only_the_users_words() -> None:
     """For the class suggestions: by the model's id, without tgc: tags or
     the genome summary, and nothing for an empty label or unknown refs."""
-    from thegreycow.domain import Output, Tx, TxType, Wallet
+    from thegreycow.core.model.domain import Output, Tx, TxType, Wallet
 
     tx = Tx(
         "d1",

@@ -10,10 +10,10 @@ from chains import Chain
 from harness import BitcoinCore, WasabiWallet, wait_until
 
 from thegreycow import cutdata
-from thegreycow.cuts import CutQuality, status
-from thegreycow.domain import CutKind
-from thegreycow.graph import AncestryGraph
-from thegreycow.params import STANDARD
+from thegreycow.core.cuts.cuts import CutQuality, status
+from thegreycow.core.model.domain import CutKind
+from thegreycow.core.model.graph import AncestryGraph
+from thegreycow.core.privacy.params import STANDARD
 from thegreycow.store import Store
 from thegreycow.sync import ChainSource, save_config, sync
 

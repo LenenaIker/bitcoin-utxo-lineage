@@ -1,9 +1,9 @@
 """The core boundary.
 
-The periphery is declared here and everything else in the package is core,
-so a new module is watched without adding it anywhere. The core imports
-only the standard library and other core modules; the periphery reaches the
-core only through ``thegreycow.core``.
+The core is the folder ``thegreycow/core`` and everything else in the package
+is periphery, so a new module is watched without adding it anywhere. The core
+imports only the standard library and other core modules; the periphery
+reaches the core only through ``thegreycow.core``.
 """
 
 from __future__ import annotations
@@ -24,32 +24,9 @@ from thegreycow import core
 PACKAGE = "thegreycow"
 SRC = Path(thegreycow.__file__).parent
 
-PERIPHERY = frozenset(
-    {
-        "cli",
-        "gui",
-        "sync",
-        "psbt",
-        "store",
-        "wallet_file",
-        "bip329",
-        "examples",
-        "datadir",
-        "wasabi_rpc",
-        "accounts",
-        "bdkstate",
-        "cutdata",
-        "revdata",
-        "cbf",
-        "net",
-        "files",
-        "errors",
-    }
-)
-"""Top-level modules or subpackages outside the core."""
-
 FACADE = f"{PACKAGE}.core"
-RULES = f"{PACKAGE}.rules"
+"""The core's folder; its ``__init__`` is the only way in."""
+RULES = f"{FACADE}.rules"
 
 BLOCKED_IN_ISOLATION = ("bdkpython", "yaml", "sqlite3", "_sqlite3", "PySide6")
 """Libraries the core must import without (the isolated import test)."""
@@ -58,9 +35,9 @@ BLOCKED_IN_ISOLATION = ("bdkpython", "yaml", "sqlite3", "_sqlite3", "PySide6")
 @dataclass(frozen=True)
 class Import:
     module: str
-    """The importing module, e.g. ``thegreycow.rules.base``."""
+    """The importing module, e.g. ``thegreycow.core.rules.base``."""
     target: str
-    """The imported module, e.g. ``thegreycow.domain``."""
+    """The imported module, e.g. ``thegreycow.core.model.domain``."""
     line: int
 
 
@@ -81,8 +58,9 @@ def modules() -> dict[str, Path]:
 
 
 def is_periphery(module: str) -> bool:
-    parts = module.split(".")
-    return len(parts) > 1 and parts[1] in PERIPHERY
+    """Outside the core's folder. The package's own ``__init__`` is held to
+    the rules of the core, because importing the core runs it."""
+    return module != PACKAGE and not f"{module}.".startswith(f"{FACADE}.")
 
 
 def resolve(module: str, path: Path, level: int, name: str | None) -> str:
@@ -124,11 +102,11 @@ def in_package(target: str) -> bool:
     return target == PACKAGE or target.startswith(PACKAGE + ".")
 
 
-def test_periphery_modules_exist() -> None:
-    """A typo in PERIPHERY would silently move a module into the core."""
-    top = {name.split(".")[1] for name in modules() if "." in name}
-    missing = PERIPHERY - top - {"gui"}  # gui arrives in step 3
-    assert not missing
+def test_both_sides_of_the_boundary_exist() -> None:
+    """With the core's folder renamed, the other tests would check nothing."""
+    core_side = {m for m in modules() if m != PACKAGE and not is_periphery(m)}
+    assert {FACADE, f"{FACADE}.model.domain", f"{RULES}.base"} <= core_side
+    assert any(is_periphery(m) for m in modules())
 
 
 def test_core_imports_only_stdlib_and_core() -> None:
@@ -217,10 +195,9 @@ def test_core_imports_in_isolation() -> None:
         sys.meta_path.insert(0, Block())
         import thegreycow.core
 
-        periphery = {sorted(PERIPHERY)!r}
         loaded = sorted(
             m for m in sys.modules
-            if m.startswith("thegreycow.") and m.split(".")[1] in periphery
+            if m.startswith("thegreycow.") and m.split(".")[1] != "core"
         )
         assert not loaded, loaded
         """
@@ -285,9 +262,9 @@ def test_simulator_is_not_in_the_wheel() -> None:
 @pytest.mark.parametrize(
     ("module", "path", "level", "name", "expected"),
     [
-        ("thegreycow.rules.base", Path("base.py"), 1, "spend", f"{RULES}.spend"),
-        ("thegreycow.rules", Path("__init__.py"), 1, "base", f"{RULES}.base"),
-        ("thegreycow.rules.base", Path("base.py"), 2, "store", "thegreycow.store"),
+        (f"{RULES}.base", Path("base.py"), 1, "spend", f"{RULES}.spend"),
+        (RULES, Path("__init__.py"), 1, "base", f"{RULES}.base"),
+        (f"{RULES}.base", Path("base.py"), 2, "model", f"{FACADE}.model"),
     ],
 )
 def test_resolve_relative_imports(
