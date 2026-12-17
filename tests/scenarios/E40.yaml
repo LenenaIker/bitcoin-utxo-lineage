@@ -1,5 +1,5 @@
 scenario: E40
-title: Revelación y cortes de rastro
+title: Revelación y roundtrips
 # u1 and u2 are revealed. u1 goes out to a strong cut (c1) and comes back
 # as r1, without the revelation: the cut breaks the link it is about. u2
 # goes out to a weak cut (c2, back in ten blocks) and r2 keeps it.

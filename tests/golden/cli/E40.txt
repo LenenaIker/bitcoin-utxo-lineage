@@ -42,31 +42,31 @@ exit 0
   }
 }
 
-$ tgc cut list tests/scenarios/E40.yaml --lang es
+$ tgc roundtrip list tests/scenarios/E40.yaml --lang es
 exit 0
 --- stdout
-Corte c1 (fedimint): vuelto.
+Roundtrip c1 (fedimint): vuelto.
   salió u1: 199.800 sats en o1 (bloque 200)
   volvió r1: 160.000 sats en b1 (bloque 1500)
-  El corte c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
-Corte c2 (monero): vuelto.
+  El roundtrip c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
+Roundtrip c2 (monero): vuelto.
   salió u2: 149.800 sats en o2 (bloque 200)
   volvió r2: 140.000 sats en b2 (bloque 210)
-  El corte c2 volvió 10 bloques después de la última salida, menos de los 1.008 que piden los ajustes: un observador puede casar la ida con la vuelta. La vuelta conserva la ascendencia de lo enviado.
+  El roundtrip c2 volvió 10 bloques después de la última salida, menos de los 1.008 que piden los ajustes: un observador puede casar la ida con la vuelta. La vuelta conserva la ascendencia de lo enviado.
 
-$ tgc cut list tests/scenarios/E40.yaml --lang en
+$ tgc roundtrip list tests/scenarios/E40.yaml --lang en
 exit 0
 --- stdout
-Cut c1 (fedimint): returned.
+Roundtrip c1 (fedimint): returned.
   sent u1: 199,800 sats in o1 (block 200)
   came back r1: 160,000 sats in b1 (block 1500)
-  Cut c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
-Cut c2 (monero): returned.
+  Roundtrip c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
+Roundtrip c2 (monero): returned.
   sent u2: 149,800 sats in o2 (block 200)
   came back r2: 140,000 sats in b2 (block 210)
-  Cut c2 came back 10 blocks after its last outgoing transaction, fewer than the 1,008 the settings ask for: an observer can match the way out with the way back. The return keeps the ancestry of what was sent.
+  Roundtrip c2 came back 10 blocks after its last outgoing transaction, fewer than the 1,008 the settings ask for: an observer can match the way out with the way back. The return keeps the ancestry of what was sent.
 
-$ tgc cut list tests/scenarios/E40.yaml --lang es --json
+$ tgc roundtrip list tests/scenarios/E40.yaml --lang es --json
 exit 0
 --- stdout
 [
@@ -898,25 +898,25 @@ exit 0
   ]
 }
 
-$ tgc cut plan tests/scenarios/E40.yaml --amount 42000 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E40.yaml --amount 42000 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 42.000 sats: hasta 279.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 42.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+No hace falta un roundtrip para pagar 42.000 sats: hasta 279.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 42.000 sats sin juntar grupos ni hermanas, envía 1 moneda a un roundtrip con fedimint:
   r2: 140.000 sats; minería 244, servicio 699; vuelven unos 139.057
-Se envían 140.000 sats, el corte cuesta unos 943 (0,7 %) y vuelven unos 139.057. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 140.000 sats, el roundtrip cuesta unos 943 (0,7 %) y vuelven unos 139.057. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 
-$ tgc cut plan tests/scenarios/E40.yaml --amount 42000 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E40.yaml --amount 42000 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 42,000 sats: up to 279,644 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 42,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+No roundtrip is needed to pay 42,000 sats: up to 279,644 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 42,000 sats without merging groups or sisters, send 1 coin on a roundtrip with fedimint:
   r2: 140,000 sats; mining 244, service 699; about 139,057 come back
-140,000 sats go out, the cut costs about 943 (0.7 %) and about 139,057 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+140,000 sats go out, the roundtrip costs about 943 (0.7 %) and about 139,057 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 
-$ tgc cut plan tests/scenarios/E40.yaml --amount 42000 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E40.yaml --amount 42000 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -968,27 +968,27 @@ exit 0
   "families": []
 }
 
-$ tgc cut plan tests/scenarios/E40.yaml --amount 210000 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E40.yaml --amount 210000 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 210.000 sats: hasta 279.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 210.000 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+No hace falta un roundtrip para pagar 210.000 sats: hasta 279.644 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 210.000 sats sin juntar grupos ni hermanas, envía 2 monedas a un roundtrip con fedimint:
   r1: 160.000 sats; minería 244, servicio 799; vuelven unos 158.957
   u9: 120.000 sats; minería 244, servicio 599; vuelven unos 119.157
-Se envían 280.000 sats, el corte cuesta unos 1.886 (0,7 %) y vuelven unos 278.114. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 280.000 sats, el roundtrip cuesta unos 1.886 (0,7 %) y vuelven unos 278.114. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 
-$ tgc cut plan tests/scenarios/E40.yaml --amount 210000 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E40.yaml --amount 210000 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 210,000 sats: up to 279,644 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 210,000 sats without merging groups or sisters, cut 2 coins with fedimint:
+No roundtrip is needed to pay 210,000 sats: up to 279,644 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 210,000 sats without merging groups or sisters, send 2 coins on a roundtrip with fedimint:
   r1: 160,000 sats; mining 244, service 799; about 158,957 come back
   u9: 120,000 sats; mining 244, service 599; about 119,157 come back
-280,000 sats go out, the cut costs about 1,886 (0.7 %) and about 278,114 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+280,000 sats go out, the roundtrip costs about 1,886 (0.7 %) and about 278,114 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 
-$ tgc cut plan tests/scenarios/E40.yaml --amount 210000 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E40.yaml --amount 210000 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -1075,7 +1075,7 @@ Moneda r2
 Fundadores: Bea (F2F-anon)
 Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
-Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un roundtrip solo protege lo que salga de él.
 Saltos ciegos: 0
 
 $ tgc genome tests/scenarios/E40.yaml r2 --lang en
@@ -1085,7 +1085,7 @@ Coin r2
 Founders: Bea (F2F-anon)
 Group: identified
 Possible origins: chain 1, recipient 1, leak 1
-Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a roundtrip only protects what comes out of it.
 Blind hops: 0
 
 $ tgc genome tests/scenarios/E40.yaml r2 --lang es --json

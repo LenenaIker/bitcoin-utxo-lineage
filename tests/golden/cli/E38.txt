@@ -42,17 +42,17 @@ exit 0
   }
 }
 
-$ tgc cut list tests/scenarios/E38.yaml --lang es
+$ tgc roundtrip list tests/scenarios/E38.yaml --lang es
 exit 0
 --- stdout
-No hay cortes.
+No hay roundtrips.
 
-$ tgc cut list tests/scenarios/E38.yaml --lang en
+$ tgc roundtrip list tests/scenarios/E38.yaml --lang en
 exit 0
 --- stdout
-There are no cuts.
+There are no roundtrips.
 
-$ tgc cut list tests/scenarios/E38.yaml --lang es --json
+$ tgc roundtrip list tests/scenarios/E38.yaml --lang es --json
 exit 0
 --- stdout
 []
@@ -642,7 +642,7 @@ Máximo sin bloqueo: 809.508 sats con u3, u4, u5 (comisión 492). Veredicto: Avi
   - Une por primera vez tus monedas de 3 orígenes: Kraken, Bitstamp y revelación leak.
   - Quien tenga los datos de la revelación leak sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.
 Máximo sin aviso grave: 509.644 sats con u4, u5 (comisión 356). Veredicto: Permitir.
-Con un corte de rastro (fedimint) se podría pagar hasta 1.003.696 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 1.003.696 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max tests/scenarios/E38.yaml --feerate 2 --profile strict --lang en
 exit 0
@@ -652,7 +652,7 @@ Most without a block: 809,508 sats with u3, u4, u5 (fee 492). Verdict: Strong wa
   - It links your coins from 3 origins: Kraken, Bitstamp and revelation leak for the first time.
   - Whoever holds the data of revelation leak knows part of these coins is yours: joining them tells them the rest is yours too.
 Most without a serious warning: 509,644 sats with u4, u5 (fee 356). Verdict: Permit.
-With a trail cut (fedimint) up to 1,003,696 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 1,003,696 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max tests/scenarios/E38.yaml --feerate 2 --profile strict --lang es --json
 exit 0
@@ -837,25 +837,25 @@ exit 0
   ]
 }
 
-$ tgc cut plan tests/scenarios/E38.yaml --amount 116000 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E38.yaml --amount 116000 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 116.000 sats: hasta 1.009.372 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 116.000 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+No hace falta un roundtrip para pagar 116.000 sats: hasta 1.009.372 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 116.000 sats sin juntar grupos ni hermanas, envía 1 moneda a un roundtrip con fedimint:
   u2: 150.000 sats; minería 244, servicio 749; vuelven unos 149.007
-Se envían 150.000 sats, el corte cuesta unos 993 (0,7 %) y vuelven unos 149.007. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 150.000 sats, el roundtrip cuesta unos 993 (0,7 %) y vuelven unos 149.007. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 
-$ tgc cut plan tests/scenarios/E38.yaml --amount 116000 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E38.yaml --amount 116000 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 116,000 sats: up to 1,009,372 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 116,000 sats without merging groups or sisters, cut 1 coin with fedimint:
+No roundtrip is needed to pay 116,000 sats: up to 1,009,372 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 116,000 sats without merging groups or sisters, send 1 coin on a roundtrip with fedimint:
   u2: 150,000 sats; mining 244, service 749; about 149,007 come back
-150,000 sats go out, the cut costs about 993 (0.7 %) and about 149,007 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+150,000 sats go out, the roundtrip costs about 993 (0.7 %) and about 149,007 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 
-$ tgc cut plan tests/scenarios/E38.yaml --amount 116000 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E38.yaml --amount 116000 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -907,29 +907,29 @@ exit 0
   "families": []
 }
 
-$ tgc cut plan tests/scenarios/E38.yaml --amount 580000 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E38.yaml --amount 580000 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 580.000 sats: hasta 1.009.372 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 580.000 sats sin juntar grupos ni hermanas, corta 3 monedas con fedimint:
+No hace falta un roundtrip para pagar 580.000 sats: hasta 1.009.372 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 580.000 sats sin juntar grupos ni hermanas, envía 3 monedas a un roundtrip con fedimint:
   u3: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
   u5: 260.000 sats; minería 244, servicio 1.299; vuelven unos 258.457
   u4: 250.000 sats; minería 244, servicio 1.249; vuelven unos 248.507
-Se envían 810.000 sats, el corte cuesta unos 4.779 (0,6 %) y vuelven unos 805.221. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 810.000 sats, el roundtrip cuesta unos 4.779 (0,6 %) y vuelven unos 805.221. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 
-$ tgc cut plan tests/scenarios/E38.yaml --amount 580000 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E38.yaml --amount 580000 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 580,000 sats: up to 1,009,372 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 580,000 sats without merging groups or sisters, cut 3 coins with fedimint:
+No roundtrip is needed to pay 580,000 sats: up to 1,009,372 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 580,000 sats without merging groups or sisters, send 3 coins on a roundtrip with fedimint:
   u3: 300,000 sats; mining 244, service 1,499; about 298,257 come back
   u5: 260,000 sats; mining 244, service 1,299; about 258,457 come back
   u4: 250,000 sats; mining 244, service 1,249; about 248,507 come back
-810,000 sats go out, the cut costs about 4,779 (0.6 %) and about 805,221 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+810,000 sats go out, the roundtrip costs about 4,779 (0.6 %) and about 805,221 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 
-$ tgc cut plan tests/scenarios/E38.yaml --amount 580000 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E38.yaml --amount 580000 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -982,7 +982,7 @@ Moneda u1
 Fundadores: Ana (F2F-anon)
 Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
-Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un roundtrip solo protege lo que salga de él.
 Saltos ciegos: 0
 
 $ tgc genome tests/scenarios/E38.yaml u1 --lang en
@@ -992,7 +992,7 @@ Coin u1
 Founders: Ana (F2F-anon)
 Group: identified
 Possible origins: chain 1, recipient 1, leak 1
-Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a roundtrip only protects what comes out of it.
 Blind hops: 0
 
 $ tgc genome tests/scenarios/E38.yaml u1 --lang es --json
@@ -1111,7 +1111,7 @@ Moneda u4
 Fundadores: Bitstamp (KYC)
 Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
-Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Revelada (leak): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un roundtrip solo protege lo que salga de él.
 Saltos ciegos: 0
 
 $ tgc genome tests/scenarios/E38.yaml u4 --lang en
@@ -1121,7 +1121,7 @@ Coin u4
 Founders: Bitstamp (KYC)
 Group: identified
 Possible origins: chain 1, recipient 1, leak 1
-Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Revealed (leak): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a roundtrip only protects what comes out of it.
 Blind hops: 0
 
 $ tgc genome tests/scenarios/E38.yaml u4 --lang es --json

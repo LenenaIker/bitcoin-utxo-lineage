@@ -492,7 +492,9 @@ def _read_cuts(
             if not b_tags and tx.type is TxType.RECEIVE and out.address in by_address:
                 b_tags = [(by_address[out.address], None)]
             if len(s_tags) > 1 or len(b_tags) > 1:
-                warnings.append(LabelWarning(WarningKind.BAD_CUT, ref, "two cuts"))
+                warnings.append(
+                    LabelWarning(WarningKind.BAD_CUT, ref, "two roundtrips")
+                )
                 continue
             for tags, target, taken in (
                 (s_tags, sent, taken_sent),

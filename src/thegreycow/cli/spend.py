@@ -68,6 +68,7 @@ from thegreycow.core import (
     max_spend,
     max_with_cut,
     message,
+    needed_line,
     offered_max,
     offers_cut,
     outpoint,
@@ -178,7 +179,7 @@ def _send_cut_plan(
     proposals: Sequence[Proposal],
     exclude: frozenset[str],
 ) -> CutPlan | None:
-    """The cut ``tgc send`` offers: when nothing can be sent without a block,
+    """The roundtrip ``tgc send`` offers: when nothing can be sent without a block,
     or, if the setting says so, when every option has a strong warning."""
     verdicts = [p.report.verdict for p in proposals]
     if not offers_cut(wallet.settings, profile.base, verdicts):
@@ -186,18 +187,25 @@ def _send_cut_plan(
     return plan_cut(wallet, profile, args.amount, args.feerate, exclude=exclude)
 
 
-def _print_cut_offer(
-    plan: CutPlan | None,
-    amount: int,
-    wallet: Wallet,
-    profile: Profile,
-    lang: str,
-    out: TextIO,
-) -> None:
+def _print_cut_offer(sent: _Sent, args: argparse.Namespace, out: TextIO) -> None:
+    """The roundtrip offered, if any: why, and its plan."""
+    plan, wallet, profile = sent.cut_offered, sent.wallet, sent.profile
     if plan is None:
         return
+    amount, lang = args.amount, args.lang
+    limit = max_spend(
+        wallet,
+        profile,
+        args.feerate,
+        args.destination,
+        exclude=_exclusions(wallet, args.exclude, lang),
+    )
+    best = offered_max(limit, wallet, profile)
+    why = needed_line(plan, wallet.settings, profile.base, amount, best, lang)
     report = evaluate_cut(wallet, plan.coins, profile, lang=lang)
     print(message("cli_send_cut_offer", lang), file=out)
+    if why is not None:
+        print(why, file=out)
     for line in plan_lines(plan, amount, report, lang):
         print(line, file=out)
 
@@ -622,7 +630,6 @@ def _send_text(sent: _Sent, args: argparse.Namespace, out: TextIO) -> int:
     for line in waiting_lines(selection.waiting, selection.waiting_could_pay, lang):
         print(line, file=out)
     _print_pending(sent.pending, args.dir, lang, out)
-    cut = sent.cut_offered
     if not proposals:
         print(
             message(
@@ -633,11 +640,11 @@ def _send_text(sent: _Sent, args: argparse.Namespace, out: TextIO) -> int:
             ),
             file=out,
         )
-        _print_cut_offer(cut, args.amount, sent.wallet, profile, lang, out)
+        _print_cut_offer(sent, args, out)
         return EXIT_BLOCKED
     for n, prop in enumerate(proposals, start=1):
         _print_proposal(n, prop, lang, out)
-    _print_cut_offer(cut, args.amount, sent.wallet, profile, lang, out)
+    _print_cut_offer(sent, args, out)
     assert built is not None
     if args.psbt is None:
         print(sent.psbt_text, file=out)

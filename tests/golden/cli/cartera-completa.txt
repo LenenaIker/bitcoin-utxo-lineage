@@ -42,39 +42,39 @@ exit 0
   }
 }
 
-$ tgc cut list examples/cartera-completa.yaml --lang es
+$ tgc roundtrip list examples/cartera-completa.yaml --lang es
 exit 0
 --- stdout
-Corte c1 (fedimint): vuelto.
+Roundtrip c1 (fedimint): vuelto.
   salió cj6:5: 199.800 sats en c1a (bloque 3200)
   salió cj6:4: 199.800 sats en c1b (bloque 3300)
   volvió r1:0: 395.000 sats en r1 (bloque 5000)
-  El corte c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
-Corte c2 (monero): vuelto.
+  El roundtrip c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
+Roundtrip c2 (monero): vuelto.
   salió cj6:3: 199.800 sats en c2a (bloque 3400)
   volvió r2:0: 150.000 sats en r2 (bloque 3450)
-  El corte c2 volvió 50 bloques después de la última salida, menos de los 1.008 que piden los ajustes: un observador puede casar la ida con la vuelta. La vuelta conserva la ascendencia de lo enviado.
-Corte c3 (zcash): abierto (esperando la vuelta).
+  El roundtrip c2 volvió 50 bloques después de la última salida, menos de los 1.008 que piden los ajustes: un observador puede casar la ida con la vuelta. La vuelta conserva la ascendencia de lo enviado.
+Roundtrip c3 (zcash): abierto (esperando la vuelta).
   salió cj6:2: 199.800 sats en c3a (bloque 29000)
-  No borres la cartera caliente del corte c3 hasta que la vuelta esté confirmada y se cierren las ventanas de reembolso del servicio.
+  No borres la cartera caliente del roundtrip c3 hasta que la vuelta esté confirmada y se cierren las ventanas de reembolso del servicio.
 
-$ tgc cut list examples/cartera-completa.yaml --lang en
+$ tgc roundtrip list examples/cartera-completa.yaml --lang en
 exit 0
 --- stdout
-Cut c1 (fedimint): returned.
+Roundtrip c1 (fedimint): returned.
   sent cj6:5: 199,800 sats in c1a (block 3200)
   sent cj6:4: 199,800 sats in c1b (block 3300)
   came back r1:0: 395,000 sats in r1 (block 5000)
-  Cut c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
-Cut c2 (monero): returned.
+  Roundtrip c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
+Roundtrip c2 (monero): returned.
   sent cj6:3: 199,800 sats in c2a (block 3400)
   came back r2:0: 150,000 sats in r2 (block 3450)
-  Cut c2 came back 50 blocks after its last outgoing transaction, fewer than the 1,008 the settings ask for: an observer can match the way out with the way back. The return keeps the ancestry of what was sent.
-Cut c3 (zcash): open (waiting for the return).
+  Roundtrip c2 came back 50 blocks after its last outgoing transaction, fewer than the 1,008 the settings ask for: an observer can match the way out with the way back. The return keeps the ancestry of what was sent.
+Roundtrip c3 (zcash): open (waiting for the return).
   sent cj6:2: 199,800 sats in c3a (block 29000)
-  Do not delete the hot wallet of cut c3 until the return is confirmed and the service's refund windows have closed.
+  Do not delete the hot wallet of roundtrip c3 until the return is confirmed and the service's refund windows have closed.
 
-$ tgc cut list examples/cartera-completa.yaml --lang es --json
+$ tgc roundtrip list examples/cartera-completa.yaml --lang es --json
 exit 0
 --- stdout
 [
@@ -177,7 +177,7 @@ Bolsillo 2 (identificado): 1.494.000 sats en 4 monedas. Gastarlo entero: Informa
 Bolsillo 3 (identificado): 1.150.000 sats en 5 monedas. Gastarlo entero: Aviso fuerte, 31,34 bits.
   Monedas: cj1:0, cj4:0, cj6:0, cj6:1, r2:0.
   En una transacción, sin bloqueo: 1.149.236 sats con 5 monedas (cj1:0, cj4:0, cj6:0, cj6:1, r2:0).
-  - cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un corte débil y cuenta como cj6:3, que salió de esa ronda.
+  - cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un roundtrip débil y cuenta como cj6:3, que salió de esa ronda.
   - Une tus monedas de 3 orígenes: Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
   - Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1.
 Bolsillo 4 (sin rastro): 600.000 sats en 2 monedas. Gastarlo entero: Aviso, 1,31 bits.
@@ -203,7 +203,7 @@ Pocket 2 (identified): 1,494,000 sats in 4 coins. Spending it whole: Info, 0.00 
 Pocket 3 (identified): 1,150,000 sats in 5 coins. Spending it whole: Strong warning, 31.34 bits.
   Coins: cj1:0, cj4:0, cj6:0, cj6:1, r2:0.
   In one transaction, without a block: 1,149,236 sats with 5 coins (cj1:0, cj4:0, cj6:0, cj6:1, r2:0).
-  - cj6:0, cj6:1 and r2:0 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2:0 came back from a weak cut and counts as cj6:3, which came out of that round.
+  - cj6:0, cj6:1 and r2:0 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2:0 came back from a weak roundtrip and counts as cj6:3, which came out of that round.
   - It links your coins from 3 origins: Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
   - It cancels the mixing of your coin from Kraken: from 35 possible origins to 1.
 Pocket 4 (untraced): 600,000 sats in 2 coins. Spending it whole: Warning, 1.31 bits.
@@ -344,7 +344,7 @@ exit 0
         "bits": 14.787056574272857,
         "unconfirmed": [],
         "explanations": [
-          "cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un corte débil y cuenta como cj6:3, que salió de esa ronda.",
+          "cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un roundtrip débil y cuenta como cj6:3, que salió de esa ronda.",
           "Une tus monedas de 3 orígenes: Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
           "Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1."
         ]
@@ -961,7 +961,7 @@ Bolsillo 2 (identificado): 1.494.000 sats en 4 monedas. Gastarlo entero: Informa
 Bolsillo 3 (identificado): 1.150.000 sats en 5 monedas. Gastarlo entero: Aviso fuerte, 31,34 bits.
   Monedas: cj1:0, cj4:0, cj6:0, cj6:1, r2:0.
   En una transacción, sin bloqueo: 1.149.236 sats con 5 monedas (cj1:0, cj4:0, cj6:0, cj6:1, r2:0).
-  - cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un corte débil y cuenta como cj6:3, que salió de esa ronda.
+  - cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un roundtrip débil y cuenta como cj6:3, que salió de esa ronda.
   - Une tus monedas de 3 orígenes: Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
   - Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1.
 Bolsillo 4 (sin rastro): 600.000 sats en 2 monedas. Gastarlo entero: Aviso, 1,31 bits.
@@ -990,7 +990,7 @@ Pocket 2 (identified): 1,494,000 sats in 4 coins. Spending it whole: Info, 0.00 
 Pocket 3 (identified): 1,150,000 sats in 5 coins. Spending it whole: Strong warning, 31.34 bits.
   Coins: cj1:0, cj4:0, cj6:0, cj6:1, r2:0.
   In one transaction, without a block: 1,149,236 sats with 5 coins (cj1:0, cj4:0, cj6:0, cj6:1, r2:0).
-  - cj6:0, cj6:1 and r2:0 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2:0 came back from a weak cut and counts as cj6:3, which came out of that round.
+  - cj6:0, cj6:1 and r2:0 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2:0 came back from a weak roundtrip and counts as cj6:3, which came out of that round.
   - It links your coins from 3 origins: Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
   - It cancels the mixing of your coin from Kraken: from 35 possible origins to 1.
 Pocket 4 (untraced): 600,000 sats in 2 coins. Spending it whole: Warning, 1.31 bits.
@@ -1131,7 +1131,7 @@ exit 0
         "bits": 14.787056574272857,
         "unconfirmed": [],
         "explanations": [
-          "cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un corte débil y cuenta como cj6:3, que salió de esa ronda.",
+          "cj6:0, cj6:1 y r2:0 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2:0 volvió de un roundtrip débil y cuenta como cj6:3, que salió de esa ronda.",
           "Une tus monedas de 3 orígenes: Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.",
           "Anula la mezcla de tu moneda de Kraken: pasa de 35 posibles orígenes a 1."
         ]
@@ -1236,7 +1236,7 @@ Máximo sin aviso grave: 2.228.092 sats con cj2:1, cj5:0, d10:0, d5:0, d6:0, d7:
   - Anula la mezcla de tu moneda de F2F-anon-7: pasa de 28 posibles orígenes a 1.
 Máximo sin ningún aviso: 1.928.228 sats con cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0, pj1:0 (comisión 1.172). Veredicto: Informativo.
   - Une tus monedas de 9 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-8, Ana y Luis. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
-Con un corte de rastro (fedimint) se podría pagar hasta 2.628.311 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 2.628.311 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max examples/cartera-completa.yaml --feerate 2 --profile standard --lang en
 exit 0
@@ -1251,7 +1251,7 @@ Most without a serious warning: 2,228,092 sats with cj2:1, cj5:0, d10:0, d5:0, d
   - It cancels the mixing of your coin from F2F-anon-7: from 28 possible origins to 1.
 Most without any warning: 1,928,228 sats with cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0, pj1:0 (fee 1,172). Verdict: Info.
   - It links your coins from 9 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6, F2F-anon-8, Ana and Luis. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
-With a trail cut (fedimint) up to 2,628,311 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 2,628,311 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max examples/cartera-completa.yaml --feerate 2 --profile standard --lang es --json
 exit 0
@@ -2041,7 +2041,7 @@ Sin usar hasta que se confirmen: d18:0 (recibidas de otros o de una transacción
 Máximo sin bloqueo: 1.243.908 sats con cj1:1, d3:0, r1:0 (comisión 492). Veredicto: Aviso.
   - Une por primera vez tus monedas de Kraken (dos depósitos distintos).
 Máximo sin ningún aviso: 994.044 sats con cj1:1, r1:0 (comisión 356). Veredicto: Permitir.
-Con un corte de rastro (fedimint) se podría pagar hasta 2.628.311 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 2.628.311 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max examples/cartera-completa.yaml --feerate 2 --profile strict --lang en
 exit 0
@@ -2051,7 +2051,7 @@ Not used until they confirm: d18:0 (received from others or from a transaction w
 Most without a block: 1,243,908 sats with cj1:1, d3:0, r1:0 (fee 492). Verdict: Warning.
   - It links your coins from Kraken (two separate deposits) for the first time.
 Most without any warning: 994,044 sats with cj1:1, r1:0 (fee 356). Verdict: Permit.
-With a trail cut (fedimint) up to 2,628,311 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 2,628,311 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max examples/cartera-completa.yaml --feerate 2 --profile strict --lang es --json
 exit 0
@@ -2919,15 +2919,15 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/cartera-completa.yaml --amount 637300 --feerate 2 --lang es
+$ tgc roundtrip plan examples/cartera-completa.yaml --amount 637300 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 637.300 sats: hasta 2.378.692 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 637.300 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+No hace falta un roundtrip para pagar 637.300 sats: hasta 2.378.692 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 637.300 sats sin juntar grupos ni hermanas, envía 2 monedas a un roundtrip con fedimint:
   cj5:0: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
   pj1:0: 400.000 sats; minería 244, servicio 1.999; vuelven unos 397.757
-Se envían 700.000 sats, el corte cuesta unos 3.986 (0,6 %) y vuelven unos 696.014. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 700.000 sats, el roundtrip cuesta unos 3.986 (0,6 %) y vuelven unos 696.014. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   cj6: 3 monedas, 550.000 sats (8,6 % de lo que tienes)
   cj1: 1 moneda, 300.000 sats (4,7 % de lo que tienes)
@@ -2935,15 +2935,15 @@ Familias (rondas detrás de lo que tienes):
   cj3: 1 moneda, 300.000 sats (4,7 % de lo que tienes)
   cj4: 1 moneda, 300.000 sats (4,7 % de lo que tienes)
 
-$ tgc cut plan examples/cartera-completa.yaml --amount 637300 --feerate 2 --lang en
+$ tgc roundtrip plan examples/cartera-completa.yaml --amount 637300 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 637,300 sats: up to 2,378,692 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 637,300 sats without merging groups or sisters, cut 2 coins with fedimint:
+No roundtrip is needed to pay 637,300 sats: up to 2,378,692 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 637,300 sats without merging groups or sisters, send 2 coins on a roundtrip with fedimint:
   cj5:0: 300,000 sats; mining 244, service 1,499; about 298,257 come back
   pj1:0: 400,000 sats; mining 244, service 1,999; about 397,757 come back
-700,000 sats go out, the cut costs about 3,986 (0.6 %) and about 696,014 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+700,000 sats go out, the roundtrip costs about 3,986 (0.6 %) and about 696,014 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   cj6: 3 coins, 550,000 sats (8.6 % of what you have)
   cj1: 1 coin, 300,000 sats (4.7 % of what you have)
@@ -2951,7 +2951,7 @@ Families (rounds behind what you have):
   cj3: 1 coin, 300,000 sats (4.7 % of what you have)
   cj4: 1 coin, 300,000 sats (4.7 % of what you have)
 
-$ tgc cut plan examples/cartera-completa.yaml --amount 637300 --feerate 2 --lang es --json
+$ tgc roundtrip plan examples/cartera-completa.yaml --amount 637300 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -3078,10 +3078,10 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/cartera-completa.yaml --amount 3186500 --feerate 2 --lang es
+$ tgc roundtrip plan examples/cartera-completa.yaml --amount 3186500 --feerate 2 --lang es
 exit 1
 --- stdout
-Ningún corte de un solo grupo llega a 3.186.500 sats con las monedas que se pueden cortar.
+Ningún roundtrip de un solo grupo llega a 3.186.500 sats con las monedas que se pueden enviar.
 Familias (rondas detrás de lo que tienes):
   cj6: 3 monedas, 550.000 sats (8,6 % de lo que tienes)
   cj1: 1 moneda, 300.000 sats (4,7 % de lo que tienes)
@@ -3089,10 +3089,10 @@ Familias (rondas detrás de lo que tienes):
   cj3: 1 moneda, 300.000 sats (4,7 % de lo que tienes)
   cj4: 1 moneda, 300.000 sats (4,7 % de lo que tienes)
 
-$ tgc cut plan examples/cartera-completa.yaml --amount 3186500 --feerate 2 --lang en
+$ tgc roundtrip plan examples/cartera-completa.yaml --amount 3186500 --feerate 2 --lang en
 exit 1
 --- stdout
-No cut of a single group reaches 3,186,500 sats with the coins that can be cut.
+No roundtrip of a single group reaches 3,186,500 sats with the coins that can be sent.
 Families (rounds behind what you have):
   cj6: 3 coins, 550,000 sats (8.6 % of what you have)
   cj1: 1 coin, 300,000 sats (4.7 % of what you have)
@@ -3100,7 +3100,7 @@ Families (rounds behind what you have):
   cj3: 1 coin, 300,000 sats (4.7 % of what you have)
   cj4: 1 coin, 300,000 sats (4.7 % of what you have)
 
-$ tgc cut plan examples/cartera-completa.yaml --amount 3186500 --feerate 2 --lang es --json
+$ tgc roundtrip plan examples/cartera-completa.yaml --amount 3186500 --feerate 2 --lang es --json
 exit 1
 --- stdout
 {

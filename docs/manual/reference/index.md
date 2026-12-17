@@ -14,8 +14,8 @@ Everything a client of the core may use is in `thegreycow.core`; any other modul
 - [Most that can be sent in one transaction](most-that-can-be-sent-in-one-transaction.md): 3 names
 - [Exclusions](exclusions.md): 5 names
 - [Pockets](pockets.md): 5 names
-- [Trail cuts](trail-cuts.md): 38 names
+- [Roundtrips](roundtrips.md): 38 names
 - [Class suggestions for unlabelled deposits](class-suggestions-for-unlabelled-deposits.md): 4 names
 - [Chain conversion and coinjoin detection](chain-conversion-and-coinjoin-detection.md): 11 names
 - [Explanations and formatting](explanations-and-formatting.md): 10 names
-- [Text shared by the clients](text-shared-by-the-clients.md): 22 names
+- [Text shared by the clients](text-shared-by-the-clients.md): 23 names

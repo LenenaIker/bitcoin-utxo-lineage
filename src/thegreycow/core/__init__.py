@@ -112,6 +112,7 @@ from thegreycow.core.model.lineage import (
 )
 from thegreycow.core.presentation.cuttext import (
     family_lines,
+    needed_line,
     not_needed_line,
     plan_lines,
     quality_text,
@@ -335,7 +336,7 @@ __all__ = [  # noqa: RUF022
     "Pockets",
     "pockets",
     "partition",
-    # Trail cuts: the model, their state against the chain and the settings
+    # Roundtrips: the model, their state against the chain and the settings
     "CUT_ID",
     "DEFAULT_AMOUNT_TOLERANCE",
     "DEFAULT_FEES",
@@ -364,7 +365,7 @@ __all__ = [  # noqa: RUF022
     "cut_min_wait",
     "cut_service_fee",
     "cut_tolerance",
-    # Trail cuts: which coins to cut to pay without merging groups
+    # Roundtrips: which coins to send to pay without merging groups
     "CutLeg",
     "CutPlan",
     "Family",
@@ -421,6 +422,7 @@ __all__ = [  # noqa: RUF022
     "report_lines",
     "verdict_name",
     "family_lines",
+    "needed_line",
     "not_needed_line",
     "plan_lines",
     "quality_text",

@@ -16,7 +16,7 @@ The core is the folder `src/thegreycow/core`. It imports only Python's standard 
 | `core/privacy/` | How well is a coin hidden, what does spending it reveal, and what is advised? | 2050 |
 | `core/rules/` | Which combinations are blocked or warned about, and why? | 800 |
 | `core/select/` | Which coins pay an amount, at what fee, and how much fits? | 1400 |
-| `core/cuts/` | Is a trail cut strong or weak, and when is one worth it? | 650 |
+| `core/cuts/` | Is a roundtrip (a *cut* in the code) strong or weak, and when is one worth it? | 650 |
 | `core/presentation/` | How is a result put into words and drawings? | 3000 |
 
 The folders group modules by question. They are not strict layers: the graph, for example, asks `cuts` whether a return inherits the ancestry of what was sent, and `model/detect.py` takes the text of its warnings from `presentation`.
@@ -48,7 +48,7 @@ The first seven steps are enough to follow a verdict from the wallet to the answ
 | Each rule raises the verdict of the design document | `rules/` | `tests/unit/test_rules.py`, `tests/test_scenarios.py` with `tests/scenarios/` |
 | The selector never proposes a blocked combination, and matches an exhaustive search on small wallets | `select/` | `tests/properties/test_selector.py` |
 | The maximum never blocks, and matches an exhaustive search | `select/maxspend.py` | `tests/properties/test_maxspend.py` |
-| A weak cut counts as if there were no cut | `cuts/cuts.py`, `model/graph.py` | `tests/properties/test_cuts.py` |
+| A weak roundtrip counts as if there were none | `cuts/cuts.py`, `model/graph.py` | `tests/properties/test_cuts.py` |
 | What the user reads does not change by accident | `presentation/` | `tests/golden/`, compared by `tests/unit/test_golden.py` and `tests/unit/test_golden_data_dir.py` |
 
 The property tests run on randomly generated wallets (`tests/properties/strategies.py`). `make check` runs everything except the integration tests, which need the [regtest stack](../regtest/README.md).

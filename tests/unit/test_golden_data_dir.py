@@ -1,5 +1,5 @@
 """Characterization of the commands that write, on a data directory, from
-``init`` to a returned cut (tests/golden; see tests/characterization.py).
+``init`` to a returned roundtrip (tests/golden; see tests/characterization.py).
 Generated from a6cd20a.
 
 There is no network: the chain comes from ``ChainSource.scan`` and
@@ -192,22 +192,22 @@ def test_a_data_directory_from_init_to_a_returned_cut(
     tgc("labels", "import", d, str(labels))
 
     back, other = _address(path, 7), _address(path, 8)
-    tgc("cut", "plan", d, "--amount", "250000", "--feerate", "2")
-    tgc_once("cut", "new", d, "c1", "--kind", "fedimint", "--return", back)
-    tgc_once("cut", "new", d, "c2", "--kind", "zcash", "--return", other)
-    tgc_once("cut", "new", d, "Bad", "--kind", "zcash", "--return", other)
-    tgc_once("cut", "config", d)
-    tgc_once("cut", "config", d, "--min-wait", "500", "--tolerance", "3")
-    tgc_once("cut", "config", d, "--fee", "fedimint=1+100", "--planned", "250000")
-    tgc("cut", "config", d)
-    cut_send = ["cut", "send", d, "c1", "--coin", "aa:0", "--to", SERVICE]
-    tgc("cut", "list", d)
+    tgc("roundtrip", "plan", d, "--amount", "250000", "--feerate", "2")
+    tgc_once("roundtrip", "new", d, "c1", "--kind", "fedimint", "--return", back)
+    tgc_once("roundtrip", "new", d, "c2", "--kind", "zcash", "--return", other)
+    tgc_once("roundtrip", "new", d, "Bad", "--kind", "zcash", "--return", other)
+    tgc_once("roundtrip", "config", d)
+    tgc_once("roundtrip", "config", d, "--min-wait", "500", "--tolerance", "3")
+    tgc_once("roundtrip", "config", d, "--fee", "fedimint=1+100", "--planned", "250000")
+    tgc("roundtrip", "config", d)
+    cut_send = ["roundtrip", "send", d, "c1", "--coin", "aa:0", "--to", SERVICE]
+    tgc("roundtrip", "list", d)
     tgc_once(*cut_send, "--feerate", "2")
-    tgc("cut", "list", d)
-    tgc("cut", "list", d, "--json")
+    tgc("roundtrip", "list", d)
+    tgc("roundtrip", "list", d, "--json")
 
     # The coin goes out to the service and, much later, comes back.
-    amount = 299_780  # what the cut send above sends
+    amount = 299_780  # what the roundtrip send above sends
     out_txid = _txid(["aa:0"], SERVICE, amount)
     chain.txs.append(
         ChainTx(out_txid, (ChainInput("aa", 0),), (ChainOutput(0, amount, False),), 30)
@@ -219,22 +219,22 @@ def test_a_data_directory_from_init_to_a_returned_cut(
     )
     chain.tip = 2010
     tgc_once("sync", d)
-    tgc("cut", "list", d)
+    tgc("roundtrip", "list", d)
     tgc_once("label", d, "rr:0", "KYC:Kraken")
-    tgc_once("cut", "return", d, "c1", "rr:0")
-    tgc("cut", "list", d)
-    tgc("cut", "list", d, "--json")
+    tgc_once("roundtrip", "return", d, "c1", "rr:0")
+    tgc("roundtrip", "list", d)
+    tgc("roundtrip", "list", d, "--json")
     tgc("eval", d, "--coins", "rr:0,bb:1")
-    tgc_once("cut", "drop", d, "c1")
-    tgc_once("cut", "drop", d, "c2")
-    tgc("cut", "list", d)
+    tgc_once("roundtrip", "drop", d, "c1")
+    tgc_once("roundtrip", "drop", d, "c2")
+    tgc("roundtrip", "list", d)
 
     # Two cuts with the same unused return address: the second is refused
     # (it used to replace the first; found while generating these outputs).
     same = _address(path, 9)
-    tgc_once("cut", "new", d, "c3", "--kind", "cashu", "--return", same)
-    tgc_once("cut", "new", d, "c4", "--kind", "monero", "--return", same)
-    tgc("cut", "list", d)
+    tgc_once("roundtrip", "new", d, "c3", "--kind", "cashu", "--return", same)
+    tgc_once("roundtrip", "new", d, "c4", "--kind", "monero", "--return", same)
+    tgc("roundtrip", "list", d)
 
     tgc_once("passwd", d, "--password-stdin", stdin="\nnueva\n")
     tgc_once("eval", d, "--coins", "bb:1", "--password-stdin", stdin="mala\n")

@@ -42,17 +42,17 @@ exit 0
   }
 }
 
-$ tgc cut list tests/scenarios/E06b.yaml --lang es
+$ tgc roundtrip list tests/scenarios/E06b.yaml --lang es
 exit 0
 --- stdout
-No hay cortes.
+No hay roundtrips.
 
-$ tgc cut list tests/scenarios/E06b.yaml --lang en
+$ tgc roundtrip list tests/scenarios/E06b.yaml --lang en
 exit 0
 --- stdout
-There are no cuts.
+There are no roundtrips.
 
-$ tgc cut list tests/scenarios/E06b.yaml --lang es --json
+$ tgc roundtrip list tests/scenarios/E06b.yaml --lang es --json
 exit 0
 --- stdout
 []
@@ -728,35 +728,35 @@ exit 0
   ]
 }
 
-$ tgc cut plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 13.900 sats: hasta 99.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 13.900 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+No hace falta un roundtrip para pagar 13.900 sats: hasta 99.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 13.900 sats sin juntar grupos ni hermanas, envía 1 moneda a un roundtrip con fedimint:
   mb: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
-Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 100.000 sats, el roundtrip cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   mb-cj1: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
   mb-cj2: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
   ma-cj1: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
   ma-cj2: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
 
-$ tgc cut plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 13,900 sats: up to 99,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 13,900 sats without merging groups or sisters, cut 1 coin with fedimint:
+No roundtrip is needed to pay 13,900 sats: up to 99,780 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 13,900 sats without merging groups or sisters, send 1 coin on a roundtrip with fedimint:
   mb: 100,000 sats; mining 244, service 499; about 99,257 come back
-100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+100,000 sats go out, the roundtrip costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   mb-cj1: 1 coin, 100,000 sats (71.9 % of what you have)
   mb-cj2: 1 coin, 100,000 sats (71.9 % of what you have)
   ma-cj1: 1 coin, 39,000 sats (28.1 % of what you have)
   ma-cj2: 1 coin, 39,000 sats (28.1 % of what you have)
 
-$ tgc cut plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E06b.yaml --amount 13900 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -819,35 +819,35 @@ exit 0
   ]
 }
 
-$ tgc cut plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 69.500 sats: hasta 99.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 69.500 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+No hace falta un roundtrip para pagar 69.500 sats: hasta 99.780 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 69.500 sats sin juntar grupos ni hermanas, envía 1 moneda a un roundtrip con fedimint:
   mb: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
-Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 100.000 sats, el roundtrip cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   mb-cj1: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
   mb-cj2: 1 moneda, 100.000 sats (71,9 % de lo que tienes)
   ma-cj1: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
   ma-cj2: 1 moneda, 39.000 sats (28,1 % de lo que tienes)
 
-$ tgc cut plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 69,500 sats: up to 99,780 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 69,500 sats without merging groups or sisters, cut 1 coin with fedimint:
+No roundtrip is needed to pay 69,500 sats: up to 99,780 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 69,500 sats without merging groups or sisters, send 1 coin on a roundtrip with fedimint:
   mb: 100,000 sats; mining 244, service 499; about 99,257 come back
-100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+100,000 sats go out, the roundtrip costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   mb-cj1: 1 coin, 100,000 sats (71.9 % of what you have)
   mb-cj2: 1 coin, 100,000 sats (71.9 % of what you have)
   ma-cj1: 1 coin, 39,000 sats (28.1 % of what you have)
   ma-cj2: 1 coin, 39,000 sats (28.1 % of what you have)
 
-$ tgc cut plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E06b.yaml --amount 69500 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {

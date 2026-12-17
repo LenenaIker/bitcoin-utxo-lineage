@@ -1,5 +1,5 @@
 scenario: E32
-title: Consolidación por corte de dos orígenes del mismo grupo
+title: Consolidación por roundtrip de dos orígenes del mismo grupo
 # A sister of a Kraken round and one of a Bitstamp round go out apart to the
 # same cut and come back as one coin. The chain never saw them together, so
 # spending the return alone links nothing; it keeps both founders.

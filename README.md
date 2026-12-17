@@ -53,7 +53,7 @@ kind; see sections 7 and 8 of the Apache License 2.0 in `LICENSE`.
   payment, counting lost privacy, fee and change cost in sats, and writes an
   unsigned PSBT.
 - **Helps around coinjoins.** It says which coins to keep out of the next
-  round, and when a [trail cut](#trail-cuts) is worth its cost.
+  round, and when a [roundtrip](#roundtrips) is worth its cost.
 - **Works with other wallets** through descriptors, PSBT and BIP-329 labels
   (Sparrow, Wasabi).
 
@@ -191,37 +191,67 @@ tgc profile <wallet> --reset            # drop the changes
 `tgc eval`, `send`, `max` and others accept `--profile` to use another one
 just once.
 
-### Trail cuts
+### Roundtrips
 
-Two coins that came out of the same coinjoin round are sisters: spending them
+**The problem is liquidity.** A wallet can hold enough for a payment and still
+not be able to make it. Coins from different groups should not meet, and two
+coins that came out of the same coinjoin round are sisters: spending them
 together undoes part of the mix, and remixing them separately does not fix
-it. A trail cut does. A coin goes out to a service that cannot link what goes
-in with what comes out (Fedimint or Cashu ecash, a Monero or Zcash round
-trip) and comes back to a fresh address.
+it. In `examples/cartera-completa.yaml`, a payment of 2,400,000 sats is
+blocked although the wallet holds far more, because only 2,378,692 can go out
+without joining groups.
+
+A roundtrip frees that money. A coin goes out to a service that cannot link
+what goes in with what comes out (Fedimint or Cashu ecash, a Monero or Zcash
+round trip) and comes back to a fresh address. Several coins can come back as
+one.
+
+**What it does and does not do:**
+
+- **It breaks the public link.** On the chain, nothing joins the coin that
+  comes back to the ones that went out. The time and the amount can still give
+  it away: that is a weak roundtrip (see below). The service sees what you send
+  it and what it pays out.
+- **You keep the record.** Your labels say which coins went out, through which
+  kind of service and which one came back. They stay in your encrypted
+  directory, and in the BIP-329 file if you export them. What happens inside
+  the service is not recorded: keep its receipts yourself.
+- **It does not certify where the money came from.** The record is your own
+  statement, not a proof. The coin that comes back keeps the traceability group
+  of what was sent: money from an exchange still counts as identified.
 
 TheGreyCow does not talk to those services or hold the hot wallet they need.
-It says when a cut is worth it, which coins to cut and what it costs, builds
-the PSBT of each outgoing coin, and checks the return. It offers a cut only
-when a payment cannot go out without a block (or, in the strictest profile,
-without a strong warning), or ahead of time for a planned large payment,
-because a cut charges a percentage while a coinjoin costs about the same
-whatever the amount.
+It says when a roundtrip is worth it, which coins to send and what it costs,
+builds the PSBT of each outgoing coin, and checks the return. It offers one
+only when a payment cannot go out without a block (or, in the strictest
+profile, without a strong warning), or ahead of time for a planned large
+payment, because a roundtrip charges a percentage while a coinjoin costs about
+the same whatever the amount. The offer says why: what you want to pay, how
+much fits without it and what it costs.
 
-```sh
-tgc cut plan   ~/tgc --amount 1500000 --feerate 2 [--kind fedimint]
-tgc cut new    ~/tgc c1 --kind fedimint --return ADDR   # a new address of your wallet
-tgc cut send   ~/tgc c1 --coin <txid:vout> --to SERVICE_ADDR --feerate 2 --psbt c1.psbt
-tgc cut list   ~/tgc                     # state, and whether the cut was strong or weak
-tgc cut return ~/tgc c1 <txid:vout>      # a return that did not come to ADDR
-tgc cut config ~/tgc --planned 2000000 --fee monero=2.5
+```console
+$ tgc roundtrip plan examples/cartera-completa.yaml --amount 2400000 --feerate 2 --lang en
+Why: you want to pay 2,400,000 sats and, without a roundtrip, at most 2,378,692 can be paid without a block. With one it fits, for about 14,414 sats (0.6 %).
+...
 ```
 
-Each coin goes out alone, whole and without change. A cut is weak when the
-return comes back within a week of the last outgoing coin, or with an amount
-within 5 % of one of them (both are settings). A weak return keeps the
-ancestry of what was sent, as if no cut had happened. A strong return has no
-ancestry, but keeps the traceability group of what was sent. Cuts are stored
-in the BIP-329 labels, so they survive an export and a restore.
+```sh
+tgc roundtrip plan   ~/tgc --amount 1500000 --feerate 2 [--kind fedimint]
+tgc roundtrip new    ~/tgc c1 --kind fedimint --return ADDR   # a new address of your wallet
+tgc roundtrip send   ~/tgc c1 --coin <txid:vout> --to SERVICE_ADDR --feerate 2 --psbt c1.psbt
+tgc roundtrip list   ~/tgc                 # state, and whether it was strong or weak
+tgc roundtrip return ~/tgc c1 <txid:vout>  # a return that did not come to ADDR
+tgc roundtrip config ~/tgc --planned 2000000 --fee monero=2.5
+```
+
+Each coin goes out alone, whole and without change. A roundtrip is weak when
+the return comes back within a week of the last outgoing coin, or with an
+amount within 5 % of one of them (both are settings). A weak return keeps the
+ancestry of what was sent, as if it had never gone out. A strong return has no
+ancestry.
+
+In the labels (`tgc:cut:ID`, `tgc:return:ID`), in wallet files, in the `--json`
+output and in the Python API, a roundtrip is called a *cut*.
 
 ### Desktop app
 
@@ -366,7 +396,7 @@ matter to Bitcoin users in general, most relevant first.
    be [used on its own](#use-only-the-core); what is missing is a package of
    its own and the integration in a wallet.
 2. **Provenance proofs for exchanges and banks.** Let the owner of a coin show
-   where it came from, even after a coinjoin or a trail cut, without revealing
+   where it came from, even after a coinjoin or a roundtrip, without revealing
    the rest of the wallet. [How it would work](#how-a-provenance-proof-would-work).
 3. **Payjoin.** TheGreyCow recognises payjoins that already happened. It could
    also recommend which coin to contribute when receiving one, and build them.
@@ -376,9 +406,9 @@ matter to Bitcoin users in general, most relevant first.
 5. **A view per observer.** `tgc reveal` already marks coins that someone else
    knows are yours. The next step is to list everything that each exchange,
    merchant or leak knows, and queue those coins together for remixing or a
-   trail cut.
+   roundtrip.
 6. **Target coin sizes.** Aim for a useful spread of amounts (1, 2, 5, 10...),
-   to avoid both dust and a few oversized coins, and recommend trail cuts
+   to avoid both dust and a few oversized coins, and recommend roundtrips
    when one family of sisters would block the payments you expect.
 7. **A guard for AI agents that spend bitcoin.** The JSON output, exit codes
    and unsigned PSBTs already suit a check between an agent and the signer.
@@ -423,7 +453,7 @@ and deposits one of the resulting coins:
 | The user's input and output in each round that lead to this coin | Which other outputs of those rounds are the user's |
 | Signatures for those addresses | Deposits and payments outside this coin's ancestry |
 
-A trail cut is shown the same way: the coins that went out and the one that
+A roundtrip is shown the same way: the coins that went out and the one that
 came back, both already in the local history.
 
 **Limits.** The signatures prove that the user controls the addresses, not

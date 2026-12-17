@@ -1,4 +1,5 @@
-"""``tgc cut``: trail cuts, when and what to cut."""
+"""``tgc roundtrip``: when to send coins out through a service that breaks the
+trail and back, and which ones. The code and the labels call it a cut."""
 
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ from thegreycow.core import (
     fmt_number,
     max_without_cut,
     message,
+    needed_line,
     not_needed_line,
     plan_cuts,
     plan_lines,
@@ -45,12 +47,15 @@ from thegreycow.sync import ChainSource
 
 
 def add_cut(sub: Any, common: argparse.ArgumentParser) -> None:
-    """``tgc cut``: trail cuts."""
-    cut = sub.add_parser("cut", help="trail cuts: when and what to cut")
-    csub = cut.add_subparsers(dest="cut_command", required=True)
+    """``tgc roundtrip``."""
+    cut = sub.add_parser(
+        "roundtrip",
+        help="roundtrips through a service that breaks the trail: when and which coins",
+    )
+    csub = cut.add_subparsers(dest="roundtrip_command", required=True)
     kinds = [k.value for k in CutKind]
 
-    new = csub.add_parser("new", parents=[common], help="create a cut")
+    new = csub.add_parser("new", parents=[common], help="create a roundtrip")
     new.add_argument("dir", type=Path)
     new.add_argument("id", help="short id: lowercase, digits, dashes")
     new.add_argument("--kind", choices=kinds, required=True)
@@ -62,7 +67,9 @@ def add_cut(sub: Any, common: argparse.ArgumentParser) -> None:
     )
     new.set_defaults(handler=_cmd_cut_new)
 
-    plan = csub.add_parser("plan", parents=[common], help="which coins to cut")
+    plan = csub.add_parser(
+        "plan", parents=[common], help="which coins to send on a roundtrip"
+    )
     plan.add_argument("wallet", type=Path, help="data directory or wallet file")
     plan.add_argument("--amount", type=int, required=True, help="sats to pay")
     plan.add_argument("--feerate", type=float, required=True, help="sat/vB")
@@ -73,7 +80,9 @@ def add_cut(sub: Any, common: argparse.ArgumentParser) -> None:
     )
     plan.set_defaults(handler=_cmd_cut_plan)
 
-    send = csub.add_parser("send", parents=[common], help="send one coin to a cut")
+    send = csub.add_parser(
+        "send", parents=[common], help="send one coin on a roundtrip"
+    )
     send.add_argument("dir", type=Path)
     send.add_argument("id")
     send.add_argument("--coin", required=True, help="txid:vout")
@@ -91,16 +100,18 @@ def add_cut(sub: Any, common: argparse.ArgumentParser) -> None:
     back.add_argument("ref", help="txid:vout of the deposit that came back")
     back.set_defaults(handler=_cmd_cut_return)
 
-    lst = csub.add_parser("list", parents=[common], help="the cuts and their state")
+    lst = csub.add_parser(
+        "list", parents=[common], help="the roundtrips and their state"
+    )
     lst.add_argument("wallet", type=Path, help="data directory or wallet file")
     lst.set_defaults(handler=_cmd_cut_list)
 
-    drop = csub.add_parser("drop", parents=[common], help="forget an unsent cut")
+    drop = csub.add_parser("drop", parents=[common], help="forget an unsent roundtrip")
     drop.add_argument("dir", type=Path)
     drop.add_argument("id")
     drop.set_defaults(handler=_cmd_cut_drop)
 
-    cfg = csub.add_parser("config", parents=[common], help="cut settings")
+    cfg = csub.add_parser("config", parents=[common], help="roundtrip settings")
     cfg.add_argument("dir", type=Path)
     cfg.add_argument("--min-wait", help="blocks, or 'default'")
     cfg.add_argument("--tolerance", help="percent, or 'default'")
@@ -175,6 +186,9 @@ def _cmd_cut_plan(args: argparse.Namespace, out: TextIO) -> int:
             file=out,
         )
     else:
+        why = needed_line(plan, wallet.settings, profile.base, args.amount, best, lang)
+        if why is not None:
+            print(why, file=out)
         report = evaluate_cut(wallet, plan.coins, profile, lang=lang)
         for line in plan_lines(plan, args.amount, report, lang):
             print(line, file=out)
@@ -186,7 +200,7 @@ def _cmd_cut_plan(args: argparse.Namespace, out: TextIO) -> int:
 
 @dataclass(frozen=True)
 class _CutSent:
-    """What ``tgc cut send`` checked and built, for its two outputs."""
+    """What ``tgc roundtrip send`` checked and built, for its two outputs."""
 
     report: Report
     built: Built | None
@@ -362,7 +376,7 @@ def _cmd_cut_config(args: argparse.Namespace, out: TextIO) -> int:
 
 
 def _cut_changes(args: argparse.Namespace) -> dict[str, Any]:
-    """The settings ``tgc cut config`` was asked to change, read from its
+    """The settings ``tgc roundtrip config`` was asked to change, read from its
     options; ``None`` puts a setting back to its default."""
     lang = args.lang
     changes: dict[str, Any] = {}

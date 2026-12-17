@@ -4,7 +4,7 @@ and the notice for errors.
 
 Everything is shown for the active profile only. The maximums are a strip
 above the list, since they describe the whole wallet. The tabs go by task,
-the main one first: Selector, Pockets, Spend bench, Cuts, Exclusions, and
+the main one first: Selector, Pockets, Spend bench, Roundtrips, Exclusions, and
 the detail of one coin (the Tree, with its genome) last. Clicking a group
 anywhere (a figure, a
 card, a row) selects its coins in the list, and the list marks back where
@@ -57,7 +57,10 @@ from thegreycow.core import (
     fmt_anonset,
     fmt_number,
     left_out_line,
+    max_spend,
     message,
+    needed_line,
+    offered_max,
     offers_cut,
     plan_cuts,
     report_lines,
@@ -724,9 +727,9 @@ class CoinWindow(QMainWindow):
         self.choices.mark(self.selected_coins())
 
     def _cut_cards(self, selection: Selection, lines: list[str]) -> list[Card]:
-        """The cuts offered when no option goes out without a block (or, if
-        the cut settings say so, without a strong warning), as ``tgc send``
-        does. Adds the note that announces them to ``lines``."""
+        """The roundtrips offered when no option goes out without a block (or, if
+        their settings say so, without a strong warning), as ``tgc send``
+        does. Adds to ``lines`` the note that announces them and why."""
         wallet = self.session.wallet_file.wallet
         profile = self.session.profile(ACTIVE)
         verdicts = [p.report.verdict for p in selection.proposals]
@@ -743,6 +746,19 @@ class CoinWindow(QMainWindow):
         if not plans:
             return []
         lines.append(tr("selector_cut_offer", self.lang))
+        limit = max_spend(
+            wallet,
+            profile,
+            self.feerate.value(),
+            self.destination.text().strip() or None,
+            exclude=frozenset(self.skipped),
+        )
+        best = offered_max(limit, wallet, profile)
+        why = needed_line(
+            plans[0], wallet.settings, profile.base, amount, best, self.lang
+        )
+        if why is not None:
+            lines.append(why)
         return plan_cards(
             wallet, profile, plans, amount, self.lang, title="selector_cut_title"
         )

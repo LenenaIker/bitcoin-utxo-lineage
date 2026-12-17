@@ -1,5 +1,5 @@
 scenario: E33
-title: Corte débil que conserva la ascendencia
+title: Roundtrip débil que conserva la ascendencia
 # c1 comes back ten blocks after it went out; c2 comes back late but with an
 # amount within 5 % of what went out. Both are weak: the return keeps the
 # ancestry of the coin sent, as if it had come straight to it.

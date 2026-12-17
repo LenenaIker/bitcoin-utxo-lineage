@@ -1,7 +1,7 @@
-"""The "Cortes" tab: the trail cuts of the
+"""The "Roundtrips" tab: the roundtrips (``Cut`` in the code) of the
 wallet with their state and quality, the plan for an amount, the families
-behind what the wallet holds and the cut settings. Sending is done with
-``tgc cut send``. Each cut and each plan (one per traceability group that
+behind what the wallet holds and their settings. Sending is done with
+``tgc roundtrip send``. Each roundtrip and each plan (one per traceability group that
 can pay the amount, best first) is a card, as the options of a payment:
 clicking it selects its coins in the list."""
 
@@ -39,6 +39,7 @@ from thegreycow.core import (
     fmt_number,
     max_without_cut,
     message,
+    needed_line,
     not_needed_line,
     plan_cuts,
     plan_lines,
@@ -237,7 +238,12 @@ class CutPanel(QWidget):
             self.advice.show_cards([head, none], [])
             return
         cards = plan_cards(wallet, profile, self.advised, planned, lang)
-        self.advice.show_cards([head], cards, [message("cli_cut_plan_hint", lang)])
+        cost = tr("cuts_reco_cost", lang).format(
+            cost=fmt_number(self.advised[0].cost, lang)
+        )
+        self.advice.show_cards(
+            [head, cost], cards, [message("cli_cut_plan_hint", lang)]
+        )
 
     def make_plan(self) -> None:
         if self._source is None:
@@ -255,5 +261,10 @@ class CutPanel(QWidget):
             none = message("cli_cut_plan_none", lang, amount=fmt_number(amount, lang))
             self.plan_view.show_cards([*notes, none], [])
             return
+        why = needed_line(
+            self.plans[0], wallet.settings, profile.base, amount, best, lang
+        )
+        if why is not None:
+            notes.append(why)
         cards = plan_cards(wallet, profile, self.plans, amount, lang)
         self.plan_view.show_cards(notes, cards, [message("cli_cut_plan_hint", lang)])

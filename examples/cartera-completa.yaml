@@ -21,20 +21,21 @@
 # - A family of sisters: a Kraken deposit mixed in cj6 into six coins of
 #   200 000. One alone can be spent; two together get a strong warning (R4):
 #   the observer knows they are of the same person.
-# - Three trail cuts of those sisters (Cortes tab, list on top):
+# - Three roundtrips of those sisters (Roundtrips tab, middle part):
 #   - c1 (fedimint), strong: cj6:5 and cj6:4 went out apart and came back
 #     1 700 blocks later as r1:0, an amount that matches neither. r1:0 keeps
 #     the Kraken group but is no longer a sister: cj6:0 with r1:0 has no R4.
 #   - c2 (monero), weak: cj6:3 came back as r2:0 only 50 blocks later. r2:0
-#     still is a sister: cj6:0 with r2:0 gets R4, as if it had not been cut.
+#     still is a sister: cj6:0 with r2:0 gets R4, as if it had never gone out.
 #   - c3 (zcash), open: cj6:2 went out, nothing has come back yet.
-# - A planned large payment of 2 400 000 sats (cut settings) that does not fit
-#   without a block: the most the untraced coins pay together is 2 378 692,
-#   and adding identified coins blocks (R1, groups). The Cortes tab opens
-#   with what to cut for it under "Recomendado cortar": one option per group
-#   (identified and untraced), with a warning when the coins of an option are
-#   sisters. Below, the cuts above under "En curso y vueltos", and "Probar
-#   otro importe": try 1 000 000 to see the note that no cut is needed.
+# - A planned large payment of 2 400 000 sats (roundtrip settings) that does
+#   not fit without a block: the most the untraced coins pay together is
+#   2 378 692, and adding identified coins blocks (R1, groups). The Roundtrips
+#   tab opens with what to send for it under "Recomendados": one option per
+#   group (identified and untraced), with a warning when the coins of an
+#   option are sisters. Below, the roundtrips above under "En curso y
+#   vueltos", and "Probar otro importe": try 1 000 000 to see the note that
+#   none is needed.
 # - A payjoin received from a friend, Luis (pj1:0): it can be spent like any
 #   other cash coin and it joins the untraced pocket.
 # - A payment whose recipient is not declared (p2): its change p2:1 waits

@@ -18,4 +18,4 @@ def test_each_error_keeps_its_str_and_base() -> None:
     assert str(chain) == chain.text("en") != chain.text("es")
     assert str(desc) == desc.text("en")
     assert str(data) == "cli_cut_unknown"
-    assert data.text("es") == "No hay ningún corte c1."
+    assert data.text("es") == "No hay ningún roundtrip c1."

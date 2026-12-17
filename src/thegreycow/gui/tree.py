@@ -140,7 +140,7 @@ TX_LABELS = {
     TxType.PAYJOIN: {"es": "Payjoin", "en": "Payjoin"},
     # A deposit with parents: the return of a weak trail cut, which keeps
     # the ancestry of what was sent.
-    TxType.RECEIVE: {"es": "Corte débil", "en": "Weak cut"},
+    TxType.RECEIVE: {"es": "Roundtrip débil", "en": "Weak roundtrip"},
 }
 
 

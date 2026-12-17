@@ -1,8 +1,9 @@
-"""``tgc cut`` on a data directory, without network."""
+"""``tgc roundtrip`` on a data directory, without network."""
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -14,6 +15,7 @@ from thegreycow.cli import EXIT_BLOCKED, EXIT_ERROR, EXIT_OK, main
 from thegreycow.core.model.detect import ChainInput, ChainOutput, ChainTx
 from thegreycow.store import Store
 from thegreycow.sync import ChainSource, apply_chain
+from thegreycow.wallet_file import load
 
 Capture = pytest.CaptureFixture[str]
 SERVICE = "bcrt1q" + "q" * 38
@@ -82,14 +84,14 @@ def test_a_return_address_belongs_to_one_cut(data_dir: Path, capsys: Capture) ->
     d = str(data_dir)
     back = own_address(data_dir, 7)
     assert (
-        run(capsys, "cut", "new", d, "c1", "--kind", "cashu", "--return", back)[0]
+        run(capsys, "roundtrip", "new", d, "c1", "--kind", "cashu", "--return", back)[0]
         == EXIT_OK
     )
-    code = main(["cut", "new", d, "c2", "--kind", "monero", "--return", back])
+    code = main(["roundtrip", "new", d, "c2", "--kind", "monero", "--return", back])
     assert code == EXIT_ERROR
     err = capsys.readouterr().err
-    assert f"La dirección {back} ya es la de vuelta del corte c1" in err
-    code, out = run(capsys, "cut", "list", d, "--json")
+    assert f"La dirección {back} ya es la de vuelta del roundtrip c1" in err
+    code, out = run(capsys, "roundtrip", "list", d, "--json")
     assert [c["id"] for c in json.loads(out)] == ["c1"]
 
 
@@ -99,27 +101,31 @@ def test_a_whole_cut(
     d = str(data_dir)
     back = own_address(data_dir, 7)
     code, out = run(
-        capsys, "cut", "new", d, "c1", "--kind", "fedimint", "--return", back
+        capsys, "roundtrip", "new", d, "c1", "--kind", "fedimint", "--return", back
     )
     assert code == EXIT_OK and "c1" in out
     assert (
-        run(capsys, "cut", "new", d, "c1", "--kind", "zcash", "--return", back)[0]
+        run(capsys, "roundtrip", "new", d, "c1", "--kind", "zcash", "--return", back)[0]
         == EXIT_ERROR
     )
     assert (
-        run(capsys, "cut", "new", d, "Bad", "--kind", "zcash", "--return", back)[0]
+        run(capsys, "roundtrip", "new", d, "Bad", "--kind", "zcash", "--return", back)[
+            0
+        ]
         == EXIT_ERROR
     )
     other = "bcrt1q" + "p" * 38
     assert (
-        run(capsys, "cut", "new", d, "c2", "--kind", "zcash", "--return", other)[0]
+        run(capsys, "roundtrip", "new", d, "c2", "--kind", "zcash", "--return", other)[
+            0
+        ]
         == EXIT_ERROR
     )
 
     calls = fake_build(monkeypatch)
     code, out = run(
         capsys,
-        *("cut", "send", d, "c1", "--coin", "aa:0", "--to", SERVICE),
+        *("roundtrip", "send", d, "c1", "--coin", "aa:0", "--to", SERVICE),
         *("--feerate", "2", "--json"),
     )
     assert code == EXIT_OK
@@ -129,7 +135,7 @@ def test_a_whole_cut(
     assert amount == data["amount"] == 300_000 - fees.fee  # type: ignore[attr-defined]
     assert fees.change == 0  # type: ignore[attr-defined]
 
-    code, out = run(capsys, "cut", "list", d, "--json")
+    code, out = run(capsys, "roundtrip", "list", d, "--json")
     (cut,) = json.loads(out)
     assert cut["state"] == "planned" and cut["to_send"] == ["aa:0"]
     assert cut["kind"] == "fedimint" and cut["addresses"] == [back]
@@ -148,29 +154,29 @@ def test_a_whole_cut(
     with Store.open_dir(data_dir) as store:
         apply_chain(store, chain, 2010)
         wf = store.load()
-    code, out = run(capsys, "cut", "list", d, "--json")
+    code, out = run(capsys, "roundtrip", "list", d, "--json")
     (cut,) = json.loads(out)
     assert cut["state"] == "returned" and cut["quality"] == "strong"
     assert cut["returns"][0]["coins"] == ["dd:0"]
     assert datadir.unlabelled(wf.wallet) == []
     lines = cli.setup._sync_cut_lines(wf, data_dir, "es")
-    assert lines == ["- Corte c1: " + _strong("c1")]
+    assert lines == ["- Roundtrip c1: " + _strong("c1")]
 
-    code, out = run(capsys, "cut", "config", d, "--min-wait", "5000", "--json")
+    code, out = run(capsys, "roundtrip", "config", d, "--min-wait", "5000", "--json")
     assert code == EXIT_OK and json.loads(out)["min_wait_blocks"] == 5000
-    code, out = run(capsys, "cut", "list", d)
+    code, out = run(capsys, "roundtrip", "list", d)
     assert "menos de los 5.000" in out
 
-    assert run(capsys, "cut", "drop", d, "c1")[0] == EXIT_ERROR
-    assert run(capsys, "cut", "return", d, "c1", "bb:0")[0] == EXIT_OK
-    code, out = run(capsys, "cut", "list", d, "--json")
+    assert run(capsys, "roundtrip", "drop", d, "c1")[0] == EXIT_ERROR
+    assert run(capsys, "roundtrip", "return", d, "c1", "bb:0")[0] == EXIT_OK
+    code, out = run(capsys, "roundtrip", "list", d, "--json")
     returns = json.loads(out)[0]["returns"]
     assert sorted(c for r in returns for c in r["coins"]) == ["bb:0", "dd:0"]
 
 
 def _strong(cut: str) -> str:
     return (
-        f"El corte {cut} es fuerte: la vuelta no conserva la ascendencia "
+        f"El roundtrip {cut} es fuerte: la vuelta no conserva la ascendencia "
         "de lo enviado, pero sí su grupo."
     )
 
@@ -179,11 +185,13 @@ def test_drop_a_planned_cut(data_dir: Path, capsys: Capture) -> None:
     d = str(data_dir)
     back = own_address(data_dir, 3)
     assert (
-        run(capsys, "cut", "new", d, "c2", "--kind", "monero", "--return", back)[0]
+        run(capsys, "roundtrip", "new", d, "c2", "--kind", "monero", "--return", back)[
+            0
+        ]
         == EXIT_OK
     )
-    assert run(capsys, "cut", "drop", d, "c2")[0] == EXIT_OK
-    assert json.loads(run(capsys, "cut", "list", d, "--json")[1]) == []
+    assert run(capsys, "roundtrip", "drop", d, "c2")[0] == EXIT_OK
+    assert json.loads(run(capsys, "roundtrip", "list", d, "--json")[1]) == []
 
 
 def test_a_blocked_send(
@@ -192,9 +200,9 @@ def test_a_blocked_send(
     d = str(data_dir)
     assert main(["label", d, "bb:0", "P2P-trace"]) == EXIT_OK
     back = own_address(data_dir, 4)
-    main(["cut", "new", d, "c1", "--kind", "cashu", "--return", back])
+    main(["roundtrip", "new", d, "c1", "--kind", "cashu", "--return", back])
     fake_build(monkeypatch)
-    send = ["cut", "send", d, "c1", "--to", SERVICE, "--feerate", "2"]
+    send = ["roundtrip", "send", d, "c1", "--to", SERVICE, "--feerate", "2"]
     assert run(capsys, *send, "--coin", "aa:0")[0] == EXIT_OK
     code, out = run(capsys, *send, "--coin", "bb:0")
     assert code == EXIT_BLOCKED
@@ -205,18 +213,20 @@ def test_config_and_plan(data_dir: Path, capsys: Capture) -> None:
     d = str(data_dir)
     code, out = run(
         capsys,
-        *("cut", "config", d, "--fee", "monero=2.5+1000", "--tolerance", "10"),
+        *("roundtrip", "config", d, "--fee", "monero=2.5+1000", "--tolerance", "10"),
         *("--offer", "serious", "--planned", "600000"),
     )
     assert code == EXIT_OK
     assert "  Monero: 2,50 % + 1.000 sats" in out
     assert "también ante aviso fuerte" in out
     assert "600.000 sats" in out
-    code, out = run(capsys, "cut", "config", d, "--fee", "monero=default", "--json")
-    assert json.loads(out)["fees"] == {}
-    assert run(capsys, "cut", "config", d, "--fee", "paypal=1")[0] == EXIT_ERROR
     code, out = run(
-        capsys, "cut", "plan", d, "--amount", "450000", "--feerate", "2", "--json"
+        capsys, "roundtrip", "config", d, "--fee", "monero=default", "--json"
+    )
+    assert json.loads(out)["fees"] == {}
+    assert run(capsys, "roundtrip", "config", d, "--fee", "paypal=1")[0] == EXIT_ERROR
+    code, out = run(
+        capsys, "roundtrip", "plan", d, "--amount", "450000", "--feerate", "2", "--json"
     )
     assert code == EXIT_OK
     plan = json.loads(out)["plan"]
@@ -225,7 +235,7 @@ def test_config_and_plan(data_dir: Path, capsys: Capture) -> None:
         wf = store.load()
     (line,) = cli.setup._sync_cut_lines(wf, data_dir, "es")
     assert "pago grande previsto (600.000 sats)" in line
-    assert "tampoco con un corte" in line
+    assert "tampoco con un roundtrip" in line
 
 
 def test_marks_of_two_cuts_live_together(data_dir: Path) -> None:
@@ -278,10 +288,66 @@ def cut_words(label: str) -> list[str]:
 
 def test_plan_says_when_no_cut_is_needed(data_dir: Path, capsys: Capture) -> None:
     d = str(data_dir)
-    plan = ["cut", "plan", d, "--feerate", "2"]
+    plan = ["roundtrip", "plan", d, "--feerate", "2"]
     code, out = run(capsys, *plan, "--amount", "100000", "--json")
     data = json.loads(out)
     assert code == EXIT_OK and data["needed"] is False
     assert data["alternatives"] == []  # both coins are of the same group
     code, out = run(capsys, *plan, "--amount", "100000")
-    assert "No hace falta cortar" in out and "corta 1 moneda con" in out
+    assert "No hace falta un roundtrip" in out
+    assert "envía 1 moneda a un roundtrip con" in out and "Motivo:" not in out
+
+
+def test_there_is_no_cut_command(capsys: Capture) -> None:
+    """``tgc cut`` became ``tgc roundtrip``, without an alias."""
+    with pytest.raises(SystemExit) as stop:
+        main(["cut", "list", "x"])
+    assert stop.value.code == EXIT_ERROR
+    assert "roundtrip" in capsys.readouterr().err
+
+
+EXAMPLE = Path(__file__).parents[2] / "examples" / "cartera-completa.yaml"
+
+
+def test_the_plan_says_why(capsys: Capture) -> None:
+    """What is wanted, what fits without a roundtrip and what it costs."""
+    plan = ["roundtrip", "plan", str(EXAMPLE), "--amount", "2400000"]
+    code, out = run(capsys, *plan, "--feerate", "2", "--lang", "en")
+    assert code == EXIT_OK and "No roundtrip is needed" not in out
+    why = out.splitlines()[0]
+    assert why.startswith(
+        "Why: you want to pay 2,400,000 sats and, without a roundtrip, at most "
+        "2,378,692 can be paid without a block. With one it fits, for about "
+    )
+
+
+def test_send_says_why_it_offers_one(capsys: Capture) -> None:
+    from types import SimpleNamespace as Ns
+
+    from thegreycow.cli.spend import _print_cut_offer
+    from thegreycow.core import plan_cut
+
+    wf = load(EXAMPLE)
+    args = Ns(amount=2_400_000, feerate=2.0, destination=None, exclude=[], lang="es")
+    plan = plan_cut(wf.wallet, wf.active, args.amount, args.feerate)
+    sent = Ns(cut_offered=plan, wallet=wf.wallet, profile=wf.active)
+    _print_cut_offer(sent, args, sys.stdout)  # type: ignore[arg-type]
+    offer, why, *_ = capsys.readouterr().out.splitlines()
+    assert offer.startswith("Un roundtrip lo liberaría")
+    assert "quieres pagar 2.400.000 sats" in why
+    assert "caben como mucho 2.378.692 sin bloqueo" in why
+    # With a smaller payment nothing is claimed about what does not fit.
+    args.amount = 1_000_000
+    _print_cut_offer(sent, args, sys.stdout)  # type: ignore[arg-type]
+    assert "Motivo:" not in capsys.readouterr().out
+
+
+def test_a_sync_says_what_the_planned_payment_costs(capsys: Capture) -> None:
+    (*_, line) = cli.setup._sync_cut_lines(load(EXAMPLE), EXAMPLE, "es")
+    assert "ya no cabe sin bloqueo: como mucho " in line
+    assert "Con un roundtrip sí, por unos " in line
+    # The command it suggests runs as it is written.
+    command = line.split(": tgc ")[1].split()
+    assert command[:2] == ["roundtrip", "plan"]
+    code, out = run(capsys, *command)
+    assert code == EXIT_OK and "Motivo: quieres pagar 2.400.000 sats" in out

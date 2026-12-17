@@ -71,6 +71,10 @@ Thegreycow.core.presentation.text.
     options:
       heading_level: 2
 
+::: thegreycow.core.needed_line
+    options:
+      heading_level: 2
+
 ::: thegreycow.core.not_needed_line
     options:
       heading_level: 2

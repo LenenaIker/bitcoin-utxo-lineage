@@ -1,4 +1,5 @@
-"""Readable lines about trail cuts, shared by ``tgc cut`` and the app."""
+"""Readable lines about roundtrips (``Cut`` in the code), shared by
+``tgc roundtrip`` and the app."""
 
 from __future__ import annotations
 
@@ -35,7 +36,7 @@ def _height(height: int | None, lang: str) -> str:
 
 
 def quality_text(st: CutStatus, settings: Settings, lang: str) -> list[str]:
-    """What the quality of a cut means, one sentence each."""
+    """What the quality of a roundtrip means, one sentence each."""
     cid = st.cut.id
     if st.quality is CutQuality.STRONG:
         return [message("cut_strong", lang, cut=cid)]
@@ -67,7 +68,7 @@ def quality_text(st: CutStatus, settings: Settings, lang: str) -> list[str]:
 def status_lines(
     st: CutStatus, settings: Settings, amounts: dict[str, int], lang: str
 ) -> list[str]:
-    """A cut: its state, what went out and came back, and what it means.
+    """A roundtrip: its state, what went out and came back, and what it means.
     ``amounts`` gives the value of each coin to send."""
     cut = st.cut
     lines = [
@@ -112,27 +113,63 @@ def status_lines(
     return lines
 
 
+def _limit_text(settings: Settings, profile_base: str, lang: str) -> str:
+    """The point where a roundtrip is offered: before a block or, if the
+    settings say so, before a strong warning."""
+    serious = offer(settings, profile_base) is CutOffer.SERIOUS
+    key = "cli_planned_without_serious" if serious else "cli_planned_without_block"
+    return message(key, lang)
+
+
 def not_needed_line(
     settings: Settings, profile_base: str, amount: int, best: int, lang: str
 ) -> str | None:
-    """The note that no cut is needed to pay ``amount`` when ``best`` (what
-    can be paid before a cut is offered, ``cutplan.offered_max``) covers it."""
+    """The note that no roundtrip is needed to pay ``amount`` when ``best`` (what
+    can be paid before one is offered, ``cutplan.offered_max``) covers it."""
     if best < amount:
         return None
-    serious = offer(settings, profile_base) is CutOffer.SERIOUS
-    what = "cli_planned_without_serious" if serious else "cli_planned_without_block"
     return message(
         "cli_cut_plan_not_needed",
         lang,
         amount=fmt_number(amount, lang),
         best=fmt_number(best, lang),
-        what=message(what, lang),
+        what=_limit_text(settings, profile_base, lang),
     )
 
 
+def needed_line(
+    plan: CutPlan,
+    settings: Settings,
+    profile_base: str,
+    amount: int,
+    best: int,
+    lang: str,
+) -> str | None:
+    """Why ``plan`` is proposed: the payment, what fits without a roundtrip
+    (``best``, from ``cutplan.offered_max``) and what the plan costs. None when
+    ``best`` covers ``amount`` (``not_needed_line`` says so)."""
+    if best >= amount:
+        return None
+    return message(
+        "cli_cut_plan_needed",
+        lang,
+        amount=fmt_number(amount, lang),
+        best=fmt_number(best, lang),
+        what=_limit_text(settings, profile_base, lang),
+        cost=fmt_number(plan.cost, lang),
+        pct=_cost_share(plan, lang),
+    )
+
+
+def _cost_share(plan: CutPlan, lang: str) -> str:
+    """Cost of ``plan`` as a percentage of what it sends."""
+    return fmt_number(100 * plan.cost / plan.sent, lang, 1) if plan.sent else "0"
+
+
 def plan_lines(plan: CutPlan, amount: int, report: Report, lang: str) -> list[str]:
-    """Lines of a cut plan to pay ``amount``: each coin with its mining and service fees
-    and what comes back, the totals, and the warnings of ``report``."""
+    """Lines of a roundtrip plan to pay ``amount``: each coin with its mining
+    and service fees and what comes back, the totals, and the warnings of
+    ``report``."""
     lines = [
         message(
             "cli_cut_plan_header",
@@ -154,14 +191,13 @@ def plan_lines(plan: CutPlan, amount: int, report: Report, lang: str) -> list[st
                 back=fmt_number(leg.back, lang),
             )
         )
-    pct = fmt_number(100 * plan.cost / plan.sent, lang, 1) if plan.sent else "0"
     lines.append(
         message(
             "cli_cut_plan_total",
             lang,
             sent=fmt_number(plan.sent, lang),
             cost=fmt_number(plan.cost, lang),
-            pct=pct,
+            pct=_cost_share(plan, lang),
             back=fmt_number(plan.back, lang),
         )
     )
@@ -195,8 +231,8 @@ def family_lines(fams: Sequence[Family], lang: str, limit: int = 5) -> list[str]
 
 
 def settings_lines(settings: Settings, profile_base: str, lang: str) -> list[str]:
-    """Lines of ``tgc cut config``: the cut settings, defaults filled in, and the
-    service fee of each kind of cut."""
+    """Lines of ``tgc roundtrip config``: its settings, defaults filled in, and
+    the service fee of each kind of roundtrip."""
     planned = settings.planned_payment
     lines = [
         message(

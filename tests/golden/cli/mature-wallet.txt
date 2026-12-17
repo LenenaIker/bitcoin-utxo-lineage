@@ -42,25 +42,25 @@ exit 0
   }
 }
 
-$ tgc cut list examples/mature-wallet.yaml --lang es
+$ tgc roundtrip list examples/mature-wallet.yaml --lang es
 exit 0
 --- stdout
-Corte c1 (fedimint): vuelto.
+Roundtrip c1 (fedimint): vuelto.
   salió cj7:5: 199.800 sats en c1a (bloque 72000)
   salió cj7:4: 199.800 sats en c1b (bloque 72100)
   volvió r1:0: 395.000 sats en r1 (bloque 76000)
-  El corte c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
+  El roundtrip c1 es fuerte: la vuelta no conserva la ascendencia de lo enviado, pero sí su grupo.
 
-$ tgc cut list examples/mature-wallet.yaml --lang en
+$ tgc roundtrip list examples/mature-wallet.yaml --lang en
 exit 0
 --- stdout
-Cut c1 (fedimint): returned.
+Roundtrip c1 (fedimint): returned.
   sent cj7:5: 199,800 sats in c1a (block 72000)
   sent cj7:4: 199,800 sats in c1b (block 72100)
   came back r1:0: 395,000 sats in r1 (block 76000)
-  Cut c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
+  Roundtrip c1 is strong: the return does not keep the ancestry of what was sent, but it keeps its group.
 
-$ tgc cut list examples/mature-wallet.yaml --lang es --json
+$ tgc roundtrip list examples/mature-wallet.yaml --lang es --json
 exit 0
 --- stdout
 [
@@ -497,7 +497,7 @@ Máximo sin bloqueo: 3.022.384 sats con cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7:1
   - Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1.
 Máximo sin aviso grave: 1.142.472 sats con cj1:3, f1:0, r1:0, s1:1 (comisión 628). Veredicto: Informativo.
   - Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
-Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile economy --lang en
 exit 0
@@ -512,7 +512,7 @@ Most without a block: 3,022,384 sats with cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7
   - It cancels the mixing of your coin from Kraken: from 63 possible origins to 1.
 Most without a serious warning: 1,142,472 sats with cj1:3, f1:0, r1:0, s1:1 (fee 628). Verdict: Info.
   - It links your coins from 4 origins: client and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
-With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile economy --lang es --json
 exit 0
@@ -1683,7 +1683,7 @@ Máximo sin bloqueo: 3.022.384 sats con cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7:1
   - Anula la mezcla de tu moneda de Kraken: pasa de 63 posibles orígenes a 1.
 Máximo sin aviso grave: 1.142.472 sats con cj1:3, f1:0, r1:0, s1:1 (comisión 628). Veredicto: Informativo.
   - Une tus monedas de 4 orígenes: client y Kraken (3 depósitos distintos). Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
-Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile standard --lang en
 exit 0
@@ -1698,7 +1698,7 @@ Most without a block: 3,022,384 sats with cj1:1, cj1:2, cj2:0, cj2:1, cj7:0, cj7
   - It cancels the mixing of your coin from Kraken: from 63 possible origins to 1.
 Most without a serious warning: 1,142,472 sats with cj1:3, f1:0, r1:0, s1:1 (fee 628). Verdict: Info.
   - It links your coins from 4 origins: client and Kraken (3 separate deposits). Your mixing table makes it free, but if one of those origins talks, the coins are linked.
-With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile standard --lang es --json
 exit 0
@@ -3006,7 +3006,7 @@ Sin usar hasta que se confirmen: k8:0 (recibidas de otros o de una transacción 
 Máximo sin bloqueo: 1.124.108 sats con f1:0, r1:0, s1:1 (comisión 492). Veredicto: Aviso fuerte.
   - Une por primera vez tus monedas de client y Kraken.
 Máximo sin aviso grave: 994.644 sats con f1:0, r1:0 (comisión 356). Veredicto: Permitir.
-Con un corte de rastro (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 3.139.620 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile strict --lang en
 exit 0
@@ -3016,7 +3016,7 @@ Not used until they confirm: k8:0 (received from others or from a transaction wi
 Most without a block: 1,124,108 sats with f1:0, r1:0, s1:1 (fee 492). Verdict: Strong warning.
   - It links your coins from client and Kraken for the first time.
 Most without a serious warning: 994,644 sats with f1:0, r1:0 (fee 356). Verdict: Permit.
-With a trail cut (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 3,139,620 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max examples/mature-wallet.yaml --feerate 2 --profile strict --lang es --json
 exit 0
@@ -4285,19 +4285,19 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang es
+$ tgc roundtrip plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 528.950 sats: hasta 3.022.384 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 528.950 sats sin juntar grupos ni hermanas, corta 5 monedas con fedimint:
+No hace falta un roundtrip para pagar 528.950 sats: hasta 3.022.384 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 528.950 sats sin juntar grupos ni hermanas, envía 5 monedas a un roundtrip con fedimint:
   cj3:1: 200.000 sats; minería 244, servicio 999; vuelven unos 198.757
   cj3:2: 50.000 sats; minería 244, servicio 249; vuelven unos 49.507
   cj6:1: 50.000 sats; minería 244, servicio 249; vuelven unos 49.507
   cj4:0: 200.000 sats; minería 244, servicio 999; vuelven unos 198.757
   cj4:1: 50.000 sats; minería 244, servicio 249; vuelven unos 49.507
-Se envían 550.000 sats, el corte cuesta unos 3.965 (0,7 %) y vuelven unos 546.035. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Aviso del plan: cj3:1 y cj3:2, cj3:1 y cj6:1, cj3:2 y cj6:1 y cj4:0 y cj4:1: son hermanas o tienen un antepasado común. El servicio del corte las ve juntas aunque la cadena no; mejor en cortes distintos o separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 550.000 sats, el roundtrip cuesta unos 3.965 (0,7 %) y vuelven unos 546.035. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Aviso del plan: cj3:1 y cj3:2, cj3:1 y cj6:1, cj3:2 y cj6:1 y cj4:0 y cj4:1: son hermanas o tienen un antepasado común. El servicio del roundtrip las ve juntas aunque la cadena no; mejor en roundtrips distintos o separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   cj7: 4 monedas, 800.000 sats (15,1 % de lo que tienes)
   cj2: 2 monedas, 700.000 sats (13,2 % de lo que tienes)
@@ -4305,19 +4305,19 @@ Familias (rondas detrás de lo que tienes):
   cj3: 7 monedas, 389.200 sats (7,4 % de lo que tienes)
   cj8: 2 monedas, 300.000 sats (5,7 % de lo que tienes)
 
-$ tgc cut plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang en
+$ tgc roundtrip plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 528,950 sats: up to 3,022,384 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 528,950 sats without merging groups or sisters, cut 5 coins with fedimint:
+No roundtrip is needed to pay 528,950 sats: up to 3,022,384 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 528,950 sats without merging groups or sisters, send 5 coins on a roundtrip with fedimint:
   cj3:1: 200,000 sats; mining 244, service 999; about 198,757 come back
   cj3:2: 50,000 sats; mining 244, service 249; about 49,507 come back
   cj6:1: 50,000 sats; mining 244, service 249; about 49,507 come back
   cj4:0: 200,000 sats; mining 244, service 999; about 198,757 come back
   cj4:1: 50,000 sats; mining 244, service 249; about 49,507 come back
-550,000 sats go out, the cut costs about 3,965 (0.7 %) and about 546,035 come back. Each coin alone, whole and without change, and apart in time.
-Warning of the plan: cj3:1 and cj3:2, cj3:1 and cj6:1, cj3:2 and cj6:1 and cj4:0 and cj4:1: they are sisters or have a common ancestor. The cut's service sees them together even if the chain does not; better in different cuts or apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+550,000 sats go out, the roundtrip costs about 3,965 (0.7 %) and about 546,035 come back. Each coin alone, whole and without change, and apart in time.
+Warning of the plan: cj3:1 and cj3:2, cj3:1 and cj6:1, cj3:2 and cj6:1 and cj4:0 and cj4:1: they are sisters or have a common ancestor. The roundtrip's service sees them together even if the chain does not; better in different roundtrips or apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   cj7: 4 coins, 800,000 sats (15.1 % of what you have)
   cj2: 2 coins, 700,000 sats (13.2 % of what you have)
@@ -4325,7 +4325,7 @@ Families (rounds behind what you have):
   cj3: 7 coins, 389,200 sats (7.4 % of what you have)
   cj8: 2 coins, 300,000 sats (5.7 % of what you have)
 
-$ tgc cut plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang es --json
+$ tgc roundtrip plan examples/mature-wallet.yaml --amount 528950 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -4514,11 +4514,11 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang es
+$ tgc roundtrip plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 2.644.750 sats: hasta 3.022.384 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 2.644.750 sats sin juntar grupos ni hermanas, corta 9 monedas con fedimint:
+No hace falta un roundtrip para pagar 2.644.750 sats: hasta 3.022.384 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 2.644.750 sats sin juntar grupos ni hermanas, envía 9 monedas a un roundtrip con fedimint:
   cj7:0: 200.000 sats; minería 244, servicio 999; vuelven unos 198.757
   cj7:1: 200.000 sats; minería 244, servicio 999; vuelven unos 198.757
   cj7:2: 200.000 sats; minería 244, servicio 999; vuelven unos 198.757
@@ -4528,9 +4528,9 @@ Para pagar 2.644.750 sats sin juntar grupos ni hermanas, corta 9 monedas con fed
   cj1:1: 200.000 sats; minería 244, servicio 999; vuelven unos 198.757
   f1:0: 600.000 sats; minería 244, servicio 2.999; vuelven unos 596.757
   r1:0: 395.000 sats; minería 244, servicio 1.974; vuelven unos 392.782
-Se envían 2.695.000 sats, el corte cuesta unos 15.662 (0,6 %) y vuelven unos 2.679.338. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Aviso del plan: cj2:0 y cj2:1, cj7:0 y cj7:1, cj7:0 y cj7:2, cj7:0 y cj7:3, cj7:1 y cj7:2, cj7:1 y cj7:3 y cj7:2 y cj7:3: son hermanas o tienen un antepasado común. El servicio del corte las ve juntas aunque la cadena no; mejor en cortes distintos o separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 2.695.000 sats, el roundtrip cuesta unos 15.662 (0,6 %) y vuelven unos 2.679.338. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Aviso del plan: cj2:0 y cj2:1, cj7:0 y cj7:1, cj7:0 y cj7:2, cj7:0 y cj7:3, cj7:1 y cj7:2, cj7:1 y cj7:3 y cj7:2 y cj7:3: son hermanas o tienen un antepasado común. El servicio del roundtrip las ve juntas aunque la cadena no; mejor en roundtrips distintos o separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   cj7: 4 monedas, 800.000 sats (15,1 % de lo que tienes)
   cj2: 2 monedas, 700.000 sats (13,2 % de lo que tienes)
@@ -4538,11 +4538,11 @@ Familias (rondas detrás de lo que tienes):
   cj3: 7 monedas, 389.200 sats (7,4 % de lo que tienes)
   cj8: 2 monedas, 300.000 sats (5,7 % de lo que tienes)
 
-$ tgc cut plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang en
+$ tgc roundtrip plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 2,644,750 sats: up to 3,022,384 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 2,644,750 sats without merging groups or sisters, cut 9 coins with fedimint:
+No roundtrip is needed to pay 2,644,750 sats: up to 3,022,384 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 2,644,750 sats without merging groups or sisters, send 9 coins on a roundtrip with fedimint:
   cj7:0: 200,000 sats; mining 244, service 999; about 198,757 come back
   cj7:1: 200,000 sats; mining 244, service 999; about 198,757 come back
   cj7:2: 200,000 sats; mining 244, service 999; about 198,757 come back
@@ -4552,9 +4552,9 @@ To pay 2,644,750 sats without merging groups or sisters, cut 9 coins with fedimi
   cj1:1: 200,000 sats; mining 244, service 999; about 198,757 come back
   f1:0: 600,000 sats; mining 244, service 2,999; about 596,757 come back
   r1:0: 395,000 sats; mining 244, service 1,974; about 392,782 come back
-2,695,000 sats go out, the cut costs about 15,662 (0.6 %) and about 2,679,338 come back. Each coin alone, whole and without change, and apart in time.
-Warning of the plan: cj2:0 and cj2:1, cj7:0 and cj7:1, cj7:0 and cj7:2, cj7:0 and cj7:3, cj7:1 and cj7:2, cj7:1 and cj7:3 and cj7:2 and cj7:3: they are sisters or have a common ancestor. The cut's service sees them together even if the chain does not; better in different cuts or apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+2,695,000 sats go out, the roundtrip costs about 15,662 (0.6 %) and about 2,679,338 come back. Each coin alone, whole and without change, and apart in time.
+Warning of the plan: cj2:0 and cj2:1, cj7:0 and cj7:1, cj7:0 and cj7:2, cj7:0 and cj7:3, cj7:1 and cj7:2, cj7:1 and cj7:3 and cj7:2 and cj7:3: they are sisters or have a common ancestor. The roundtrip's service sees them together even if the chain does not; better in different roundtrips or apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   cj7: 4 coins, 800,000 sats (15.1 % of what you have)
   cj2: 2 coins, 700,000 sats (13.2 % of what you have)
@@ -4562,7 +4562,7 @@ Families (rounds behind what you have):
   cj3: 7 coins, 389,200 sats (7.4 % of what you have)
   cj8: 2 coins, 300,000 sats (5.7 % of what you have)
 
-$ tgc cut plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang es --json
+$ tgc roundtrip plan examples/mature-wallet.yaml --amount 2644750 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -6011,7 +6011,7 @@ Moneda m1:0
 Fundadores: pool (MIN)
 Grupo: identificado
 Posibles orígenes: cadena 1, destinatario 1, filtración 1
-Revelada (public-pool): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.
+Revelada (public-pool): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un roundtrip solo protege lo que salga de él.
 Saltos ciegos: 0
 
 $ tgc genome examples/mature-wallet.yaml m1:0 --lang en
@@ -6021,7 +6021,7 @@ Coin m1:0
 Founders: pool (MIN)
 Group: identified
 Possible origins: chain 1, recipient 1, leak 1
-Revealed (public-pool): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.
+Revealed (public-pool): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a roundtrip only protects what comes out of it.
 Blind hops: 0
 
 $ tgc genome examples/mature-wallet.yaml m1:0 --lang es --json

@@ -18,7 +18,7 @@ Nothing has been released yet. The first public release will be 1.0.0.
 - A third example wallet, `examples/mature-wallet.yaml`: about two years
   of a real user, with early mistakes (a consolidation across groups, a
   payment that joined cash and Kraken), several rounds and remixes, sisters,
-  a trail cut, a payjoin, a revealed pool payout, an undeclared payment and
+  a roundtrip, a payjoin, a revealed pool payout, an undeclared payment and
   an unconfirmed withdrawal.
 - Versioning policy: semantic versions, the public contracts and how
   deprecations work.
@@ -34,6 +34,14 @@ Nothing has been released yet. The first public release will be 1.0.0.
 
 ### Changed
 
+- Trail cuts are now called **roundtrips**: `tgc cut` is `tgc roundtrip`,
+  without an alias, and the help, the messages, the desktop app and the
+  manual use the new name. The labels (`tgc:cut:`, `tgc:return:`), the wallet
+  files, the fields of `--json` and the names of `thegreycow.core` do not
+  change.
+- When TheGreyCow proposes a roundtrip (`tgc roundtrip plan`, `tgc send`, the
+  notes of `tgc sync` and the desktop app), it says why: the payment, how much
+  fits without one and what it costs. New in `thegreycow.core`: `needed_line`.
 - The core is now the folder `thegreycow/core`, with its modules grouped by
   topic. `thegreycow.core` exports the same names; the internal modules have
   moved. `docs/reading-the-core.md` is a guide to read it.
@@ -42,18 +50,18 @@ Nothing has been released yet. The first public release will be 1.0.0.
 - `tgc profile` names the mixing table values in words ("libre", "con
   coste", "bloqueo", "aviso fuerte") instead of `free`, `cost`, `block` and
   `warn`. The `--set` lines keep the values that are written.
-- `tgc cut config` lists the fee of each kind of cut under a heading, with
+- `tgc roundtrip config` lists the fee of each kind of roundtrip under a heading, with
   the kind's name ("Fedimint", "Otro").
 - `tgc net` shows what applies to the source: the Electrum server and
   whether it may be used without Tor, or the compact filter nodes ("those
   the DNS seeds give" when there are none). The JSON does not change.
 - Spending explanations: an immature coin (R3) only names what it lacks,
-  the anonset or the rounds. When a weak cut's return is a coinjoin
+  the anonset or the rounds. When a weak roundtrip's return is a coinjoin
   sister (R4), the explanation says which output of the round it counts
   as; the finding carries it in `Sisters.via`.
 - `tgc exclusions`: the origin column shows the class of an unnamed
   deposit (`F2F-anon`) instead of the start of its txid.
-- Desktop app: long explanations (pockets, cuts, exclusions, the
+- Desktop app: long explanations (pockets, roundtrips, exclusions, the
   maximums strip, the settings, the reveal and new-wallet dialogs) are now
   a one-line summary with an "i" button: hovering shows the rest, and
   clicking it or pressing Space keeps it open. The tree's legend is one line
@@ -75,7 +83,7 @@ Nothing has been released yet. The first public release will be 1.0.0.
   tree instead of in a tab of its own. The destination and the fee rate
   are one field each, above the tabs. With several coins selected, the
   genome shows the one clicked last. The cards (options,
-  pockets, cuts) can be chosen with the keyboard, and the colours follow a
+  pockets, roundtrips) can be chosen with the keyboard, and the colours follow a
   dark theme. The settings window splits fees from network settings and
   has a single "Back to the profile" button.
 - Desktop app: the Tree tab draws every selected coin together, as the
@@ -100,10 +108,13 @@ Nothing has been released yet. The first public release will be 1.0.0.
 
 ### Fixed
 
-- `tgc cut drop` drops an orphan cut (returns marked, nothing sent), and
-  its returns become plain deposits again. It used to say the cut had
+- The note of `tgc sync` about a planned payment that no longer fits suggests
+  a command that runs as written: the amount has no separators and the fee
+  rate is there.
+- `tgc roundtrip drop` drops an orphan roundtrip (returns marked, nothing sent), and
+  its returns become plain deposits again. It used to say the roundtrip had
   already sent something.
-- The rounds a weak cut's return still needs are estimated, as for the
+- The rounds a weak roundtrip's return still needs are estimated, as for the
   coin it stands for; they used to be missing.
 - Desktop app: changing the selection after zooming and moving the tree
   no longer crashes the app.
@@ -120,7 +131,7 @@ Nothing has been released yet. The first public release will be 1.0.0.
 - A revelation is a founder of the new class `REV` (identified group,
   sensitivity 1.0) that reaches the whole transparent cluster of what was
   revealed and everything that descends from it, diluted by coinjoins and
-  not passed on by a strong trail cut.
+  not passed on by a strong roundtrip.
 - A new observer, the leak, for wallets with revelations: a revealed coin
   has an anonset of 1 for it. A pair with a revelation is never free in the
   mixing table. Wallets without revelations get the same verdicts as

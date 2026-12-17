@@ -81,7 +81,7 @@ def test_the_tabs_come_in_three_blocks(qtbot: QtBot) -> None:
         "Selector",
         "Bolsillos",
         "Banco de gasto",
-        "Cortes",
+        "Roundtrips",
         "Exclusiones",
         "Árbol",
     ]

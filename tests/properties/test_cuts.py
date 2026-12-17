@@ -98,4 +98,4 @@ def test_spending_a_weak_return_warns_as_spending_what_was_sent(
         assert after.rules == before.rules
         assert after.bits == pytest.approx(before.bits)
         if "R7" in after.rules:
-            assert any(f"weak cut of {coin}" in e for e in after.explanations)
+            assert any(f"weak roundtrip of {coin}" in e for e in after.explanations)

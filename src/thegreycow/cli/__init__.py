@@ -22,15 +22,16 @@
     tgc reveal <dir> [NAME [REF ...] [--file F|-] | NAME --drop]
     tgc demo   [<wallet.yaml> | <dir>]   (needs the gui extra: Qt)
     tgc gui    <dir>                     (a real wallet; creates <dir> if new)
-    tgc cut new    <dir> ID --kind K --return ADDR
-    tgc cut plan   <wallet> --amount SATS --feerate F [--kind K] [--profile P]
-    tgc cut send   <dir> ID --coin COIN --to ADDR --feerate F [--psbt OUT]
-    tgc cut return <dir> ID <txid:vout>
-    tgc cut list   <wallet>
-    tgc cut drop   <dir> ID
-    tgc cut config <dir> [--min-wait N] [--tolerance PCT] [--min-amount SATS]
-                   [--offer block|serious|profile] [--planned SATS|none]
-                   [--fee KIND=PCT[+SATS]|KIND=default ...]
+    tgc roundtrip new    <dir> ID --kind K --return ADDR
+    tgc roundtrip plan   <wallet> --amount SATS --feerate F [--kind K] [--profile P]
+    tgc roundtrip send   <dir> ID --coin COIN --to ADDR --feerate F [--psbt OUT]
+    tgc roundtrip return <dir> ID <txid:vout>
+    tgc roundtrip list   <wallet>
+    tgc roundtrip drop   <dir> ID
+    tgc roundtrip config <dir> [--min-wait N] [--tolerance PCT]
+                         [--min-amount SATS] [--offer block|serious|profile]
+                         [--planned SATS|none]
+                         [--fee KIND=PCT[+SATS]|KIND=default ...]
     tgc passwd  <dir>                    (change the password)
     tgc encrypt <dir> [--yes]            (encrypt a data directory of v0.2 to v0.6)
 

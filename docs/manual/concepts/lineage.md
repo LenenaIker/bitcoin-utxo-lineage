@@ -90,18 +90,26 @@ coin to it with a low probability. It does not remove it. A coin keeps every
 founder of its lineage, and its group is the most identified group among
 them, for as long as the coin exists.
 
-The only way to start a lineage afresh is a **trail cut**. The coin leaves
+The only way to start a lineage afresh is a **roundtrip**. The coin leaves
 for a service that cannot link what goes in with what comes out, and comes
 back to a new address.
 
 --8<-- "docs/manual/assets/diagrams/trail-cut.svg"
 
 The coin that comes back is a new founder without ancestry, but it keeps
-the traceability group of what was sent: a cut hides the path, not the fact
-that the money once came from an exchange. A cut whose return comes back
-too soon, or with an amount too close to what left, is weak: an observer
-could still match the two, so TheGreyCow keeps the ancestry as if there had
-been no cut.
+the traceability group of what was sent: a roundtrip hides the path, not the
+fact that the money once came from an exchange. A roundtrip whose return
+comes back too soon, or with an amount too close to what left, is weak: an
+observer could still match the two, so TheGreyCow keeps the ancestry as if
+there had been no roundtrip.
+
+The chain no longer shows where that coin came from. Your labels do: they
+keep which coins went out and which one came back. That record is your own
+statement, not a proof, so a roundtrip does not certify the origin of the
+money.
+
+The code, the labels (`tgc:cut:ID`) and the [API](../reference/roundtrips.md)
+call a roundtrip a *cut*.
 
 ## Payjoins and payments
 

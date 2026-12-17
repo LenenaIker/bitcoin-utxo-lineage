@@ -1,4 +1,5 @@
-"""Trail cuts on a data directory: what ``tgc cut`` and the app do.
+"""Roundtrips (cuts in the code and the labels) on a data directory: what
+``tgc roundtrip`` and the app do.
 Periphery: it reaches the core only through
 ``thegreycow.core``.
 

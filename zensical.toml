@@ -35,7 +35,7 @@ nav = [
     "reference/most-that-can-be-sent-in-one-transaction.md",
     "reference/exclusions.md",
     "reference/pockets.md",
-    "reference/trail-cuts.md",
+    "reference/roundtrips.md",
     "reference/class-suggestions-for-unlabelled-deposits.md",
     "reference/chain-conversion-and-coinjoin-detection.md",
     "reference/explanations-and-formatting.md",

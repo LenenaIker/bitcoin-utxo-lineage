@@ -78,4 +78,4 @@ everything learned later.
   same coin through different rounds (rule R8), are **sisters**. Merging
   them is always at least a strong warning, and a block in Maximum privacy.
   Mixing them again does not help. What works is spending them in different
-  payments, or a trail cut.
+  payments, or a roundtrip.

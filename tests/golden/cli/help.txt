@@ -2,13 +2,13 @@ $ tgc --help
 exit 0
 --- stdout
 uso: tgc [-h] [--version]
-         {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+         {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,roundtrip,labels,reveal}
          ...
 
 TheGreyCow: motor de linaje de UTXOs
 
 argumentos posicionales:
-  {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+  {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,roundtrip,labels,reveal}
     init                crea un directorio de datos
     net                 muestra o cambia cómo se llega a la cadena
     sync                lee la cadena
@@ -25,7 +25,7 @@ argumentos posicionales:
     eval                evalúa gastar unas monedas
     genome              muestra el genoma de una moneda
     profile             muestra o cambia el perfil activo
-    cut                 cortes de rastro: cuándo y qué cortar
+    roundtrip           roundtrips por un servicio que rompe el rastro: cuándo y qué monedas
     labels              etiquetas BIP-329
     reveal              marca monedas o direcciones que otros saben que son tuyas
 
@@ -37,13 +37,13 @@ $ tgc --help --lang en
 exit 0
 --- stdout
 usage: tgc [-h] [--version]
-           {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+           {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,roundtrip,labels,reveal}
            ...
 
 TheGreyCow: UTXO lineage engine
 
 positional arguments:
-  {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,cut,labels,reveal}
+  {init,net,sync,label,passwd,encrypt,demo,gui,coinjoin,send,max,pockets,exclusions,eval,genome,profile,roundtrip,labels,reveal}
     init                create a data directory
     net                 show or change how the chain is reached
     sync                read the chain
@@ -60,7 +60,7 @@ positional arguments:
     eval                evaluate spending coins
     genome              show a coin's genome
     profile             show or change the active profile
-    cut                 trail cuts: when and what to cut
+    roundtrip           roundtrips through a service that breaks the trail: when and which coins
     labels              BIP-329 labels
     reveal              mark coins or addresses others know are yours
 
@@ -703,48 +703,48 @@ options:
   --reset               drop the changes over the base
   --set FIELD=VALUE     change one setting (repeat for more), e.g. a_min=10 or r1_max_p=1/1000
 
-$ tgc cut --help
+$ tgc roundtrip --help
 exit 0
 --- stdout
-uso: tgc cut [-h] {new,plan,send,return,list,drop,config} ...
+uso: tgc roundtrip [-h] {new,plan,send,return,list,drop,config} ...
 
 argumentos posicionales:
   {new,plan,send,return,list,drop,config}
-    new                 crea un corte
-    plan                qué monedas cortar
-    send                envía una moneda a un corte
+    new                 crea un roundtrip
+    plan                qué monedas enviar a un roundtrip
+    send                envía una moneda a un roundtrip
     return              marca una vuelta
-    list                los cortes y su estado
-    drop                olvida un corte que no ha enviado nada
-    config              ajustes de los cortes
+    list                los roundtrips y su estado
+    drop                olvida un roundtrip que no ha enviado nada
+    config              ajustes de los roundtrips
 
 opciones:
   -h, --help            muestra esta ayuda y sale
 
-$ tgc cut --help --lang en
+$ tgc roundtrip --help --lang en
 exit 0
 --- stdout
-usage: tgc cut [-h] {new,plan,send,return,list,drop,config} ...
+usage: tgc roundtrip [-h] {new,plan,send,return,list,drop,config} ...
 
 positional arguments:
   {new,plan,send,return,list,drop,config}
-    new                 create a cut
-    plan                which coins to cut
-    send                send one coin to a cut
+    new                 create a roundtrip
+    plan                which coins to send on a roundtrip
+    send                send one coin on a roundtrip
     return              mark a return
-    list                the cuts and their state
-    drop                forget an unsent cut
-    config              cut settings
+    list                the roundtrips and their state
+    drop                forget an unsent roundtrip
+    config              roundtrip settings
 
 options:
   -h, --help            show this help message and exit
 
-$ tgc cut new --help
+$ tgc roundtrip new --help
 exit 0
 --- stdout
-uso: tgc cut new [-h] [--json] [--lang {es,en}] [--password-stdin] --kind
-                 {fedimint,cashu,monero,zcash,other} --return ADDRESS
-                 dir id
+uso: tgc roundtrip new [-h] [--json] [--lang {es,en}] [--password-stdin] --kind
+                       {fedimint,cashu,monero,zcash,other} --return ADDRESS
+                       dir id
 
 argumentos posicionales:
   dir
@@ -758,12 +758,12 @@ opciones:
   --kind {fedimint,cashu,monero,zcash,other}
   --return ADDRESS      una dirección nueva de tu cartera para la vuelta
 
-$ tgc cut new --help --lang en
+$ tgc roundtrip new --help --lang en
 exit 0
 --- stdout
-usage: tgc cut new [-h] [--json] [--lang {es,en}] [--password-stdin] --kind
-                   {fedimint,cashu,monero,zcash,other} --return ADDRESS
-                   dir id
+usage: tgc roundtrip new [-h] [--json] [--lang {es,en}] [--password-stdin] --kind
+                         {fedimint,cashu,monero,zcash,other} --return ADDRESS
+                         dir id
 
 positional arguments:
   dir
@@ -777,13 +777,13 @@ options:
   --kind {fedimint,cashu,monero,zcash,other}
   --return ADDRESS      a new address of your wallet for the return
 
-$ tgc cut plan --help
+$ tgc roundtrip plan --help
 exit 0
 --- stdout
-uso: tgc cut plan [-h] [--json] [--lang {es,en}] [--password-stdin] --amount AMOUNT --feerate
-                  FEERATE [--kind {fedimint,cashu,monero,zcash,other}] [--profile PROFILE]
-                  [--exclude COIN]
-                  wallet
+uso: tgc roundtrip plan [-h] [--json] [--lang {es,en}] [--password-stdin] --amount AMOUNT
+                        --feerate FEERATE [--kind {fedimint,cashu,monero,zcash,other}]
+                        [--profile PROFILE] [--exclude COIN]
+                        wallet
 
 argumentos posicionales:
   wallet                directorio de datos o archivo de cartera
@@ -799,13 +799,13 @@ opciones:
   --profile PROFILE     un perfil de serie o con nombre (por defecto: el activo de la cartera)
   --exclude COIN        repetible
 
-$ tgc cut plan --help --lang en
+$ tgc roundtrip plan --help --lang en
 exit 0
 --- stdout
-usage: tgc cut plan [-h] [--json] [--lang {es,en}] [--password-stdin] --amount AMOUNT --feerate
-                    FEERATE [--kind {fedimint,cashu,monero,zcash,other}] [--profile PROFILE]
-                    [--exclude COIN]
-                    wallet
+usage: tgc roundtrip plan [-h] [--json] [--lang {es,en}] [--password-stdin] --amount AMOUNT
+                          --feerate FEERATE [--kind {fedimint,cashu,monero,zcash,other}]
+                          [--profile PROFILE] [--exclude COIN]
+                          wallet
 
 positional arguments:
   wallet                data directory or wallet file
@@ -821,12 +821,13 @@ options:
   --profile PROFILE     a built-in or named profile (default: the wallet's active one)
   --exclude COIN        repeatable
 
-$ tgc cut send --help
+$ tgc roundtrip send --help
 exit 0
 --- stdout
-uso: tgc cut send [-h] [--json] [--lang {es,en}] [--password-stdin] --coin COIN --to DESTINATION
-                  --feerate FEERATE [--profile PROFILE] [--psbt PSBT] [--binary] [--force]
-                  dir id
+uso: tgc roundtrip send [-h] [--json] [--lang {es,en}] [--password-stdin] --coin COIN --to
+                        DESTINATION --feerate FEERATE [--profile PROFILE] [--psbt PSBT] [--binary]
+                        [--force]
+                        dir id
 
 argumentos posicionales:
   dir
@@ -845,12 +846,13 @@ opciones:
   --binary           escribe una PSBT binaria
   --force            sobrescribe el archivo de la PSBT
 
-$ tgc cut send --help --lang en
+$ tgc roundtrip send --help --lang en
 exit 0
 --- stdout
-usage: tgc cut send [-h] [--json] [--lang {es,en}] [--password-stdin] --coin COIN --to DESTINATION
-                    --feerate FEERATE [--profile PROFILE] [--psbt PSBT] [--binary] [--force]
-                    dir id
+usage: tgc roundtrip send [-h] [--json] [--lang {es,en}] [--password-stdin] --coin COIN --to
+                          DESTINATION --feerate FEERATE [--profile PROFILE] [--psbt PSBT]
+                          [--binary] [--force]
+                          dir id
 
 positional arguments:
   dir
@@ -869,10 +871,10 @@ options:
   --binary           write a binary PSBT
   --force            overwrite the PSBT file
 
-$ tgc cut return --help
+$ tgc roundtrip return --help
 exit 0
 --- stdout
-uso: tgc cut return [-h] [--json] [--lang {es,en}] [--password-stdin] dir id ref
+uso: tgc roundtrip return [-h] [--json] [--lang {es,en}] [--password-stdin] dir id ref
 
 argumentos posicionales:
   dir
@@ -885,10 +887,10 @@ opciones:
   --lang {es,en}    idioma de la salida
   --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
 
-$ tgc cut return --help --lang en
+$ tgc roundtrip return --help --lang en
 exit 0
 --- stdout
-usage: tgc cut return [-h] [--json] [--lang {es,en}] [--password-stdin] dir id ref
+usage: tgc roundtrip return [-h] [--json] [--lang {es,en}] [--password-stdin] dir id ref
 
 positional arguments:
   dir
@@ -901,10 +903,10 @@ options:
   --lang {es,en}    language of the output
   --password-stdin  read the data directory's password from standard input
 
-$ tgc cut list --help
+$ tgc roundtrip list --help
 exit 0
 --- stdout
-uso: tgc cut list [-h] [--json] [--lang {es,en}] [--password-stdin] wallet
+uso: tgc roundtrip list [-h] [--json] [--lang {es,en}] [--password-stdin] wallet
 
 argumentos posicionales:
   wallet            directorio de datos o archivo de cartera
@@ -915,10 +917,10 @@ opciones:
   --lang {es,en}    idioma de la salida
   --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
 
-$ tgc cut list --help --lang en
+$ tgc roundtrip list --help --lang en
 exit 0
 --- stdout
-usage: tgc cut list [-h] [--json] [--lang {es,en}] [--password-stdin] wallet
+usage: tgc roundtrip list [-h] [--json] [--lang {es,en}] [--password-stdin] wallet
 
 positional arguments:
   wallet            data directory or wallet file
@@ -929,10 +931,10 @@ options:
   --lang {es,en}    language of the output
   --password-stdin  read the data directory's password from standard input
 
-$ tgc cut drop --help
+$ tgc roundtrip drop --help
 exit 0
 --- stdout
-uso: tgc cut drop [-h] [--json] [--lang {es,en}] [--password-stdin] dir id
+uso: tgc roundtrip drop [-h] [--json] [--lang {es,en}] [--password-stdin] dir id
 
 argumentos posicionales:
   dir
@@ -944,10 +946,10 @@ opciones:
   --lang {es,en}    idioma de la salida
   --password-stdin  lee la contraseña del directorio de datos de la entrada estándar
 
-$ tgc cut drop --help --lang en
+$ tgc roundtrip drop --help --lang en
 exit 0
 --- stdout
-usage: tgc cut drop [-h] [--json] [--lang {es,en}] [--password-stdin] dir id
+usage: tgc roundtrip drop [-h] [--json] [--lang {es,en}] [--password-stdin] dir id
 
 positional arguments:
   dir
@@ -959,13 +961,14 @@ options:
   --lang {es,en}    language of the output
   --password-stdin  read the data directory's password from standard input
 
-$ tgc cut config --help
+$ tgc roundtrip config --help
 exit 0
 --- stdout
-uso: tgc cut config [-h] [--json] [--lang {es,en}] [--password-stdin] [--min-wait MIN_WAIT]
-                    [--tolerance TOLERANCE] [--min-amount MIN_AMOUNT]
-                    [--offer {block,serious,profile}] [--planned PLANNED] [--fee KIND=PCT[+SATS]]
-                    dir
+uso: tgc roundtrip config [-h] [--json] [--lang {es,en}] [--password-stdin] [--min-wait MIN_WAIT]
+                          [--tolerance TOLERANCE] [--min-amount MIN_AMOUNT]
+                          [--offer {block,serious,profile}] [--planned PLANNED]
+                          [--fee KIND=PCT[+SATS]]
+                          dir
 
 argumentos posicionales:
   dir
@@ -985,14 +988,14 @@ opciones:
   --fee KIND=PCT[+SATS]
                         por ejemplo monero=2.5 o fedimint=0.3+500, o KIND=default
 
-$ tgc cut config --help --lang en
+$ tgc roundtrip config --help --lang en
 exit 0
 --- stdout
-usage: tgc cut config [-h] [--json] [--lang {es,en}] [--password-stdin] [--min-wait MIN_WAIT]
-                      [--tolerance TOLERANCE] [--min-amount MIN_AMOUNT]
-                      [--offer {block,serious,profile}] [--planned PLANNED]
-                      [--fee KIND=PCT[+SATS]]
-                      dir
+usage: tgc roundtrip config [-h] [--json] [--lang {es,en}] [--password-stdin]
+                            [--min-wait MIN_WAIT] [--tolerance TOLERANCE]
+                            [--min-amount MIN_AMOUNT] [--offer {block,serious,profile}]
+                            [--planned PLANNED] [--fee KIND=PCT[+SATS]]
+                            dir
 
 positional arguments:
   dir

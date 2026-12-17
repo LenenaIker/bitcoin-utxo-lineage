@@ -21,7 +21,7 @@
 #   Each leaves sisters and a toxic change: the Pockets tab warns about
 #   them, and Exclusions lists what to leave out of the next round.
 # - A large Kraken withdrawal split into six sisters of 200 000 (cj7). Two
-#   were cut through fedimint (c1, strong) and came back as r1:0.
+#   went on a roundtrip through fedimint (c1, strong) and came back as r1:0.
 # - A payjoin from Luis on top of a cash coin (pj1:0).
 # - A pool payout (m1:0) whose address the pool publishes: revealed as
 #   "public-pool". Joining it with anything tells the reader of that list

@@ -56,8 +56,9 @@ word, so they travel with an export and survive a restore.
   went into is still tied to the revelation, but only with the probability
   the round gives: the coinjoin protects what comes out of it, not the coin
   that went in.
-- **Not through a strong trail cut.** A strong [cut](../reference/trail-cuts.md)
-  breaks exactly the link a revelation is about. A weak one keeps it.
+- **Not through a strong roundtrip.** A strong
+  [roundtrip](lineage.md#an-origin-is-never-erased) breaks exactly the link a
+  revelation is about. A weak one keeps it.
 
 ## The leak observer
 

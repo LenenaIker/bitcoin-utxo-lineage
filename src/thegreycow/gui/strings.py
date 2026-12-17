@@ -102,62 +102,67 @@ STRINGS: dict[str, dict[str, str]] = {
     "f_address": {"es": "Dirección (opcional)", "en": "Address (optional)"},
     "tab_pockets": {"es": "Bolsillos", "en": "Pockets"},
     "tab_exclusions": {"es": "Exclusiones", "en": "Exclusions"},
-    "tab_cuts": {"es": "Cortes", "en": "Cuts"},
+    "tab_cuts": {"es": "Roundtrips", "en": "Roundtrips"},
     "cuts_about": {
-        "es": "Cortes de rastro: sacar monedas a un servicio que no deja enlazar "
-        "la entrada con la salida (ecash, Monero, Zcash) y traerlas de vuelta. "
-        "Rompen el parentesco que remezclar no rompe, pero cobran un porcentaje: "
-        "úsalos cuando un pago no sale sin juntar grupos o hermanas. Se envían "
-        "con «tgc cut send», una moneda cada vez.",
-        "en": "Trail cuts: sending coins to a service that does not let anyone "
+        "es": "Un roundtrip saca monedas a un servicio que no deja enlazar la "
+        "entrada con la salida (ecash, Monero, Zcash) y las trae de vuelta. "
+        "Rompe el parentesco que remezclar no rompe, pero cobra un porcentaje: "
+        "úsalo cuando un pago no sale sin juntar grupos o hermanas. Las monedas "
+        "se envían con «tgc roundtrip send», una cada vez.",
+        "en": "A roundtrip sends coins to a service that does not let anyone "
         "link what goes in with what comes out (ecash, Monero, Zcash) and "
-        "bringing them back. They break the kinship remixing does not, but "
-        "charge a percentage: use them when a payment cannot go out without "
-        'merging groups or sisters. Coins are sent with "tgc cut send", one '
-        "at a time.",
+        "brings them back. It breaks the kinship remixing does not, but "
+        "charges a percentage: use it when a payment cannot go out without "
+        'merging groups or sisters. Coins are sent with "tgc roundtrip send", '
+        "one at a time.",
     },
-    "cuts_plan": {"es": "Planificar un corte", "en": "Plan a cut"},
-    "cuts_reco_title": {"es": "Recomendado cortar", "en": "Advised cuts"},
+    "cuts_plan": {"es": "Planificar un roundtrip", "en": "Plan a roundtrip"},
+    "cuts_reco_title": {"es": "Recomendados", "en": "Advised"},
     "cuts_track_title": {"es": "En curso y vueltos", "en": "Open and returned"},
     "cuts_try_title": {"es": "Probar otro importe", "en": "Try another amount"},
     "cuts_reco_unset": {
-        "es": "No hay un pago grande previsto. Ponlo con «tgc cut config "
-        "--planned SATS» y aquí saldrá qué cortar si deja de caber.",
-        "en": 'No planned large payment. Set it with "tgc cut config '
-        '--planned SATS" and what to cut will show here when it no longer fits.',
+        "es": "No hay un pago grande previsto. Ponlo con «tgc roundtrip "
+        "config --planned SATS» y aquí saldrá qué enviar si deja de caber.",
+        "en": 'No planned large payment. Set it with "tgc roundtrip '
+        'config --planned SATS" and what to send will show here when it no '
+        "longer fits.",
     },
     "cuts_reco_fits": {
-        "es": "El pago grande previsto ({planned} sats) cabe sin cortar: hasta "
-        "{best} sats se pueden pagar {what}. No hace falta cortar nada.",
-        "en": "The planned large payment ({planned} sats) fits without a cut: "
-        "up to {best} sats can be paid {what}. Nothing needs cutting.",
+        "es": "El pago grande previsto ({planned} sats) cabe sin roundtrip: hasta "
+        "{best} sats se pueden pagar {what}. No hace falta enviar nada.",
+        "en": "The planned large payment ({planned} sats) fits without a roundtrip: "
+        "up to {best} sats can be paid {what}. Nothing needs sending.",
     },
     "cuts_reco_needed": {
         "es": "El pago grande previsto ({planned} sats) no cabe {what}: como "
-        "mucho {best} sats. Corta con tiempo, que es lo que hace fuerte un "
-        "corte (a {feerate} sat/vB, el de largo plazo).",
+        "mucho {best} sats (a {feerate} sat/vB, el de largo plazo).",
         "en": "The planned large payment ({planned} sats) does not fit {what}: "
-        "{best} sats at most. Cut ahead of time, which is what makes a cut "
-        "strong (at {feerate} sat/vB, the long-term rate).",
+        "{best} sats at most (at {feerate} sat/vB, the long-term rate).",
+    },
+    "cuts_reco_cost": {
+        "es": "Con un roundtrip sí cabe, por unos {cost} sats. Hazlo con "
+        "tiempo, que es lo que lo hace fuerte.",
+        "en": "With a roundtrip it fits, for about {cost} sats. Do it "
+        "ahead of time, which is what makes it strong.",
     },
     "selector_cut_title": {
-        "es": "Corte {n}: grupo {group} ({verdict})",
-        "en": "Cut {n}: {group} group ({verdict})",
+        "es": "Roundtrip {n}: grupo {group} ({verdict})",
+        "en": "Roundtrip {n}: {group} group ({verdict})",
     },
     "selector_cut_offer": {
-        "es": "Con un corte de rastro sí se podría: las opciones de corte van "
-        "al final. Haz clic en una para seleccionar sus monedas; en la pestaña "
-        "Cortes puedes probar otros servicios.",
-        "en": "A trail cut would free it: the cut options come last. Click one "
-        "to select its coins; the Cortes tab tries other services.",
+        "es": "Con un roundtrip sí se podría: las opciones de roundtrip van al "
+        "final. Haz clic en una para seleccionar sus monedas; en la pestaña "
+        "Roundtrips puedes probar otros servicios.",
+        "en": "A roundtrip would free it: the roundtrip options come last. Click "
+        "one to select its coins; the Roundtrips tab tries other services.",
     },
     "cuts_option_title": {
         "es": "Opción {n}: grupo {group} ({verdict})",
         "en": "Option {n}: {group} group ({verdict})",
     },
     "cuts_plan_hint": {
-        "es": "Haz clic para seleccionar en la lista las monedas que cortar.",
-        "en": "Click to select in the list the coins to cut.",
+        "es": "Haz clic para seleccionar en la lista las monedas que enviar.",
+        "en": "Click to select in the list the coins to send.",
     },
     "cuts_card_hint": {
         "es": "Haz clic para seleccionar en la lista lo que falta por enviar "

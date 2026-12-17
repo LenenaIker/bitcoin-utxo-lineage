@@ -42,31 +42,31 @@ exit 0
   }
 }
 
-$ tgc cut list tests/scenarios/E33.yaml --lang es
+$ tgc roundtrip list tests/scenarios/E33.yaml --lang es
 exit 0
 --- stdout
-Corte c1 (monero): vuelto.
+Roundtrip c1 (monero): vuelto.
   salió m1: 99.800 sats en o1 (bloque 200)
   volvió r1: 60.000 sats en b1 (bloque 210)
-  El corte c1 volvió 10 bloques después de la última salida, menos de los 1.008 que piden los ajustes: un observador puede casar la ida con la vuelta. La vuelta conserva la ascendencia de lo enviado.
-Corte c2 (zcash): vuelto.
+  El roundtrip c1 volvió 10 bloques después de la última salida, menos de los 1.008 que piden los ajustes: un observador puede casar la ida con la vuelta. La vuelta conserva la ascendencia de lo enviado.
+Roundtrip c2 (zcash): vuelto.
   salió m3: 99.800 sats en o2 (bloque 300)
   volvió r2: 98.000 sats en b2 (bloque 3000)
-  En el corte c2, la vuelta b2 se parece demasiado a lo que salió con m3 (menos de un 5,0 % de diferencia): un observador puede casarlas. La vuelta conserva la ascendencia de lo enviado.
+  En el roundtrip c2, la vuelta b2 se parece demasiado a lo que salió con m3 (menos de un 5,0 % de diferencia): un observador puede casarlas. La vuelta conserva la ascendencia de lo enviado.
 
-$ tgc cut list tests/scenarios/E33.yaml --lang en
+$ tgc roundtrip list tests/scenarios/E33.yaml --lang en
 exit 0
 --- stdout
-Cut c1 (monero): returned.
+Roundtrip c1 (monero): returned.
   sent m1: 99,800 sats in o1 (block 200)
   came back r1: 60,000 sats in b1 (block 210)
-  Cut c1 came back 10 blocks after its last outgoing transaction, fewer than the 1,008 the settings ask for: an observer can match the way out with the way back. The return keeps the ancestry of what was sent.
-Cut c2 (zcash): returned.
+  Roundtrip c1 came back 10 blocks after its last outgoing transaction, fewer than the 1,008 the settings ask for: an observer can match the way out with the way back. The return keeps the ancestry of what was sent.
+Roundtrip c2 (zcash): returned.
   sent m3: 99,800 sats in o2 (block 300)
   came back r2: 98,000 sats in b2 (block 3000)
-  In cut c2, return b2 is too close to what went out with m3 (less than 5.0 % apart): an observer can match them. The return keeps the ancestry of what was sent.
+  In roundtrip c2, return b2 is too close to what went out with m3 (less than 5.0 % apart): an observer can match them. The return keeps the ancestry of what was sent.
 
-$ tgc cut list tests/scenarios/E33.yaml --lang es --json
+$ tgc roundtrip list tests/scenarios/E33.yaml --lang es --json
 exit 0
 --- stdout
 [
@@ -138,7 +138,7 @@ exit 0
 Bolsillo 1 (identificado): 358.000 sats en 4 monedas. Gastarlo entero: Aviso fuerte, 7,72 bits.
   Monedas: m2, m4, r1, r2.
   En una transacción, sin bloqueo: 357.372 sats con 4 monedas (m2, m4, r1, r2).
-  - m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.
+  - m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.
   - Reduce tus posibles orígenes de 18 a 2.
 
 $ tgc pockets tests/scenarios/E33.yaml --profile economy --lang en
@@ -147,7 +147,7 @@ exit 0
 Pocket 1 (identified): 358,000 sats in 4 coins. Spending it whole: Strong warning, 7.72 bits.
   Coins: m2, m4, r1, r2.
   In one transaction, without a block: 357,372 sats with 4 coins (m2, m4, r1, r2).
-  - m2, m4, r1 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 and r2 came back from weak cuts and count as m1 and m3, which came out of that round.
+  - m2, m4, r1 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 and r2 came back from weak roundtrips and count as m1 and m3, which came out of that round.
   - It reduces your possible origins from 18 to 2.
 
 $ tgc pockets tests/scenarios/E33.yaml --profile economy --lang es --json
@@ -190,7 +190,7 @@ exit 0
         "bits": 3.0,
         "unconfirmed": [],
         "explanations": [
-          "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.",
+          "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.",
           "Reduce tus posibles orígenes de 18 a 2."
         ]
       }
@@ -204,7 +204,7 @@ exit 0
 --- stdout
 Saldo total: 358.000 sats. Gastable en varias transacciones: 358.000 sats.
 Máximo sin bloqueo: 357.372 sats con m2, m4, r1, r2 (comisión 628). Veredicto: Aviso fuerte.
-  - m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.
+  - m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.
   - Reduce tus posibles orígenes de 18 a 2.
 Máximo sin aviso grave: 99.780 sats con m2 (comisión 220). Veredicto: Permitir.
 
@@ -213,7 +213,7 @@ exit 0
 --- stdout
 Total balance: 358,000 sats. Spendable in several transactions: 358,000 sats.
 Most without a block: 357,372 sats with m2, m4, r1, r2 (fee 628). Verdict: Strong warning.
-  - m2, m4, r1 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 and r2 came back from weak cuts and count as m1 and m3, which came out of that round.
+  - m2, m4, r1 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 and r2 came back from weak roundtrips and count as m1 and m3, which came out of that round.
   - It reduces your possible origins from 18 to 2.
 Most without a serious warning: 99,780 sats with m2 (fee 220). Verdict: Permit.
 
@@ -239,7 +239,7 @@ exit 0
     "bits": 3.0,
     "unconfirmed": [],
     "explanations": [
-      "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.",
+      "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.",
       "Reduce tus posibles orígenes de 18 a 2."
     ]
   },
@@ -457,14 +457,14 @@ exit 1
 --- stdout
 Saldo total: 358.000 sats. Gastable en varias transacciones: 0 sats.
 No se puede enviar nada sin bloqueo con el perfil Por defecto.
-Con un corte de rastro (fedimint) se podría pagar hasta 354.956 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 354.956 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max tests/scenarios/E33.yaml --feerate 2 --profile standard --lang en
 exit 1
 --- stdout
 Total balance: 358,000 sats. Spendable in several transactions: 0 sats.
 Nothing can be sent without a block under the Default profile.
-With a trail cut (fedimint) up to 354,956 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 354,956 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max tests/scenarios/E33.yaml --feerate 2 --profile standard --lang es --json
 exit 1
@@ -598,14 +598,14 @@ exit 1
 --- stdout
 Saldo total: 358.000 sats. Gastable en varias transacciones: 0 sats.
 No se puede enviar nada sin bloqueo con el perfil Máxima privacidad.
-Con un corte de rastro (fedimint) se podría pagar hasta 354.956 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 354.956 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max tests/scenarios/E33.yaml --feerate 2 --profile strict --lang en
 exit 1
 --- stdout
 Total balance: 358,000 sats. Spendable in several transactions: 0 sats.
 Nothing can be sent without a block under the Maximum privacy profile.
-With a trail cut (fedimint) up to 354,956 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 354,956 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max tests/scenarios/E33.yaml --feerate 2 --profile strict --lang es --json
 exit 1
@@ -710,27 +710,29 @@ exit 0
   "rpc": []
 }
 
-$ tgc cut plan tests/scenarios/E33.yaml --amount 35800 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E33.yaml --amount 35800 --feerate 2 --lang es
 exit 0
 --- stdout
-Para pagar 35.800 sats sin juntar grupos ni hermanas, corta 1 moneda con fedimint:
+Motivo: quieres pagar 35.800 sats y, sin un roundtrip, caben como mucho 0 sin bloqueo. Con él sí caben, por unos 743 sats (0,7 %).
+Para pagar 35.800 sats sin juntar grupos ni hermanas, envía 1 moneda a un roundtrip con fedimint:
   m2: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
-Se envían 100.000 sats, el corte cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 100.000 sats, el roundtrip cuesta unos 743 (0,7 %) y vuelven unos 99.257. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   cj1: 4 monedas, 358.000 sats (100,0 % de lo que tienes)
 
-$ tgc cut plan tests/scenarios/E33.yaml --amount 35800 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E33.yaml --amount 35800 --feerate 2 --lang en
 exit 0
 --- stdout
-To pay 35,800 sats without merging groups or sisters, cut 1 coin with fedimint:
+Why: you want to pay 35,800 sats and, without a roundtrip, at most 0 can be paid without a block. With one it fits, for about 743 sats (0.7 %).
+To pay 35,800 sats without merging groups or sisters, send 1 coin on a roundtrip with fedimint:
   m2: 100,000 sats; mining 244, service 499; about 99,257 come back
-100,000 sats go out, the cut costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+100,000 sats go out, the roundtrip costs about 743 (0.7 %) and about 99,257 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   cj1: 4 coins, 358,000 sats (100.0 % of what you have)
 
-$ tgc cut plan tests/scenarios/E33.yaml --amount 35800 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E33.yaml --amount 35800 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -772,31 +774,33 @@ exit 0
   ]
 }
 
-$ tgc cut plan tests/scenarios/E33.yaml --amount 179000 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E33.yaml --amount 179000 --feerate 2 --lang es
 exit 0
 --- stdout
-Para pagar 179.000 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+Motivo: quieres pagar 179.000 sats y, sin un roundtrip, caben como mucho 0 sin bloqueo. Con él sí caben, por unos 1.486 sats (0,7 %).
+Para pagar 179.000 sats sin juntar grupos ni hermanas, envía 2 monedas a un roundtrip con fedimint:
   m2: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
   m4: 100.000 sats; minería 244, servicio 499; vuelven unos 99.257
-Se envían 200.000 sats, el corte cuesta unos 1.486 (0,7 %) y vuelven unos 198.514. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Aviso del plan: m2 y m4: son hermanas o tienen un antepasado común. El servicio del corte las ve juntas aunque la cadena no; mejor en cortes distintos o separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 200.000 sats, el roundtrip cuesta unos 1.486 (0,7 %) y vuelven unos 198.514. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Aviso del plan: m2 y m4: son hermanas o tienen un antepasado común. El servicio del roundtrip las ve juntas aunque la cadena no; mejor en roundtrips distintos o separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   cj1: 4 monedas, 358.000 sats (100,0 % de lo que tienes)
 
-$ tgc cut plan tests/scenarios/E33.yaml --amount 179000 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E33.yaml --amount 179000 --feerate 2 --lang en
 exit 0
 --- stdout
-To pay 179,000 sats without merging groups or sisters, cut 2 coins with fedimint:
+Why: you want to pay 179,000 sats and, without a roundtrip, at most 0 can be paid without a block. With one it fits, for about 1,486 sats (0.7 %).
+To pay 179,000 sats without merging groups or sisters, send 2 coins on a roundtrip with fedimint:
   m2: 100,000 sats; mining 244, service 499; about 99,257 come back
   m4: 100,000 sats; mining 244, service 499; about 99,257 come back
-200,000 sats go out, the cut costs about 1,486 (0.7 %) and about 198,514 come back. Each coin alone, whole and without change, and apart in time.
-Warning of the plan: m2 and m4: they are sisters or have a common ancestor. The cut's service sees them together even if the chain does not; better in different cuts or apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+200,000 sats go out, the roundtrip costs about 1,486 (0.7 %) and about 198,514 come back. Each coin alone, whole and without change, and apart in time.
+Warning of the plan: m2 and m4: they are sisters or have a common ancestor. The roundtrip's service sees them together even if the chain does not; better in different roundtrips or apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   cj1: 4 coins, 358,000 sats (100.0 % of what you have)
 
-$ tgc cut plan tests/scenarios/E33.yaml --amount 179000 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E33.yaml --amount 179000 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -1023,7 +1027,7 @@ exit 0
 --- stdout
 Veredicto: Aviso fuerte
 Coste: 1,29 bits (643 sats). Cadena 1,29, destinatario 1,29.
-- m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un corte débil y cuenta como m1, que salió de esa ronda.
+- m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un roundtrip débil y cuenta como m1, que salió de esa ronda.
 - Reduce tus posibles orígenes de 18 a 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m2,r1 --profile economy --lang en
@@ -1031,7 +1035,7 @@ exit 0
 --- stdout
 Verdict: Strong warning
 Cost: 1.29 bits (643 sats). Chain 1.29, recipient 1.29.
-- m2 and r1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 came back from a weak cut and counts as m1, which came out of that round.
+- m2 and r1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 came back from a weak roundtrip and counts as m1, which came out of that round.
 - It reduces your possible origins from 18 to 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m2,r1 --profile economy --lang es --json
@@ -1054,7 +1058,7 @@ exit 0
   },
   "sats": 642.9544360431902,
   "explanations": [
-    "m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un corte débil y cuenta como m1, que salió de esa ronda.",
+    "m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un roundtrip débil y cuenta como m1, que salió de esa ronda.",
     "Reduce tus posibles orígenes de 18 a 7."
   ],
   "findings": [
@@ -1087,7 +1091,7 @@ Veredicto: Bloqueo
 Coste: 1,29 bits (2.572 sats). Cadena 1,29, destinatario 1,29.
 - m2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
 - r1 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
-- m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un corte débil y cuenta como m1, que salió de esa ronda.
+- m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un roundtrip débil y cuenta como m1, que salió de esa ronda.
 - Reduce tus posibles orígenes de 18 a 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m2,r1 --profile standard --lang en
@@ -1097,7 +1101,7 @@ Verdict: Block
 Cost: 1.29 bits (2,572 sats). Chain 1.29, recipient 1.29.
 - m2 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
 - r1 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
-- m2 and r1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 came back from a weak cut and counts as m1, which came out of that round.
+- m2 and r1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 came back from a weak roundtrip and counts as m1, which came out of that round.
 - It reduces your possible origins from 18 to 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m2,r1 --profile standard --lang es --json
@@ -1123,7 +1127,7 @@ exit 1
   "explanations": [
     "m2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
     "r1 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
-    "m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un corte débil y cuenta como m1, que salió de esa ronda.",
+    "m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un roundtrip débil y cuenta como m1, que salió de esa ronda.",
     "Reduce tus posibles orígenes de 18 a 7."
   ],
   "findings": [
@@ -1180,7 +1184,7 @@ Veredicto: Bloqueo
 Coste: 1,24 bits (24.820 sats). Cadena 1,24, destinatario 1,24.
 - m2 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 - r1 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
-- m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un corte débil y cuenta como m1, que salió de esa ronda.
+- m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un roundtrip débil y cuenta como m1, que salió de esa ronda.
 - Reduce tus posibles orígenes de 13 a 6.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m2,r1 --profile strict --lang en
@@ -1190,7 +1194,7 @@ Verdict: Block
 Cost: 1.24 bits (24,820 sats). Chain 1.24, recipient 1.24.
 - m2 has not matured yet: it has 13.0 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 - r1 has not matured yet: it has 13.0 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
-- m2 and r1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 came back from a weak cut and counts as m1, which came out of that round.
+- m2 and r1 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r1 came back from a weak roundtrip and counts as m1, which came out of that round.
 - It reduces your possible origins from 13 to 6.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m2,r1 --profile strict --lang es --json
@@ -1216,7 +1220,7 @@ exit 1
   "explanations": [
     "m2 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.",
     "r1 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.",
-    "m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un corte débil y cuenta como m1, que salió de esa ronda.",
+    "m2 y r1 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 volvió de un roundtrip débil y cuenta como m1, que salió de esa ronda.",
     "Reduce tus posibles orígenes de 13 a 6."
   ],
   "findings": [
@@ -1271,7 +1275,7 @@ exit 0
 --- stdout
 Veredicto: Aviso fuerte
 Coste: 1,29 bits (643 sats). Cadena 1,29, destinatario 1,29.
-- m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.
+- m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.
 - Reduce tus posibles orígenes de 18 a 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m4,r2 --profile economy --lang en
@@ -1279,7 +1283,7 @@ exit 0
 --- stdout
 Verdict: Strong warning
 Cost: 1.29 bits (643 sats). Chain 1.29, recipient 1.29.
-- m4 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2 came back from a weak cut and counts as m3, which came out of that round.
+- m4 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2 came back from a weak roundtrip and counts as m3, which came out of that round.
 - It reduces your possible origins from 18 to 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m4,r2 --profile economy --lang es --json
@@ -1302,7 +1306,7 @@ exit 0
   },
   "sats": 642.9544360431902,
   "explanations": [
-    "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.",
+    "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.",
     "Reduce tus posibles orígenes de 18 a 7."
   ],
   "findings": [
@@ -1335,7 +1339,7 @@ Veredicto: Bloqueo
 Coste: 1,29 bits (2.572 sats). Cadena 1,29, destinatario 1,29.
 - m4 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
 - r2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.
-- m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.
+- m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.
 - Reduce tus posibles orígenes de 18 a 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m4,r2 --profile standard --lang en
@@ -1345,7 +1349,7 @@ Verdict: Block
 Cost: 1.29 bits (2,572 sats). Chain 1.29, recipient 1.29.
 - m4 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
 - r2 has not matured yet: it has 17.8 possible origins (minimum 20). It needs 1 more round.
-- m4 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2 came back from a weak cut and counts as m3, which came out of that round.
+- m4 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2 came back from a weak roundtrip and counts as m3, which came out of that round.
 - It reduces your possible origins from 18 to 7.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m4,r2 --profile standard --lang es --json
@@ -1371,7 +1375,7 @@ exit 1
   "explanations": [
     "m4 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
     "r2 aún no ha madurado: tiene 17,8 posibles orígenes (mínimo 20). Le falta 1 ronda.",
-    "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.",
+    "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.",
     "Reduce tus posibles orígenes de 18 a 7."
   ],
   "findings": [
@@ -1428,7 +1432,7 @@ Veredicto: Bloqueo
 Coste: 1,24 bits (24.820 sats). Cadena 1,24, destinatario 1,24.
 - m4 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
 - r2 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.
-- m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.
+- m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.
 - Reduce tus posibles orígenes de 13 a 6.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m4,r2 --profile strict --lang en
@@ -1438,7 +1442,7 @@ Verdict: Block
 Cost: 1.24 bits (24,820 sats). Chain 1.24, recipient 1.24.
 - m4 has not matured yet: it has 13.0 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
 - r2 has not matured yet: it has 13.0 possible origins (minimum 50) and 1 round (minimum 2). It needs 1 more round.
-- m4 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2 came back from a weak cut and counts as m3, which came out of that round.
+- m4 and r2 came out of the same round: the observer knows they belong to the same person. Remixing them separately does not fix it; spend them in separate payments. r2 came back from a weak roundtrip and counts as m3, which came out of that round.
 - It reduces your possible origins from 13 to 6.
 
 $ tgc eval tests/scenarios/E33.yaml --coins m4,r2 --profile strict --lang es --json
@@ -1464,7 +1468,7 @@ exit 1
   "explanations": [
     "m4 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.",
     "r2 aún no ha madurado: tiene 13,0 posibles orígenes (mínimo 50) y 1 ronda (mínimo 2). Le falta 1 ronda.",
-    "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.",
+    "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.",
     "Reduce tus posibles orígenes de 13 a 6."
   ],
   "findings": [

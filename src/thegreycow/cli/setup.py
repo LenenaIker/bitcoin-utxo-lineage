@@ -369,7 +369,7 @@ def _cmd_sync(args: argparse.Namespace, out: TextIO) -> int:
 
 
 def _sync_cut_lines(wf: WalletFile, directory: Path, lang: str) -> list[str]:
-    """After a sync: what each cut that came back means, the reminder of the
+    """After a sync: what each roundtrip that came back means, the reminder of the
     open ones, and the planned payment if it no longer fits."""
     wallet = wf.wallet
     lines = []
@@ -391,13 +391,26 @@ def _sync_cut_lines(wf: WalletFile, directory: Path, lang: str) -> list[str]:
                 else "cli_planned_without_block",
                 lang,
             )
-            key = (
-                "cli_sync_planned"
-                if plan_cut(wallet, profile, planned, feerate) is not None
-                else "cli_sync_planned_no_cut"
-            )
+            plan = plan_cut(wallet, profile, planned, feerate)
             amount = fmt_number(planned, lang)
-            lines.append(message(key, lang, planned=amount, what=what, dir=directory))
+            if plan is None:
+                text = message(
+                    "cli_sync_planned_no_cut", lang, planned=amount, what=what
+                )
+            else:
+                text = message(
+                    "cli_sync_planned",
+                    lang,
+                    planned=amount,
+                    what=what,
+                    best=fmt_number(best, lang),
+                    cost=fmt_number(plan.cost, lang),
+                    dir=directory,
+                    # As the command reads them, without separators.
+                    sats=planned,
+                    feerate=f"{feerate:g}",
+                )
+            lines.append(text)
     return lines
 
 

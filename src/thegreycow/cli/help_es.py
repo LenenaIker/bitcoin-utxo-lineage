@@ -47,7 +47,9 @@ HELP_ES: dict[str, str] = {
     "evaluate spending coins": "evalúa gastar unas monedas",
     "show a coin's genome": "muestra el genoma de una moneda",
     "show or change the active profile": "muestra o cambia el perfil activo",
-    "trail cuts: when and what to cut": "cortes de rastro: cuándo y qué cortar",
+    "roundtrips through a service that breaks the trail: when and which coins": (
+        "roundtrips por un servicio que rompe el rastro: cuándo y qué monedas"
+    ),
     "BIP-329 labels": "etiquetas BIP-329",
     "mark coins or addresses others know are yours": (
         "marca monedas o direcciones que otros saben que son tuyas"
@@ -161,13 +163,13 @@ HELP_ES: dict[str, str] = {
     "change one setting (repeat for more), e.g. a_min=10 or r1_max_p=1/1000": (
         "cambia un ajuste (repetir para más), por ejemplo a_min=10 o r1_max_p=1/1000"
     ),
-    "create a cut": "crea un corte",
-    "which coins to cut": "qué monedas cortar",
-    "send one coin to a cut": "envía una moneda a un corte",
+    "create a roundtrip": "crea un roundtrip",
+    "which coins to send on a roundtrip": "qué monedas enviar a un roundtrip",
+    "send one coin on a roundtrip": "envía una moneda a un roundtrip",
     "mark a return": "marca una vuelta",
-    "the cuts and their state": "los cortes y su estado",
-    "forget an unsent cut": "olvida un corte que no ha enviado nada",
-    "cut settings": "ajustes de los cortes",
+    "the roundtrips and their state": "los roundtrips y su estado",
+    "forget an unsent roundtrip": "olvida un roundtrip que no ha enviado nada",
+    "roundtrip settings": "ajustes de los roundtrips",
     "short id: lowercase, digits, dashes": ("id corto: minúsculas, cifras y guiones"),
     "a new address of your wallet for the return": (
         "una dirección nueva de tu cartera para la vuelta"

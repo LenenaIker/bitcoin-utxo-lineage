@@ -41,14 +41,14 @@ HELP = [
     ["eval"],
     ["genome"],
     ["profile"],
-    ["cut"],
-    ["cut", "new"],
-    ["cut", "plan"],
-    ["cut", "send"],
-    ["cut", "return"],
-    ["cut", "list"],
-    ["cut", "drop"],
-    ["cut", "config"],
+    ["roundtrip"],
+    ["roundtrip", "new"],
+    ["roundtrip", "plan"],
+    ["roundtrip", "send"],
+    ["roundtrip", "return"],
+    ["roundtrip", "list"],
+    ["roundtrip", "drop"],
+    ["roundtrip", "config"],
     ["labels"],
     ["labels", "import"],
     ["labels", "export"],
@@ -89,7 +89,7 @@ def _commands(path: Path) -> list[list[str]]:
     w = str(path)
     unspent = wf.wallet.unspent()
     profiles = sorted(wf.profiles)
-    cmds: list[list[str]] = [["profile", w], ["cut", "list", w]]
+    cmds: list[list[str]] = [["profile", w], ["roundtrip", "list", w]]
     for p in profiles:
         cmds.append(["pockets", w, "--profile", p])
         cmds.append(["max", w, "--feerate", "2", "--profile", p])
@@ -97,7 +97,7 @@ def _commands(path: Path) -> list[list[str]]:
     cmds.append(["exclusions", w, "--rpc", "--wasabi-wallet", "w"])
     total = sum(wf.wallet.outputs()[c][1].amount for c in unspent)
     for amount in sorted({max(total // 10, 1), max(total // 2, 1)}):
-        cmds.append(["cut", "plan", w, "--amount", str(amount), "--feerate", "2"])
+        cmds.append(["roundtrip", "plan", w, "--amount", str(amount), "--feerate", "2"])
     coins = list(unspent)
     if scenario is not None:
         for case in scenario.cases:

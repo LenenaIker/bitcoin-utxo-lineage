@@ -1,5 +1,5 @@
 scenario: E31
-title: Corte que libera un pago
+title: Roundtrip que libera un pago
 # Four sisters of cj1 go out one by one to the same cut and come back as one
 # coin, a week and a half later and with an amount unlike any of them: a
 # strong cut. The two sisters of cj2 stay, to compare.

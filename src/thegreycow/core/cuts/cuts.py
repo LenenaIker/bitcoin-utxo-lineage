@@ -1,5 +1,6 @@
 """Trail cuts: coins sent out to a service that unlinks them, and what came
-back.
+back. The user reads "roundtrip" (``tgc roundtrip``); the code, the labels and
+the wallet files say "cut".
 
 A cut is declared with ``tgc:cut:ID`` tags (``bip329``) or in a wallet file.
 This module only reads the wallet: the state of each cut, what it paid out

@@ -166,12 +166,12 @@ BASE_MESSAGES: dict[str, dict[str, str]] = {
         ),
     },
     "R4_via": {
-        "es": " {coin} volvió de un corte débil y cuenta como {sent}, que salió de esa ronda.",
-        "en": " {coin} came back from a weak cut and counts as {sent}, which came out of that round.",
+        "es": " {coin} volvió de un roundtrip débil y cuenta como {sent}, que salió de esa ronda.",
+        "en": " {coin} came back from a weak roundtrip and counts as {sent}, which came out of that round.",
     },
     "R4_via_many": {
-        "es": " {coin} volvieron de cortes débiles y cuentan como {sent}, que salieron de esa ronda.",
-        "en": " {coin} came back from weak cuts and count as {sent}, which came out of that round.",
+        "es": " {coin} volvieron de roundtrips débiles y cuentan como {sent}, que salieron de esa ronda.",
+        "en": " {coin} came back from weak roundtrips and count as {sent}, which came out of that round.",
     },
     "R5": {
         "es": "Une por primera vez tus monedas de {pairs}.",
@@ -1112,8 +1112,8 @@ REV_MESSAGES: dict[str, dict[str, str]] = {
         "en": "Possible origins: chain {chain}, recipient {recipient}, leak {leak}",
     },
     "cli_revealed": {
-        "es": "Revelada ({names}): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un corte de rastro solo protege lo que salga de él.",
-        "en": "Revealed ({names}): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a trail cut only protects what comes out of it.",
+        "es": "Revelada ({names}): quien tenga esos datos sabe que es tuya. No se puede deshacer; un coinjoin o un roundtrip solo protege lo que salga de él.",
+        "en": "Revealed ({names}): whoever holds that data knows it is yours. It cannot be undone; a coinjoin or a roundtrip only protects what comes out of it.",
     },
     "explain_leak": {
         "es": "Quien tenga los datos de la revelación {names} sabe que parte de estas monedas es tuya: al juntarlas, también sabrá que el resto es tuyo.",

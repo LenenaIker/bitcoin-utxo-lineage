@@ -42,17 +42,17 @@ exit 0
   }
 }
 
-$ tgc cut list tests/scenarios/E18.yaml --lang es
+$ tgc roundtrip list tests/scenarios/E18.yaml --lang es
 exit 0
 --- stdout
-No hay cortes.
+No hay roundtrips.
 
-$ tgc cut list tests/scenarios/E18.yaml --lang en
+$ tgc roundtrip list tests/scenarios/E18.yaml --lang en
 exit 0
 --- stdout
-There are no cuts.
+There are no roundtrips.
 
-$ tgc cut list tests/scenarios/E18.yaml --lang es --json
+$ tgc roundtrip list tests/scenarios/E18.yaml --lang es --json
 exit 0
 --- stdout
 []
@@ -446,17 +446,17 @@ exit 0
   ]
 }
 
-$ tgc cut plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang es
 exit 1
 --- stdout
-Ningún corte de un solo grupo llega a 30.000 sats con las monedas que se pueden cortar.
+Ningún roundtrip de un solo grupo llega a 30.000 sats con las monedas que se pueden enviar.
 
-$ tgc cut plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang en
 exit 1
 --- stdout
-No cut of a single group reaches 30,000 sats with the coins that can be cut.
+No roundtrip of a single group reaches 30,000 sats with the coins that can be sent.
 
-$ tgc cut plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E18.yaml --amount 30000 --feerate 2 --lang es --json
 exit 1
 --- stdout
 {
@@ -466,17 +466,17 @@ exit 1
   "families": []
 }
 
-$ tgc cut plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang es
+$ tgc roundtrip plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang es
 exit 1
 --- stdout
-Ningún corte de un solo grupo llega a 150.000 sats con las monedas que se pueden cortar.
+Ningún roundtrip de un solo grupo llega a 150.000 sats con las monedas que se pueden enviar.
 
-$ tgc cut plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang en
+$ tgc roundtrip plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang en
 exit 1
 --- stdout
-No cut of a single group reaches 150,000 sats with the coins that can be cut.
+No roundtrip of a single group reaches 150,000 sats with the coins that can be sent.
 
-$ tgc cut plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang es --json
+$ tgc roundtrip plan tests/scenarios/E18.yaml --amount 150000 --feerate 2 --lang es --json
 exit 1
 --- stdout
 {

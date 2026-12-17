@@ -204,8 +204,8 @@ class CutFee:
 
 @dataclass(frozen=True)
 class Cut:
-    """A trail cut: own coins sent out to a service that unlinks them, and the
-    deposits that came back.
+    """A roundtrip, named cut in the code and in the labels: own coins sent out
+    to a service that unlinks them, and the deposits that came back.
 
     ``sent`` are own outputs; each one is spent, whole, by a transaction that
     pays the service. ``returns`` are receive outputs. ``addresses`` are the

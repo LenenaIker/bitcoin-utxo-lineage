@@ -1,5 +1,6 @@
 """Plan of the trail cuts, exit criterion: a cut on regtest, with Bitcoin
-Core's miner wallet as the service. The coin goes out with ``tgc cut send``
+Core's miner wallet as the service. The coin goes out with ``tgc
+roundtrip send``
 (signed by the test signer) and comes back to the reserved address."""
 
 from __future__ import annotations

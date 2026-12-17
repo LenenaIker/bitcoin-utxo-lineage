@@ -556,7 +556,7 @@
      },
      "sats": "1500.0",
      "explanations": [
-      "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.",
+      "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.",
       "Reduce tus posibles orígenes de 18 a 2."
      ],
      "findings": [
@@ -1119,7 +1119,7 @@
       },
       "sats": "642.9544360431902",
       "explanations": [
-       "m2 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.",
+       "m2 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.",
        "Reduce tus posibles orígenes de 18 a 7."
       ],
       "findings": [
@@ -1213,7 +1213,7 @@
       },
       "sats": "642.9544360431902",
       "explanations": [
-       "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.",
+       "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.",
        "Reduce tus posibles orígenes de 18 a 7."
       ],
       "findings": [
@@ -1326,7 +1326,7 @@
       },
       "sats": "1500.0",
       "explanations": [
-       "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.",
+       "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.",
        "Reduce tus posibles orígenes de 18 a 2."
       ],
       "findings": [
@@ -1446,7 +1446,7 @@
      },
      "sats": "1500.0",
      "explanations": [
-      "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.",
+      "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.",
       "Reduce tus posibles orígenes de 18 a 2."
      ],
      "findings": [
@@ -2009,7 +2009,7 @@
       },
       "sats": "642.9544360431902",
       "explanations": [
-       "m2 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.",
+       "m2 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.",
        "Reduce tus posibles orígenes de 18 a 7."
       ],
       "findings": [
@@ -2103,7 +2103,7 @@
       },
       "sats": "642.9544360431902",
       "explanations": [
-       "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un corte débil y cuenta como m3, que salió de esa ronda.",
+       "m4 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r2 volvió de un roundtrip débil y cuenta como m3, que salió de esa ronda.",
        "Reduce tus posibles orígenes de 18 a 7."
       ],
       "findings": [
@@ -2216,7 +2216,7 @@
       },
       "sats": "1500.0",
       "explanations": [
-       "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de cortes débiles y cuentan como m1 y m3, que salieron de esa ronda.",
+       "m2, m4, r1 y r2 salieron de la misma ronda: el observador sabe que son de la misma persona. Remezclarlas por separado no lo arregla; gástalas en pagos distintos. r1 y r2 volvieron de roundtrips débiles y cuentan como m1 y m3, que salieron de esa ronda.",
        "Reduce tus posibles orígenes de 18 a 2."
       ],
       "findings": [

@@ -1,6 +1,6 @@
 scenario: E34
-title: Dos grupos en el mismo corte
-# A KYC coin and a P2P one went into the same cut (tgc cut send blocks it;
+title: Dos grupos en el mismo roundtrip
+# A KYC coin and a P2P one went into the same cut (tgc roundtrip send blocks it;
 # here it was done by hand). The return keeps both groups: alone it joins
 # nothing new, with another P2P coin it is R1 as the identified group.
 founders:

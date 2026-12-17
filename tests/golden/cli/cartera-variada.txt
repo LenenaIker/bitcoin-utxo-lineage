@@ -42,17 +42,17 @@ exit 0
   }
 }
 
-$ tgc cut list examples/cartera-variada.yaml --lang es
+$ tgc roundtrip list examples/cartera-variada.yaml --lang es
 exit 0
 --- stdout
-No hay cortes.
+No hay roundtrips.
 
-$ tgc cut list examples/cartera-variada.yaml --lang en
+$ tgc roundtrip list examples/cartera-variada.yaml --lang en
 exit 0
 --- stdout
-There are no cuts.
+There are no roundtrips.
 
-$ tgc cut list examples/cartera-variada.yaml --lang es --json
+$ tgc roundtrip list examples/cartera-variada.yaml --lang es --json
 exit 0
 --- stdout
 []
@@ -946,7 +946,7 @@ Máximo sin aviso grave: 1.828.228 sats con cj2:1, cj5:0, d10:0, d5:0, d6:0, d7:
   - Anula la mezcla de tu moneda de F2F-anon-7: pasa de 28 posibles orígenes a 1.
 Máximo sin ningún aviso: 1.528.364 sats con cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (comisión 1.036). Veredicto: Informativo.
   - Une tus monedas de 7 orígenes: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 y Ana. Tu tabla de mezclas lo deja libre, pero si uno de esos orígenes habla, las monedas quedan unidas.
-Con un corte de rastro (fedimint) se podría pagar hasta 2.116.284 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 2.116.284 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max examples/cartera-variada.yaml --feerate 2 --profile standard --lang en
 exit 0
@@ -960,7 +960,7 @@ Most without a serious warning: 1,828,228 sats with cj2:1, cj5:0, d10:0, d5:0, d
   - It cancels the mixing of your coin from F2F-anon-7: from 28 possible origins to 1.
 Most without any warning: 1,528,364 sats with cj2:1, d10:0, d5:0, d6:0, d7:0, d8:0, d9:0 (fee 1,036). Verdict: Info.
   - It links your coins from 7 origins: F2F-anon-1, F2F-anon-2, F2F-anon-3, F2F-anon-4, F2F-anon-5, F2F-anon-6 and Ana. Your mixing table makes it free, but if one of those origins talks, the coins are linked.
-With a trail cut (fedimint) up to 2,116,284 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 2,116,284 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max examples/cartera-variada.yaml --feerate 2 --profile standard --lang es --json
 exit 0
@@ -1586,7 +1586,7 @@ Máximo sin bloqueo: 1.098.508 sats con cj1:1, d3:0, p1:1 (comisión 492). Vered
 Máximo sin aviso grave: 849.044 sats con cj1:1, d3:0 (comisión 356). Veredicto: Aviso.
   - Une por primera vez tus monedas de Kraken (dos depósitos distintos).
 Máximo sin ningún aviso: 599.180 sats con cj1:1 (comisión 220). Veredicto: Permitir.
-Con un corte de rastro (fedimint) se podría pagar hasta 2.116.284 sats sin juntar grupos (tgc cut plan).
+Con un roundtrip (fedimint) se podría pagar hasta 2.116.284 sats sin juntar grupos (tgc roundtrip plan).
 
 $ tgc max examples/cartera-variada.yaml --feerate 2 --profile strict --lang en
 exit 0
@@ -1597,7 +1597,7 @@ Most without a block: 1,098,508 sats with cj1:1, d3:0, p1:1 (fee 492). Verdict: 
 Most without a serious warning: 849,044 sats with cj1:1, d3:0 (fee 356). Verdict: Warning.
   - It links your coins from Kraken (two separate deposits) for the first time.
 Most without any warning: 599,180 sats with cj1:1 (fee 220). Verdict: Permit.
-With a trail cut (fedimint) up to 2,116,284 sats could be paid without merging groups (tgc cut plan).
+With a roundtrip (fedimint) up to 2,116,284 sats could be paid without merging groups (tgc roundtrip plan).
 
 $ tgc max examples/cartera-variada.yaml --feerate 2 --profile strict --lang es --json
 exit 0
@@ -2282,15 +2282,15 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang es
+$ tgc roundtrip plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang es
 exit 0
 --- stdout
-No hace falta cortar para pagar 429.840 sats: hasta 1.978.828 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si quieres cortar de todas formas.
-Para pagar 429.840 sats sin juntar grupos ni hermanas, corta 2 monedas con fedimint:
+No hace falta un roundtrip para pagar 429.840 sats: hasta 1.978.828 sats se pueden pagar sin bloqueo con «tgc send». El plan que sigue es por si lo quieres hacer de todas formas.
+Para pagar 429.840 sats sin juntar grupos ni hermanas, envía 2 monedas a un roundtrip con fedimint:
   cj1:0: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
   cj4:0: 300.000 sats; minería 244, servicio 1.499; vuelven unos 298.257
-Se envían 600.000 sats, el corte cuesta unos 3.486 (0,6 %) y vuelven unos 596.514. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
-Un coinjoin cuesta casi lo mismo sea cual sea el importe; un corte cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc cut config».
+Se envían 600.000 sats, el roundtrip cuesta unos 3.486 (0,6 %) y vuelven unos 596.514. Cada moneda sola, entera y sin cambio, y separadas en el tiempo.
+Un coinjoin cuesta casi lo mismo sea cual sea el importe; un roundtrip cobra un porcentaje. Las comisiones de serie son supuestos: cámbialas con «tgc roundtrip config».
 Familias (rondas detrás de lo que tienes):
   cj1: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
   cj2: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
@@ -2298,15 +2298,15 @@ Familias (rondas detrás de lo que tienes):
   cj4: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
   cj5: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
 
-$ tgc cut plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang en
+$ tgc roundtrip plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang en
 exit 0
 --- stdout
-No cut is needed to pay 429,840 sats: up to 1,978,828 sats can be paid without a block with "tgc send". The plan below is in case you want to cut anyway.
-To pay 429,840 sats without merging groups or sisters, cut 2 coins with fedimint:
+No roundtrip is needed to pay 429,840 sats: up to 1,978,828 sats can be paid without a block with "tgc send". The plan below is in case you want one anyway.
+To pay 429,840 sats without merging groups or sisters, send 2 coins on a roundtrip with fedimint:
   cj1:0: 300,000 sats; mining 244, service 1,499; about 298,257 come back
   cj4:0: 300,000 sats; mining 244, service 1,499; about 298,257 come back
-600,000 sats go out, the cut costs about 3,486 (0.6 %) and about 596,514 come back. Each coin alone, whole and without change, and apart in time.
-A coinjoin costs about the same whatever the amount; a cut charges a percentage. The default fees are assumptions: change them with "tgc cut config".
+600,000 sats go out, the roundtrip costs about 3,486 (0.6 %) and about 596,514 come back. Each coin alone, whole and without change, and apart in time.
+A coinjoin costs about the same whatever the amount; a roundtrip charges a percentage. The default fees are assumptions: change them with "tgc roundtrip config".
 Families (rounds behind what you have):
   cj1: 1 coin, 300,000 sats (7.0 % of what you have)
   cj2: 1 coin, 300,000 sats (7.0 % of what you have)
@@ -2314,7 +2314,7 @@ Families (rounds behind what you have):
   cj4: 1 coin, 300,000 sats (7.0 % of what you have)
   cj5: 1 coin, 300,000 sats (7.0 % of what you have)
 
-$ tgc cut plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang es --json
+$ tgc roundtrip plan examples/cartera-variada.yaml --amount 429840 --feerate 2 --lang es --json
 exit 0
 --- stdout
 {
@@ -2423,10 +2423,10 @@ exit 0
   ]
 }
 
-$ tgc cut plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang es
+$ tgc roundtrip plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang es
 exit 1
 --- stdout
-Ningún corte de un solo grupo llega a 2.149.200 sats con las monedas que se pueden cortar.
+Ningún roundtrip de un solo grupo llega a 2.149.200 sats con las monedas que se pueden enviar.
 Familias (rondas detrás de lo que tienes):
   cj1: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
   cj2: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
@@ -2434,10 +2434,10 @@ Familias (rondas detrás de lo que tienes):
   cj4: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
   cj5: 1 moneda, 300.000 sats (7,0 % de lo que tienes)
 
-$ tgc cut plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang en
+$ tgc roundtrip plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang en
 exit 1
 --- stdout
-No cut of a single group reaches 2,149,200 sats with the coins that can be cut.
+No roundtrip of a single group reaches 2,149,200 sats with the coins that can be sent.
 Families (rounds behind what you have):
   cj1: 1 coin, 300,000 sats (7.0 % of what you have)
   cj2: 1 coin, 300,000 sats (7.0 % of what you have)
@@ -2445,7 +2445,7 @@ Families (rounds behind what you have):
   cj4: 1 coin, 300,000 sats (7.0 % of what you have)
   cj5: 1 coin, 300,000 sats (7.0 % of what you have)
 
-$ tgc cut plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang es --json
+$ tgc roundtrip plan examples/cartera-variada.yaml --amount 2149200 --feerate 2 --lang es --json
 exit 1
 --- stdout
 {
